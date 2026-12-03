@@ -760,7 +760,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .bp-show{transition:opacity .38s ease}
 .bp-ghost{color:transparent!important;-webkit-text-fill-color:transparent!important}
 .bp-caret{display:inline-block;width:0;height:.92em;border-left:2px solid var(--bp);margin-right:-2px;vertical-align:-.1em}
-.bp-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:55;pointer-events:none}
+.bp-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:61;pointer-events:none}
 .bp-box{position:absolute;border:1px solid var(--bp);background:#3d7bff0a;transition:opacity .45s ease}
 .bp-box.out{opacity:0}
 .bp-box i{position:absolute;width:7px;height:7px;background:var(--bg);border:1px solid var(--bp)}
@@ -772,12 +772,12 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   background:radial-gradient(circle at 30% 34%,#dfe6f2b0 0 2.6px,transparent 3.2px),linear-gradient(140deg,transparent 58%,#dfe6f280 59%);transition:opacity .3s ease}
 .bp-box.media.filled{background:transparent}
 .bp-box.media.filled::after{opacity:0}
-.swarm{position:fixed;inset:0;z-index:58;pointer-events:none}
+.swarm{position:fixed;inset:0;z-index:62;pointer-events:none}
 .ruler{position:fixed;left:0;right:0;top:68px;height:18px;z-index:57;pointer-events:none;opacity:0;transition:opacity .5s ease;border-bottom:1px solid #3d7bff55;
   background:repeating-linear-gradient(90deg,#3d7bff70 0 1px,transparent 1px 10px) left bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,#3d7bffb0 0 1px,transparent 1px 100px) left bottom/100% 11px no-repeat,#0b0b0ccc}
 .ruler.on{opacity:1}
 .ruler span{position:absolute;top:2px;font:500 9px/1 var(--mono);color:#7fa6ff;transform:translateX(3px)}
-.hud{position:fixed;left:50%;bottom:14px;z-index:59;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line-2);border-radius:var(--r);background:#0f0f11eb;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 .68rem/1 var(--mono);color:var(--muted);pointer-events:none;white-space:nowrap}
+.hud{position:fixed;left:50%;bottom:14px;z-index:63;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line-2);border-radius:var(--r);background:#0f0f11eb;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 .68rem/1 var(--mono);color:var(--muted);pointer-events:none;white-space:nowrap}
 .hud .dots{display:flex;padding-left:3px}
 .hud .dots i{width:9px;height:9px;border-radius:50%;margin-left:-3px;border:1.5px solid #0f0f11}
 .hud b{color:var(--ink);font-weight:500}
@@ -796,6 +796,43 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   .bp-pending{opacity:1!important}
 }
 @media print{.swarm,.ruler,.bp-layer,.hud{display:none!important}.bp-pending{opacity:1!important}}
+
+/* ---------- blueprint v3 additions ---------- */
+.bp-box.alt{border-color:var(--red);background:#ff4b3e0d}
+.bp-box.alt i{border-color:var(--red)}
+.bp-box.alt b{background:var(--red)}
+.bp-box.echo{opacity:.45}
+.bp-box.echo b,.bp-box.echo i{display:none}
+.bp-box.panel{background:#7d879b3d;transition:background .45s ease,opacity .45s ease}
+.bp-box.panel.filled{background:transparent}
+.bp-box.hover{background:transparent;transition:none}
+.bp-box.hover b{top:auto;bottom:calc(100% + 6px)}
+.bp-inner{position:absolute;border:1px solid #a9c2ff;background:#3d7bff14;transform-origin:0 0;animation:bp-grow .32s cubic-bezier(.2,.75,.2,1) both;transition:opacity .3s ease}
+.bp-inner::after{content:'';position:absolute;right:-4px;bottom:-4px;width:7px;height:7px;background:var(--bg);border:1px solid #a9c2ff}
+@keyframes bp-grow{from{transform:scale(0)}}
+.bp-sweep{position:absolute;left:4%;top:9%;width:38%;height:9px;background:linear-gradient(90deg,transparent,#ff9d2e,transparent);animation:bp-sweep 1.1s ease-in-out infinite alternate;transition:opacity .3s ease}
+@keyframes bp-sweep{to{transform:translateX(150%)}}
+.bp-box.filled .bp-inner,.bp-box.filled .bp-sweep{opacity:0}
+.bp-hi{background:#3d7bffad;color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:1px}
+.bp-sel{background:#3d7bff55!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.bp-clone{position:absolute;display:block!important;padding:0!important;margin:0!important;border:0!important;background:none!important;gap:0!important;opacity:.5;pointer-events:none;outline:1px solid var(--red);outline-offset:3px;transition:opacity .4s ease}
+.bp-clone>*{margin:0!important}
+.bp-clone.out{opacity:0}
+.bp-loader{position:fixed;left:50%;top:55%;z-index:61;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:13px;background:#e9e9e5;color:#0b0b0c;display:grid;place-items:center;font:700 1.05rem/1 var(--display);letter-spacing:-.04em;box-shadow:0 12px 32px #000a;transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.bp-loader.out{opacity:0;transform:scale(.6)}
+
+/* ---------- footer: brand + link columns ---------- */
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.foot-mark{display:flex;align-items:center;gap:10px;font:400 .98rem/1 var(--sans);letter-spacing:-.02em;color:var(--muted)}
+.foot-mark b{font-weight:700;color:var(--ink)}
+.foot-note{color:var(--muted);font-size:.88rem;line-height:1.6;max-width:36ch;margin-top:14px}
+.foot-col h3{font:500 .66rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.foot-col a{display:block;width:max-content;max-width:100%;padding:5px 0;color:var(--soft);text-decoration:none;font-size:.9rem;overflow-wrap:anywhere}
+.foot-col a:hover{color:var(--ink)}
+.foot-base{margin-top:34px}
+@media (max-width:860px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-grid .foot-col:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.bp-loader{display:none}}
+@media print{.bp-loader,.bp-clone{display:none!important}}
 </style>
 </head>
 <body>
@@ -1463,7 +1500,25 @@ body{font-family:var(--sans);letter-spacing:-.005em}
         <a class="btn btn-primary" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLU9ibGlxdWUgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA5IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKOCAwIG9iago8PAovQXV0aG9yIChNYXR0aGV3IEJhZXJnKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMTI0MDgzNDMzKzAwJzAwJykgL0NyZWF0b3IgKE1hdHRoZXcgQmFlcmcpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTEyNDA4MzQzMyswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChDb21wdXRlciBTY2llbmNlIGdyYWR1YXRlIHdpdGggaG9ub3JzIC0gc29mdHdhcmUgZW5naW5lZXJpbmcsIEFuZHJvaWQsIEZsdXR0ZXIgYW5kIEZpcmViYXNlKSAvVGl0bGUgKE1hdHRoZXcgQmFlcmcgLSBSZXN1bWUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOSAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDYgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA1NDI2Cj4+CnN0cmVhbQpHYiE7Z0NLJzdfKEIkRzNVLUVJKlI+aUw8PWFuVkM9XnJFPyR0JzliMTpwT2NEKUc1Rzxma2dnKmU6PF5qN2g/W19gJC4sQUI/TnA8ISgvK2Y2czA5bWQ0ZVIpPk1mX3MqJGlNTmkpMTRmT1VrdVZERGk8XSQ3KmJDYyRTN2dIMmBoWllBYDJlbks9I1FBI3FHNVdARWxWbydTVTlda2R0Um9xQ3AuNzZkSDEhP0I3WFg2YlpHMXE4XzFnOVslbEVRITVyY0VISXFTblFsVVQ5VVFEIyxaT3JlInBTMDQ/ZUhuRixCWD1fZyspYisxWmtxMDVDVmBpMitoWEsqLWIySj8kKzt0JkRxQiI9aCc3LjxrcWJlXT5rJj9Mci1mc1FQMFhxLXQ8ajgocSlbVGYzVm1lMk85MmRAVkw0aUdNT0VXPUAxYVNlQUpBUVg9PnBUbTs7NltwMWFhPzBCaExbYmRvWDNccDNgSFkyNmVgWWlCY2dLZzRsTSsuPjErZzM8Nj0kIipdQCohWk86Zl4kOFkhJjxiSCZiVGFEbzRgTXVGVDheN0x0a1lQcWdFRk47cmQ2YXA3NmMwayxkLWlARjI+PzZnTG1ASWJbZy5ec1dtQT1VKFgtN2FpKUI/JktELi4iLiJqR1hYRDdlOUk0LlIxVlRXLEQoLyFXJ1g+V29kUDtDPEYpMFs+clg/IWciJkAuVCV1M0UtTVArNmVnMm1cKV9OT0hFNWIjLiJgPSVGcUBDaCJvRWdWL2htWG8wYjhFYzJDMWhLSDtIcSY/M3M4RV4wJWsjK2BlY2FAKFlsLDBiZV1pXkErJ1MjJHReWXRXVCwmJC1qdU09ZUpSVV4nI0I7cyRVOlpjaUxLaS09cFlhQz1TbzE+OHMrMHFYclYxdENUOUIvPnMvbG88J0JTRSJTMFBEbW9hIyE7TWxFUGtdVWopZjRFOjBKV0xccjtAJy1AVkppNXAxNjAqVHJRU3EoZmV1LWM6I0FAX043PlBpMlkvWScyMSkxW0lTRTFJIkdlaydUMlwxU00uWVdDVTBBYlgxUU4rQjxkTUV0JWJKKjhWb3Nncm5jJSg8SEFuckMlZHU4Rm4mOEctOydJYFtoXkdeOjszbUdwX0pcTzpobCM9SWZvQDlMX18yTS5GYGAiY3FlNEopOWhPbUFBYGZUb0pDc3JSKC0jVEtlLmxtb3BLLGVwMltqW3NQXGxccmlbTS4hRGNPZy9yMzUiMDtsNEooYSdqZWFYX0NMYS4hKS4+Y10yXDdfXilZJmpdTkBVQz8lKUcwbURhWV1rNyJhOWFwUjxGSjMyR0MnSnJKTEpnIjdEK0tdMTI4K00qM2I6MVpjInA9QyRFXWhVbjBzX0pfZDlTWDJnNEM1Xj1hVS0tIVFJcGMhYV9aa0NSX2YkXGFwLGNMRzxJKVdhSnNuakJCKGZ0TGdLX0chQSdLTjBdPCpGWlw/RkxrUE0wbypaXCdiP0xjWlhZKitZWTpKdDJSZmc8TFVhKmo/ZzYzMiRNSy81SDZHNUkjWWtRTy1DdSZyXWYqa1FqLGZfZSJJa2I4WGctOzBOJm46bm9gLjE2RFJsMEViJytKND9jM20qSD1OOVQnQT1ucHVgK0xLNSdoRVxaY2MjPy44dSFSK0ArOS04LD4jT25JSDVdWjJDb3IlMCNUKl1gKyJwISlaNGc2YSM5K0xhNikoKVVaXD0zRSZgKW8tdEBrMShqNzxhMiksREQ8WG5Bc2hEVSVpSlBHUWA7TE4mMkgtR3NqaFhPP2sjTyFsIk9XITNYaU4qU28+Uy9BOVRCXTs+UEVBKmshQ2giXjVdUVlsQzxsYEhhVVkuXGsxZy05ZW5HM3VTUHBoQXNwRzNvQ1gzKGU4Ui4sdV5LLFIrJjcnSUc9JGFRIXRNI3FsKnBdUDQ/aSEjSW9BaiszWylILTQsXG1JQnNzbzRpRHBIS1MjSUNEJjI5KHVdcFQ8O2VZPVkicFRgLi0/P3RiMCNNRUgvSSNISEg3MjBHJkxxaS0/YitjPGModFlEc1QzWzo5USI5WUBxJT81QXNZcnBgNS1ALi9QMlg4T2RqRC1CbFZJNmxTWlZGXEg/MjEoaXJPQDVWKjozPkFHV083bFtaZ087UyNbPzRDSHJjTDY0KU5RS1RVTz9ATnJYLCtFQylMcWBaaGY3RHIvdCtOITJgcj06L143S1VhWyMlS0M7QzJpI1NxZztCXiQra0BuQDcwVmZELVtBJFhkMENFZylnTlpeamphXiFPP3JSKUsuVz0hQUJCVUlUSysqVDJKSSpIVy4jQ1BGOSZzbSlaUWZMPF0jdF1dXlwuPic+TFRPbyRZcnJKZHBMa1pIOzwuajlnKSJMWTBCXjNYYmQ1XVIjNjJPUTtabnRTKShaM19Za24jSWs0InEjTF9xXEJdYVorTFtmblJMZixaNkpdOGhOLVUrSnQiOlc1LEFhMEAzT085QiZMQGQ8ZFhwZTsrYWs9UCcwL1AncjcsUGJTY1UkQSZPVyNFRSUmYkw8aTE5UCRHKTRYJ1tTYld1O1BfQk1FQ3QyRjM6Wk5TL1liQW9MR1kuKm5qKENyOmJfPUtuNTlsXTBLI01WNTdqTzBQJUJjckpraztXQFRvSVlLaDxnMUh0O3U9OyklSzlTaHU9NkpQWEFVOCQ1YDJWTjU7bzdQWHBuS1QyOjheKlpJJSlAYFJoKl8uczk7WFcuaEFcMlU/ZXQ3XVk0Xm4wdCxzcy9RRS41dFpqamdATCRgKmtxW102TWZiJCMoVGpkUj87bmZHV1VYUVVlTnFOS2FQSE9TVypBW11CRUU5Tj48MTc8IyEsZFdoZkcvcVRKJ2tTUSo0cVVHPE9GSydHTDEocSwnczU3RTRDWyVjQ2lLW2FlbjRPKjQ3KE9wKl1yXXAmLGRCX0JTMS9mV2RKaHIuUFlXbHIvJUZgbG1ESVpONk10UTEpWXBAWlcrMVo4blFaW1tkajArN1snWDhYamhVLUQ+W1lnVkd0KjlJL1gkSF09TCs1bClnJCUxQloqW2w8Q0sqIS5oL0o9V01SUWs4c1BlO3NMQWhDJWVQZlJDaEM1OVRkSV02XSFZLmhEWjJAUzFAKzkrbl0hUmR0UHNZRGRWPy0kYFplQ08wNiM8ViUqdU5OUCQ1K0pGTXFCXm9JSSFFIywpLTJsWGtoKTQvTl8hT2dgLi0sYGJSLidzWlliWnRLUzw/Nz0tOC4mZj8kQmAmRGImNVxgVmRhSGxRKVt1TTduKFBKOks/TSNRKFZybFgjLWA4PC8tPmUvSG1lT01jcWE9UyRdODRmJmJKKSk3YU0xPClrXVxlPkpRNzZBPl5jJGhuaEprKmtGLWhYUTU0TltkY1pbXF8sJCVcUTlZNFM0cF1hSmsmcSNrSC4vPU5NPVJQcDVXJmRNWmtsbEdiKkdPXzsoKkFlMlc8Sm5QRjUvIWZHbXFaYVsxNkJOJlEpXEZLQm9hNEddS3FgU1crQj1gdChpdFVTJGVUPDQ8L1dYS1dpRlFrRUx0O0wjY3JDM2EnK2V1LiZHK1RHbi10RGVXVSJOaDBUKjFLQkgzMnBoX2RELEEvXTxRZV8wPDhbUyU8VSUuYXJANGQ/T2BXK2c7P1VtNEFJJmolOlxvdGRBKERIVGwjJWNNIW5SYE5HT0M+cWQ1YC9JRS5LYVAjWjZzPCdMMlFCZFI2UiZAOy9tKC5ZSi8lUz1JNFltZStGMkRcPnI1czdDXz1gZVczaEAmRjplR1tuSlI4UyJnNjUpdDhMaUspRmQiQmBWKlxdSWY5YT42NlJqLVkjYypETywlPU1xOUB0PD8tX1BpVW9LSitLJj5AWW5bR0dVXllAIis1XFNXbkVyQGEpR2wjP246OEMyOiNeTUgwNipGZFVMb2BUXC09KiRka0ZKPTxaakJUP2xtW2U/bGZPcUleckBcRlIuLUJbWU91JzhjLCpbS1lPMm4vJlxiTiguckhKTHEqZmFDcCIrJVM5XUNzRFpZR2hTZnBLOzBhQU8hMnBQQ3E6Y3JcVSReUjVcRT1PX2VBKk1DUUBJVVM0azhRcFpaNT5HRmVVXV1GaztAJ0xkNCc1bERBSC4sKDMjaCMpMnJOQSNdIlVCU2BKZyRiT2EkQywsUjFsLG0jLU1PU04uMzAxdF5DWVFYWU1AWGM3WGV1PEY8S0siUi49IV9qP1dkKnMyWjMtW0VLYVE6aVRPPTc6bkhFVzNaZWFBWVwpMiNcVUduL2FrQlcwYjtrRGsqXmAiLk9hT0dOJFRHWldOPXBsSTQzcE5ldSUiWktEJG5OdSduKERsYGtqPGQ4TFhqQ1tqZkF1PTUwdS1VXWZPQztpJVQ6PWpgdTsiUE4oVCwhcmlbNCJFVFQybTBTPUAjc0IsJVYncilxQkZYYDw3MVs4J2xoQk1bNTB1b2tNaHBmR2E/OjtEMiszQ1kiYFNcZlxKTUArMlZmOVdaMzpKPkBQLEU6JkVmOUNPL0FTWyxxN1lZXVNNRDFGYGtgJjxUO2JnNnRZb2ZMJ3NPT28jbDpibHNVLyYsLlJZNjAkXkcsUW0nYFZDRlheT0V1OGY5Xl1gZV1MODwqKl1YLzU0ZWpyVCRVJWhPOVhIN0RgYUJvNStNPydJbW5aWFFMY2tTbmQ7bGxfNFwjS1pZPj5TWFxNJVpHPjVxdXFXMjMtJXBUZyk9dHEpO0RnOjgoKmZFWDV1a0lLUCZGYCRJPCVQQ1lDXUM5PTdUNDU4YD8hKGFiOlokbF04Rmo8b1g5c3MvZ0REVjM+I0lMZyEjZUcyVVo8X0VObiVNaXBgamsxRGNnIk9vQjBYJGo7L1kqb1JmdEhkWko4WmVCWFZyZTMkSjBRZVVvbzo3NUVQbEo/PXU3KExkSUVFPTdeKDVZYTlkMzZOUklgdF9kU0p0KkY9SiZfWkssOU8mUTNoWEwuXEw3PlQ3M05NdGg5WCFwWEdkSyxNRylEZGI0YztELC9ZbENrZ0JjcTtjRjdvRWQqJ0RtVnNlWWdGZylNU3BvMSdmOWJaPWU+VTEzalxfJykrQEBSQkhlTDQxKkZCLDxsbSdZZEFMN0Zib0MmISNvWTohKzxJT2g7REl1YHRdREs3MSgkRz9mNUU4Zl9bUVxTaVMkZ3UpbVtKXG8yXjpjOVRXI0hlTUpROmxPUmdRJSFmYU1FJmhRPmA9cChSXDg2VixyXy02dUBjRzxwJVxuIltGQDVHV0pMc1EhTGhTPkxfZVNKPkkibSlEJkhydF43YS91VkkkciElcU4tPz1LJDNrbExbPHVfRj1tbjtGciEuLHFeXGg9T1IxUi8vcjlROFRASnNYc3FjcT8nXClqZGMyK3Vtc2xeJzNMbCJySSJTNmgtWmU5TGs5SSE0WEtmQDhAM0dXX1libmleOWc8alZPJT5hSlkjY0x1PlhCLnBvL2wmWE1DZDY3P1RXbkQsW2RvZW9YKDVaIm0tMzxaaF8nWC9uWjUuaUlPPCNqV2VDJShobWA2Zi5yTyFRb0hOVkxrT1pMJnQvOVB0bmVfNypzX1NAKVROdHNZQGE4Yz0/LCJYYkNUJmdRZkNFTmlhP3AzQF5XK2Q7Olo0ZVxNPVItKUQqcjJsREpLLlRfKm9pXGtTZE0oQDw1RzxHclVwJktRMGYhYW5OXl01Q3JibWJTbz0iQ1RrTF4jMEo4alVxSU5uIVwjTE5vTWhtO2Nma0FwXzlaST91SFssMUVaOUw1XVkwJUZVVTFAKzJMOmVXR0hEdChmVElyMykmdEw1JENBZyFePEQuR0lUKkE1TlY8Mj0wJ1whMmdMOF5KU1M7QiJCLjlGJW0xW0x1UFMyc3FvLjZhTW1pZV46VmtEUiVFbVc8Vi9OO1o9SC9tR2huQjU9VlQ+NklbLyI7PVxUT3FRVV9AO1w4MUI+cjZ1SSdTcEw3a3E3M09NOV4vRWplV1BVZGxuMi1qJWJsJTRFX1dIP2VYRkd0MjViSFdbVERFW2A7RzVVWy9xJ0glXSwtWEI5MldUaV0+OjYwZ0QtNVVLXUI1cF0hcG5hY0VnKEM6LmBtMEtEZkltQzdfUDtONyNNbmAxVjMjSmBxQ2FkSiYyZTJETCQsIS5gKUNNPmJ0dUplYFYnKltfUVNtVnIvTl5OO0dsPDk8Z1VJIUw/bz01RF5oMFYxOSFtPylYTGhvQkMoUjFWMzRiPyUjISlybF1rR0VBKGRrLHBSazlXXy9mKl9kOSc3LTtFYlVqQy09W29DYilCS1BkNWQhWSpdYT5OMUIsYCYqUDBbITVOPDVXNyx1KlxfJG5XSVc6VEwyMloiTlUrcGt1WiQrWytYNGgyXUpTdEBRVi5tKCZaSWElQUpjdTRZY11Qak4iO2g8PG9kMEArIlNgNT9bMUxHXGpVUWI9PVw1S3FwLl48L2VeYSxkZSs5b2BKYEFUPiZQZE41Ly1MKSooUjFEOmh1Xz9TSXRdLjwlbClvL1dTYyQ1MW1jK1RnOEQoYWM6QGhrVT5fTDNaOV8mMmU9OW5PLVlFcUtwJmIkbWVUZkY8LiI9NVMpWWpvciYlKmsmPjNgOlJDYzQoMjkwY3RtQSliPDswU3VdbUdQQzhzZi0sPSxMXGhjcENlYElaWnBJZ0xXclMxRyF0I0RxJkc2WCskKF9dJURxLkE4XS1EQFptSEdMbElvbC9sMCc0NFJFLGc7RmpOazQ/OFUuUitdVD50JCg4YlkyZ2VnSy0mbFU8PiInbEpuLm1hZ0tGLTRcSzNwVGZvPiZSVFpVK2AiNypxKS9IbT8pTC9vanQzKFNhYzpXclNjc2Y0Q0coTk1vY18oXiZHTT9lU246bDpAQmszXi9fKi41QGZHTmRYXm9vXjQmRUlMb09cRW4kIzJWJE1vWToiNEcvXE1EJW0uVV1bbyhlJWlsMWxwJXE6cm87T1E7LXFWIWghV2BmaFFQPGNILDdDbTsxZTM8VD8qKUs3YnJsVlstWUsxRlRYWCUmcVZlMk1zQ2pzaVBTQyZGVi5RTywtVDFzQWhjVnBjYV9NbCUrPV0+InQ8UF5wLEgmZm9pOGM5V0NCIztDRUVtKTV0SSRKTzkmLmtWXydlIT9IOS5dU0VlJEI2YC0xQ1BxQixRWjAtO0NdN1BvQVliYU5AW19OTnM7VVJcKC08KyE/N2FOQTIoQ3IsVWdsZzVnIl5BdU1rLy5tSkYyRWFTZ09jXXNoMSNIT1JGY0h+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDExCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTIyIDAwMDAwIG4gCjAwMDAwMDAyMjkgMDAwMDAgbiAKMDAwMDAwMDM0MSAwMDAwMCBuIAowMDAwMDAwNDU2IDAwMDAwIG4gCjAwMDAwMDA1NzUgMDAwMDAgbiAKMDAwMDAwMDc2OSAwMDAwMCBuIAowMDAwMDAwODM3IDAwMDAwIG4gCjAwMDAwMDEyMDAgMDAwMDAgbiAKMDAwMDAwMTI1OSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxkZDExNzA4ODAyYzdlZmNjY2MzYzBhYzBmMWJiNjljNz48ZGQxMTcwODgwMmM3ZWZjY2NjM2MwYWMwZjFiYjY5Yzc+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDggMCBSCi9Sb290IDcgMCBSCi9TaXplIDExCj4+CnN0YXJ0eHJlZgo2Nzc3CiUlRU9GCg==" download="Matthew_Baerg_Resume.pdf">Résumé <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
       </div>
     </div>
-    <div class="foot"><span>© <span data-year>2026</span> Matthew Baerg · Greater Seattle Area</span><span>matthewbaerg.dev</span><a href="#top">Back to top ↑</a></div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <p class="foot-mark"><span class="brand-mark" aria-hidden="true">MB<i>.</i></span><span><b>Matthew</b> Baerg</span></p>
+        <p class="foot-note">Software engineer in the Greater Seattle Area, building Android, Flutter, and Firebase apps with AI agents and reviewing every change.</p>
+      </div>
+      <nav class="foot-col" aria-label="Projects">
+        <h3>Work</h3>
+        <a href="#stacksquire">StackSquire</a><a href="#paddock">BSCC Paddock</a><a href="#multitasked">MultiTasked</a><a href="#certmaster">CertMaster</a><a href="#budget-title">EasyBudget</a>
+      </nav>
+      <nav class="foot-col" aria-label="Resources">
+        <h3>Resources</h3>
+        <a href="/stacksquire/">StackSquire sale listing</a><a href="https://github.com/NovaKampfer" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/matthew-baerg/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+      <div class="foot-col">
+        <h3>Contact</h3>
+        <a href="mailto:baerg.matthew@gmail.com">baerg.matthew@gmail.com</a><a href="#contact">Start a conversation</a>
+      </div>
+    </div>
+    <div class="foot foot-base"><span>© <span data-year>2026</span> Matthew Baerg · Greater Seattle Area</span><span>matthewbaerg.dev</span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 
@@ -2020,9 +2075,15 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 })();
 </script>
 <script>
-/* Blueprint build: multiplayer-style cursors construct the page as it scrolls into view.
-   Each element starts hidden; a cursor flies to it, drags out a blue wireframe box
-   (grey placeholder for media), then types its text or fades its content in.
+/* Blueprint build v3: a multiplayer design file that builds itself.
+   - intro: cursors orbit a logo tile, then scatter to work
+   - each block starts hidden; a cursor drags out its wireframe (grey for media and big panels),
+     media get nested wireframes and a sweep bar, text is typed with a selection highlight
+   - repeated items (nav links, list items, cards) are made by red-selecting the previous one
+     and dragging a copy into place, then retyping
+   - while building: a ruler band, full-length guide lines and a red content edge
+   - afterwards: idle cursors fly in flocks and keep selecting finished elements; hovering
+     cards, buttons and chips shows their selection box
    Decorative layers are aria-hidden; reduced-motion users get the plain page. */
 (() => {
   'use strict';
@@ -2035,211 +2096,337 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   const PLAN = [
     ['media', '#stage, .case .fan, .ai-grid .loop'],
     ['text', '#nav a:not(.nav-cta), .hero .kicker, .hero .name > span, .hero .lede, .sec-label, .sec-head h2, .sec-intro, .case-id, .case-lede, .case-desc, .case .points li, .case-note, #contact-title > span, .contact-lede'],
-    ['box', '.brand, .nav-cta, .hero .whoami, .hero .actions > *, .hero .sale-link, .hero .hero-meta, .stats .stat, .marquee, .case-links > *, .case .chips, .sale, .lab, .other, .ai-grid .step, .ai-cards .card, .kit-tools, .tier, .job, .school, .edu-side .card, .contact-row, .foot'],
+    ['box', '.brand, .nav-cta, .hero .whoami, .hero .actions > *, .hero .sale-link, .hero .hero-meta, .stats .stat, .marquee, .case-links > *, .case .chips, .sale, .lab, .other, .ai-grid .step, .ai-cards .card, .kit-tools, .tier, .job, .school, .edu-side .card, .contact-row, .foot-col, .foot-base'],
   ];
-  const jobs = [], picked = [];
+  const DUP = '#nav a:not(.nav-cta), .hero .actions > *, .stats .stat, .case .points li, .ai-grid .step, .ai-cards .card, .tier, .foot-col';
+  const INSPECT = '.btn, .btn-sm, .chip, .stat, .step, .card, .tier, .flow > li, .points li, .foot-col a, .sale-link, .sec-label, .mini-label, .case-num, .eyebrow';
+  const HILITE = '.chip, .foot-col a, .sec-label, .mini-label, .eyebrow, .case-num';
+  const HOVER = '.btn, .btn-sm, .chip, .stat, .step, .card, .tier, .job, .school, .flow > li, .sale, .other, .foot-col a';
+
+  const jobs = [], picked = [], byEl = new Map();
   for (const [kind, sel] of PLAN) {
     for (const el of $$(sel)) {
       if (!el.getClientRects().length || picked.some(p => p.contains(el) || el.contains(p))) continue;
-      picked.push(el); jobs.push({ el, kind, state: 'wait' });
+      picked.push(el); const job = { el, kind, state: 'wait', nodes: [] }; jobs.push(job); byEl.set(el, job);
     }
   }
   jobs.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-  jobs.forEach(j => j.el.classList.add('bp-pending'));
+  for (const job of jobs) {
+    const prev = job.el.previousElementSibling, r = job.el.getBoundingClientRect();
+    if (prev && job.el.matches(DUP) && byEl.has(prev) && byEl.get(prev).kind === job.kind) job.after = byEl.get(prev);
+    job.panel = job.kind === 'box' && r.width * r.height > 60000;
+    job.el.classList.add('bp-pending');
+  }
   root.classList.add('bp-live'); // hand over from the CSS pre-hide to per-element pending
 
-  const COLORS = ['#ff4b3e', '#ff8a1f', '#ffd23d', '#2fd27a', '#3dd6e0', '#3d7bff', '#a98bff', '#ff6fb5', '#ff4b3e', '#2fd27a'];
+  const COLORS = ['#ff6b5e', '#ffa53d', '#ffd84d', '#45d483', '#4fd8e4', '#5b8cff', '#b39bff', '#ff7fbf'];
   const small = window.innerWidth < 700;
   const make = (tag, cls, parent = document.body) => { const e = document.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); parent.appendChild(e); return e; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const rectOf = el => el.getBoundingClientRect();
+  const PAD = 4;
 
-  /* ---------- reveal helpers ---------- */
-  function show(el) { el.classList.add('bp-show'); requestAnimationFrame(() => el.classList.remove('bp-pending')); }
+  /* ---------- typing ---------- */
   function prepType(el) {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
     const nodes = []; for (let n; (n = walk.nextNode());) nodes.push(n);
     const parts = nodes.map(node => {
       const ghost = document.createElement('span'); ghost.className = 'bp-ghost'; ghost.textContent = node.nodeValue;
-      const shown = document.createTextNode(''); node.parentNode.replaceChild(ghost, node); ghost.parentNode.insertBefore(shown, ghost);
-      return { shown, ghost, text: ghost.textContent };
+      const hi = document.createElement('span'); hi.className = 'bp-hi';
+      const shown = document.createTextNode('');
+      node.parentNode.replaceChild(ghost, node); ghost.parentNode.insertBefore(shown, ghost); ghost.parentNode.insertBefore(hi, ghost);
+      return { shown, hi, ghost, text: ghost.textContent };
     });
     const caret = document.createElement('i'); caret.className = 'bp-caret'; caret.setAttribute('aria-hidden', 'true');
     if (parts[0]) parts[0].ghost.parentNode.insertBefore(caret, parts[0].ghost);
-    return { parts, caret, total: parts.reduce((n, p) => n + p.text.length, 0) };
+    return { parts, caret, total: parts.reduce((n, p) => n + p.text.length, 0), hiOn: parseFloat(getComputedStyle(el).fontSize) <= 28 };
   }
   function setTyped(t, count) {
     let left = count, placed = false;
     for (const p of t.parts) {
       const k = clamp(left, 0, p.text.length); left -= k;
-      if (p.shown.nodeValue.length !== k) { p.shown.nodeValue = p.text.slice(0, k); p.ghost.textContent = p.text.slice(k); }
-      if (!placed && k < p.text.length) { // the caret sits where typing is happening now
-        placed = true;
-        if (t.caret.nextSibling !== p.ghost) p.ghost.parentNode.insertBefore(t.caret, p.ghost);
-      }
+      const current = !placed && k < p.text.length, h = current && t.hiOn ? Math.min(5, k) : 0; // the last few typed characters look selected
+      const a = p.text.slice(0, k - h), b = p.text.slice(k - h, k), c = p.text.slice(k);
+      if (p.shown.nodeValue !== a) p.shown.nodeValue = a;
+      if (p.hi.textContent !== b) p.hi.textContent = b;
+      if (p.ghost.textContent !== c) p.ghost.textContent = c;
+      if (current) { placed = true; if (t.caret.nextSibling !== p.ghost) p.ghost.parentNode.insertBefore(t.caret, p.ghost); }
     }
   }
   function endType(t) {
-    for (const p of t.parts) { if (p.ghost.parentNode) { p.ghost.parentNode.replaceChild(document.createTextNode(p.text), p.ghost); p.shown.remove(); } }
+    for (const p of t.parts) {
+      if (!p.ghost.parentNode) continue;
+      p.ghost.parentNode.replaceChild(document.createTextNode(p.text), p.ghost); p.shown.remove(); p.hi.remove();
+    }
     t.caret.remove();
-  }
-  function finish(job) { // instant reveal, used for fast-forwarding and errors
-    if (job.state === 'done') return;
-    if (job.typing) endType(job.typing);
-    if (job.box) job.box.remove();
-    if (job.cursor) job.cursor.job = null;
-    job.state = 'done'; job.el.classList.remove('bp-pending');
   }
 
   /* ---------- wireframe layer ---------- */
   const layer = make('div', 'bp-layer');
-  function placeBox(job, fw, fh) {
-    const r = job.el.getBoundingClientRect(), pad = 4;
-    const w = (r.width + pad * 2) * fw, h = (r.height + pad * 2) * fh;
-    job.box.style.cssText = `left:${r.left + window.scrollX - pad}px;top:${r.top + window.scrollY - pad}px;width:${w}px;height:${h}px`;
-    job.badge.textContent = Math.round(Math.max(0, w - pad * 2)) + ' × ' + Math.round(Math.max(0, h - pad * 2));
-    return { r, x: r.left - pad + w, y: r.top - pad + h };
+  function mkBox(cls, job) {
+    const box = make('div', 'bp-box ' + cls, layer), badge = make('b', '', box);
+    for (let i = 0; i < 4; i++) make('i', '', box);
+    if (job) job.nodes.push(box);
+    return { box, badge };
   }
-  function flash(el) { // lab tabs: quick re-select of the new panel
-    const job = { el, box: make('div', 'bp-box', layer) }; job.badge = make('b', '', job.box);
-    for (let i = 0; i < 4; i++) make('i', '', job.box);
-    placeBox(job, 1, 1); setTimeout(() => job.box.classList.add('out'), 500); setTimeout(() => job.box.remove(), 950);
+  function setBox(b, x, y, w, h, label = true) {
+    b.box.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+    if (label) b.badge.textContent = Math.round(Math.max(0, w - PAD * 2)) + ' × ' + Math.round(Math.max(0, h - PAD * 2));
+  }
+  const around = (b, r) => setBox(b, r.left + window.scrollX - PAD, r.top + window.scrollY - PAD, r.width + PAD * 2, r.height + PAD * 2);
+  const INNER = [[6, 5, 88, 9], [6, 18, 88, 24], [6, 46, 54, 15], [64, 46, 30, 15], [6, 65, 88, 17], [52, 86, 42, 8]];
+  function addInner(b) {
+    INNER.forEach(([x, y, w, h], i) => { const d = make('div', 'bp-inner', b.box); d.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;animation-delay:${i * 110}ms`; });
+    make('div', 'bp-sweep', b.box);
+  }
+  function makeClone(el, r) {
+    const copy = el.cloneNode(true);
+    [copy, ...copy.querySelectorAll('[id]')].forEach(n => n.removeAttribute && n.removeAttribute('id'));
+    copy.classList.remove('bp-pending', 'bp-show', 'bp-sel');
+    const wrap = make('div', 'bp-clone ' + el.parentElement.className, layer); // parent classes keep descendant styles working
+    wrap.style.cssText = `left:${r.left + window.scrollX}px;top:${r.top + window.scrollY}px;width:${r.width}px;height:${r.height}px`;
+    wrap.appendChild(copy);
+    return wrap;
+  }
+  function flash(el) { // lab tabs re-select their panel
+    const b = mkBox(''); around(b, rectOf(el));
+    setTimeout(() => b.box.classList.add('out'), 500); setTimeout(() => b.box.remove(), 1000);
   }
 
-  /* ---------- cursors ---------- */
+  /* ---------- canvas: cursors, guides, ruler highlight ---------- */
   const canvas = make('canvas', 'swarm'), ctx = canvas.getContext('2d');
-  let W = 0, H = 0;
+  let W = 0, H = 0, edgeX = 0;
   const resize = () => {
     const dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const wrap = $('main .wrap'); if (wrap) edgeX = wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft);
   };
   resize(); window.addEventListener('resize', resize);
-  const cursors = Array.from({ length: small ? 6 : 10 }, (_, i) => {
-    const a = i * 2.39996;
-    return { x: W / 2 + Math.cos(a) * 18, y: H * .46 + Math.sin(a) * 18, vx: 0, vy: 0, c: COLORS[i], job: null, mode: 'arrow', trail: [], ph: i * .9, alpha: 1 };
-  });
+  const cursors = Array.from({ length: small ? 7 : 14 }, (_, i) => ({ x: W / 2, y: H * .55, vx: 0, vy: 0, c: COLORS[i % COLORS.length], job: null, mode: 'arrow', trail: [], ph: i * .9, alpha: 1, flock: i % 3, rank: Math.floor(i / 3) }));
   function drawArrow(x, y, ang, color, a) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha = a; ctx.fillStyle = color;
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 15); ctx.lineTo(3.7, 11.3); ctx.lineTo(6.3, 17.2); ctx.lineTo(8.6, 16.2); ctx.lineTo(6.1, 10.4); ctx.lineTo(11, 10.3); ctx.closePath();
     ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(11,11,12,.9)'; ctx.stroke(); ctx.restore();
   }
   function drawCross(x, y, color) {
-    ctx.save(); ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(11,11,12,.9)'; ctx.lineWidth = 4; ctx.beginPath();
+    ctx.save(); ctx.strokeStyle = 'rgba(11,11,12,.9)'; ctx.lineWidth = 4; ctx.beginPath();
     ctx.moveTo(x - 7, y); ctx.lineTo(x + 7, y); ctx.moveTo(x, y - 7); ctx.lineTo(x, y + 7); ctx.stroke();
     ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
   }
   function drawBeam(x, y, color) {
-    ctx.save(); ctx.globalAlpha = 1; ctx.lineCap = 'round'; ctx.beginPath();
+    ctx.save(); ctx.lineCap = 'round'; ctx.beginPath();
     ctx.moveTo(x - 3.5, y - 9); ctx.lineTo(x + 3.5, y - 9); ctx.moveTo(x, y - 9); ctx.lineTo(x, y + 9); ctx.moveTo(x - 3.5, y + 9); ctx.lineTo(x + 3.5, y + 9);
     ctx.strokeStyle = 'rgba(11,11,12,.9)'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
   }
+  function drawGuides(active) {
+    if (!active.length) return;
+    ctx.save(); ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,75,62,.7)'; ctx.beginPath(); ctx.moveTo(edgeX + .5, 68); ctx.lineTo(edgeX + .5, H); ctx.stroke();
+    active.slice(-6).forEach((job, i, arr) => {
+      const r = rectOf(job.el), a = job.state === 'draw' || job.state === 'drag' ? .5 : .24;
+      ctx.strokeStyle = `rgba(61,123,255,${a})`; ctx.beginPath();
+      for (const x of [r.left - PAD, r.right + PAD]) { ctx.moveTo(Math.round(x) + .5, 68); ctx.lineTo(Math.round(x) + .5, H); }
+      for (const y of [r.top - PAD, r.bottom + PAD]) { ctx.moveTo(0, Math.round(y) + .5); ctx.lineTo(W, Math.round(y) + .5); ctx.moveTo(0, Math.round(y) + 3.5); ctx.lineTo(W, Math.round(y) + 3.5); }
+      ctx.stroke();
+      if (i === arr.length - 1) { ctx.fillStyle = 'rgba(61,123,255,.45)'; ctx.fillRect(r.left - PAD, 68, r.width + PAD * 2, 18); }
+    });
+    ctx.restore();
+  }
 
-  /* ---------- scheduling ---------- */
+  /* ---------- jobs ---------- */
   const ready = [];
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     io.unobserve(en.target);
-    const job = jobs.find(j => j.el === en.target);
+    const job = byEl.get(en.target);
     if (job && job.state === 'wait') { job.state = 'ready'; job.readyAt = performance.now(); ready.push(job); }
   }), { rootMargin: '0px 0px -2% 0px' });
   jobs.forEach(j => io.observe(j.el));
 
-  function start(cursor, job, now) {
-    job.state = 'fly'; job.cursor = cursor; job.t0 = now; cursor.job = job; cursor.mode = 'arrow';
-    job.speed = clamp(cursors.length / Math.max(1, ready.length + 1), .4, 1);
+  function release(job, delay = 260) {
+    const nodes = job.nodes.slice();
+    setTimeout(() => nodes.forEach(n => n.classList && n.classList.add('out')), delay);
+    setTimeout(() => nodes.forEach(n => n.remove()), delay + 520);
+    if (job.cursor) { job.cursor.job = null; job.cursor.mode = 'arrow'; }
+    job.state = 'done'; job.cursor = null;
   }
-  function tick(job, cursor, now, dt) {
+  function finish(job) { // instant reveal, for fast-forwarding and errors
+    if (!job || job.state === 'done') return;
+    if (job.typing) { endType(job.typing); job.typing = null; }
+    job.nodes.forEach(n => n.remove()); job.nodes = [];
+    job.el.classList.remove('bp-pending', 'bp-sel');
+    if (job.cursor) { job.cursor.job = null; job.cursor.mode = 'arrow'; }
+    job.state = 'done'; job.cursor = null;
+  }
+  function start(c, job, now) {
+    job.state = 'fly'; job.cursor = c; job.t0 = now; c.job = job; c.mode = 'arrow';
+    job.speed = job.kind === 'peek' ? 1 : clamp(cursors.length / Math.max(1, ready.length + 1), .4, 1);
+  }
+  function beginFill(job, c, now) {
+    job.t0 = now;
+    if (job.kind === 'text') {
+      job.typing = prepType(job.el); job.el.classList.remove('bp-pending');
+      job.state = 'type'; c.mode = 'beam'; job.dur = clamp(job.typing.total * 13, 240, 1100) * job.speed;
+    } else {
+      job.el.classList.add('bp-show'); requestAnimationFrame(() => job.el.classList.remove('bp-pending'));
+      job.state = 'fill'; c.mode = 'arrow'; job.dur = (job.kind === 'media' ? 560 : 420) * job.speed;
+      job.b.box.classList.add('filled');
+    }
+  }
+  function tick(job, c, now, dt) {
     const el = job.el;
     if (job.state === 'fly') {
-      const r = el.getBoundingClientRect(), tx = r.left - 4, ty = r.top - 4;
-      const k = clamp(.16 * dt / job.speed, .05, .6);
-      cursor.vx = (tx - cursor.x) * k; cursor.vy = (ty - cursor.y) * k;
-      cursor.x += cursor.vx; cursor.y += cursor.vy;
-      if (Math.hypot(tx - cursor.x, ty - cursor.y) < 3 || now - job.t0 > 900 * job.speed) {
-        cursor.x = tx; cursor.y = ty; cursor.vx = cursor.vy = 0;
-        job.box = make('div', 'bp-box' + (job.kind === 'media' ? ' media' : ''), layer); job.badge = make('b', '', job.box);
-        for (let i = 0; i < 4; i++) make('i', '', job.box);
-        job.state = 'draw'; job.t0 = now; job.dur = clamp(220 + (r.width + r.height) * .22, 260, 620) * job.speed; cursor.mode = 'cross';
+      const src = job.after ? job.after.el : el, r = rectOf(src);
+      const tx = job.after ? r.left + r.width * .5 : r.left - PAD, ty = job.after ? r.top + r.height * .55 : r.top - PAD;
+      const k = clamp(.17 * dt / job.speed, .05, .6); c.x += (tx - c.x) * k; c.y += (ty - c.y) * k;
+      if (Math.hypot(tx - c.x, ty - c.y) < 3 || now - job.t0 > 900 * job.speed) {
+        c.x = tx; c.y = ty; job.t0 = now;
+        if (job.kind === 'peek') { job.b = mkBox(job.alt ? 'alt' : '', job); around(job.b, r); if (job.hilite) el.classList.add('bp-sel'); job.state = 'peek'; c.mode = 'cross'; job.dur = 900; }
+        else if (job.after) { job.sel = mkBox('alt', job); job.state = 'select'; job.dur = 200 * job.speed; }
+        else { job.b = mkBox(job.kind === 'media' ? 'media' : job.panel ? 'panel' : '', job); job.state = 'draw'; job.dur = clamp(220 + (r.width + r.height) * .22, 260, 620) * job.speed; c.mode = 'cross'; }
       }
     } else if (job.state === 'draw') {
-      const p = ease(clamp((now - job.t0) / job.dur, 0, 1)), at = placeBox(job, Math.max(p, .02), Math.max(p, .02));
-      cursor.x = at.x; cursor.y = at.y;
+      const r = rectOf(el), p = ease(clamp((now - job.t0) / job.dur, 0, 1)), f = Math.max(p, .02);
+      const w = (r.width + PAD * 2) * f, h = (r.height + PAD * 2) * f;
+      setBox(job.b, r.left + window.scrollX - PAD, r.top + window.scrollY - PAD, w, h);
+      c.x = r.left - PAD + w; c.y = r.top - PAD + h;
       if (p >= 1) {
         job.t0 = now;
-        if (job.kind === 'text') {
-          job.typing = prepType(el); el.classList.remove('bp-pending'); job.state = 'type'; cursor.mode = 'beam';
-          job.dur = clamp(job.typing.total * 13, 240, 1100) * job.speed;
-        } else { show(el); job.state = 'fill'; job.dur = 420 * job.speed; cursor.mode = 'arrow'; if (job.kind === 'media') job.box.classList.add('filled'); }
+        if (job.kind === 'media') { addInner(job.b); job.state = 'inner'; job.dur = 860 * job.speed; }
+        else beginFill(job, c, now);
       }
+    } else if (job.state === 'inner') { // nested wireframes being drawn inside the placeholder
+      const r = rectOf(el); around(job.b, r);
+      const p = clamp((now - job.t0) / job.dur, 0, 1), [ix, iy, iw, ih] = INNER[Math.min(INNER.length - 1, Math.floor(p * INNER.length))];
+      const tx = r.left + r.width * (ix + iw) / 100, ty = r.top + r.height * (iy + ih) / 100;
+      c.x += (tx - c.x) * .3; c.y += (ty - c.y) * .3;
+      if (p >= 1) beginFill(job, c, now);
+    } else if (job.state === 'select') { // red-select the previous sibling, then drag a copy into place
+      const r = rectOf(job.after.el); around(job.sel, r);
+      if (now - job.t0 > job.dur) {
+        job.clone = makeClone(job.after.el, r); job.nodes.push(job.clone);
+        job.echo = [mkBox('alt echo', job), mkBox('alt echo', job)];
+        job.from = { x: r.left + window.scrollX, y: r.top + window.scrollY }; job.state = 'drag'; job.t0 = now; job.dur = 360 * job.speed;
+      }
+    } else if (job.state === 'drag') {
+      const r = rectOf(el), p = ease(clamp((now - job.t0) / job.dur, 0, 1));
+      const tx = r.left + window.scrollX, ty = r.top + window.scrollY, dx = tx - job.from.x, dy = ty - job.from.y;
+      job.clone.style.transform = `translate(${dx * p}px,${dy * p}px)`;
+      setBox(job.sel, job.from.x + dx * p - PAD, job.from.y + dy * p - PAD, r.width + PAD * 2, r.height + PAD * 2);
+      job.echo.forEach((e, i) => { const q = ease(clamp(p - (i + 1) * .2, 0, 1)); setBox(e, job.from.x + dx * q - PAD, job.from.y + dy * q - PAD, r.width + PAD * 2, r.height + PAD * 2, false); });
+      c.x = job.from.x + dx * p - window.scrollX + r.width * .5; c.y = job.from.y + dy * p - window.scrollY + r.height * .55;
+      if (p >= 1) { job.clone.remove(); job.echo.forEach(e => e.box.remove()); job.b = job.sel; beginFill(job, c, now); }
     } else if (job.state === 'type') {
-      placeBox(job, 1, 1);
+      around(job.b, rectOf(el));
       const p = clamp((now - job.t0) / job.dur, 0, 1);
       setTyped(job.typing, Math.round(job.typing.total * p));
-      const c = job.typing.caret.getBoundingClientRect();
-      if (c.height) { cursor.x += (c.right + 6 - cursor.x) * .5; cursor.y += (c.top + c.height / 2 - cursor.y) * .5; }
-      if (p >= 1) { endType(job.typing); job.typing = null; job.state = 'fill'; job.t0 = now; job.dur = 160; cursor.mode = 'arrow'; }
+      const cr = job.typing.caret.getBoundingClientRect();
+      if (cr.height) { c.x += (cr.right + 6 - c.x) * .5; c.y += (cr.top + cr.height / 2 - c.y) * .5; }
+      if (p >= 1) { endType(job.typing); job.typing = null; job.state = 'fill'; job.t0 = now; job.dur = 160; c.mode = 'arrow'; }
     } else if (job.state === 'fill') {
-      const at = placeBox(job, 1, 1); cursor.x += (at.x + 6 - cursor.x) * .3; cursor.y += (at.y + 4 - cursor.y) * .3;
-      if (now - job.t0 > job.dur) {
-        const box = job.box; setTimeout(() => box.classList.add('out'), 260); setTimeout(() => box.remove(), 800);
-        job.state = 'done'; cursor.job = null; job.cursor = null;
-      }
+      const r = rectOf(el); around(job.b, r);
+      c.x += (r.right + 8 - c.x) * .3; c.y += (r.bottom + 6 - c.y) * .3;
+      if (now - job.t0 > job.dur) release(job);
+    } else if (job.state === 'peek') { // ambient: a collaborator selects something that is already built
+      const r = rectOf(el); around(job.b, r); c.x += (r.right + PAD - c.x) * .3; c.y += (r.bottom + PAD - c.y) * .3;
+      if (now - job.t0 > job.dur) { el.classList.remove('bp-sel'); release(job, 0); }
     }
   }
 
-  let prev = performance.now(), raf = 0;
+  /* ---------- ambient activity once things are built ---------- */
+  let nextPeek = 0;
+  function ambient(now) {
+    if (now < nextPeek || ready.length) return;
+    nextPeek = now + (small ? 3400 : 1500) + Math.random() * 900;
+    const idle = cursors.filter(c => !c.job); if (idle.length < 3) return;
+    const cands = $$(INSPECT).filter(e => {
+      if (e.closest('.bp-pending, .bp-clone, #stage')) return false;
+      const r = e.getBoundingClientRect(); return r.width > 12 && r.height > 8 && r.top > 100 && r.bottom < H - 70 && r.left > 0 && r.right < W;
+    });
+    if (!cands.length) return;
+    const el = cands[Math.floor(Math.random() * cands.length)], r = el.getBoundingClientRect();
+    idle.sort((a, b) => Math.hypot(a.x - r.left, a.y - r.top) - Math.hypot(b.x - r.left, b.y - r.top));
+    start(idle[0], { el, kind: 'peek', state: 'fly', nodes: [], alt: Math.random() < .4, hilite: el.matches(HILITE) && Math.random() < .5 }, now);
+  }
+
+  /* ---------- intro loader ---------- */
+  const t0 = performance.now(), introUntil = t0 + 950;
+  const loader = make('div', 'bp-loader'); loader.innerHTML = '<span>MB</span>';
+  setTimeout(() => loader.classList.add('out'), 900); setTimeout(() => loader.remove(), 1500);
+  const ruler = make('div', 'ruler');
+  for (let px = 100; px < W; px += 100) { const s = document.createElement('span'); s.style.left = px + 'px'; s.textContent = px; ruler.appendChild(s); }
+
+  /* ---------- main loop ---------- */
+  let prev = performance.now(), raf = 0, lastBusy = 0;
   function frame(now) {
     const dt = clamp((now - prev) / 16.67, .2, 3); prev = now;
-    // assign ready jobs to free cursors (nearest cursor first)
-    for (let i = 0; i < ready.length;) {
-      const job = ready[i];
-      if (job.state !== 'ready') { ready.splice(i, 1); continue; }
-      const r = job.el.getBoundingClientRect();
-      if (r.bottom < -300 || r.top > H + 300 || now - job.readyAt > 3500) { finish(job); ready.splice(i, 1); continue; } // scrolled past or waited too long
-      const free = cursors.filter(c => !c.job);
-      if (!free.length) break;
-      free.sort((a, b) => Math.hypot(a.x - r.left, a.y - r.top) - Math.hypot(b.x - r.left, b.y - r.top));
-      start(free[0], job, now); ready.splice(i, 1);
+    const t = now / 1000, intro = now < introUntil;
+    if (!intro) {
+      for (let i = 0; i < ready.length;) {
+        const job = ready[i];
+        if (job.state !== 'ready') { ready.splice(i, 1); continue; }
+        const r = rectOf(job.el);
+        if (r.bottom < -300 || r.top > H + 300 || now - job.readyAt > 4500) { finish(job); ready.splice(i, 1); continue; }
+        if (job.after && !['type', 'fill', 'done'].includes(job.after.state)) { i++; continue; }
+        const free = cursors.filter(c => !c.job || c.job.kind === 'peek');
+        if (!free.length) break;
+        free.sort((a, b) => Math.hypot(a.x - r.left, a.y - r.top) - Math.hypot(b.x - r.left, b.y - r.top));
+        if (free[0].job) { free[0].job.el.classList.remove('bp-sel'); release(free[0].job, 0); }
+        start(free[0], job, now); ready.splice(i, 1);
+      }
+      ambient(now);
     }
+    const active = jobs.filter(j => j.cursor && j.state !== 'fly');
+    if (active.length) lastBusy = now;
+    ruler.classList.toggle('on', intro || now - lastBusy < 700);
     ctx.clearRect(0, 0, W, H);
-    const t = now / 1000;
+    drawGuides(active);
     for (const c of cursors) {
       const px = c.x, py = c.y;
       if (c.job) { try { tick(c.job, c, now, dt); } catch (e) { finish(c.job); } }
-      else { // idle: drift near the right edge, out of the way of the text
-        const gx = W * (small ? .86 : .9) + Math.cos(t * .4 + c.ph) * 40, gy = H * (.3 + .08 * (cursors.indexOf(c) % 6)) + Math.sin(t * .5 + c.ph) * 30;
-        c.vx += ((gx - c.x) * .002 - c.vx * .06) * dt; c.vy += ((gy - c.y) * .002 - c.vy * .06) * dt; c.x += c.vx * dt; c.y += c.vy * dt;
+      else {
+        let gx, gy;
+        if (intro) { // two clusters orbiting the logo tile
+          const a = t * 2.4 + (c.flock % 2) * Math.PI + c.rank * .32, rad = 74 + (c.rank % 2) * 16;
+          gx = W / 2 + Math.cos(a) * rad; gy = H * .55 + Math.sin(a) * rad * .8;
+        } else { // flocks: each cursor follows its flock's path a little behind the one ahead
+          const L = c.flock, tt = t - c.rank * .3;
+          gx = W * (.5 + .4 * Math.sin(tt * (.21 + L * .05) + L * 2.1)); gy = H * (.52 + .33 * Math.sin(tt * (.27 + L * .04) + L * 1.3));
+        }
+        const k = intro ? .08 : .03;
+        c.vx += ((gx - c.x) * k - c.vx * .12) * dt; c.vy += ((gy - c.y) * k - c.vy * .12) * dt; c.x += c.vx * dt; c.y += c.vy * dt;
       }
-      // rotate so the arrow tip (pointing up-left at rest) leads in the direction of travel
+      // the arrow tip (pointing up-left at rest) leads in the direction of travel
       const sp = Math.hypot(c.x - px, c.y - py), ang = sp > 1 ? Math.atan2(c.y - py, c.x - px) - Math.atan2(-15, -6) : 0;
-      c.alpha += ((c.job ? 1 : .55) - c.alpha) * .08 * dt;
+      c.alpha += ((c.job || intro ? 1 : .6) - c.alpha) * .08 * dt;
       c.trail.unshift({ x: c.x, y: c.y }); if (c.trail.length > 6) c.trail.pop();
       if (c.mode === 'cross') drawCross(c.x, c.y, c.c);
       else if (c.mode === 'beam') drawBeam(c.x, c.y, c.c);
       else {
-        if (sp > 6) c.trail.slice(1).forEach((p, i) => drawArrow(p.x, p.y, ang, c.c, (.35 - i * .06) * c.alpha));
-        drawArrow(c.x, c.y, sp > 6 ? ang : 0, c.c, c.alpha);
+        if (sp > 5) c.trail.slice(1).forEach((p, i) => drawArrow(p.x, p.y, ang, c.c, (.38 - i * .07) * c.alpha));
+        drawArrow(c.x, c.y, sp > 5 ? ang : 0, c.c, c.alpha);
       }
     }
     raf = document.hidden ? 0 : requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf && !document.hidden) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) return;
-    ready.slice().forEach(finish); // anything that queued while the tab was hidden appears at once
-    wake();
-  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; ready.slice().forEach(finish); wake(); });
   wake();
   const revealAll = () => jobs.forEach(finish);
   window.addEventListener('beforeprint', revealAll);
   window.addEventListener('error', revealAll);
 
-  /* ---------- intro ruler ---------- */
-  const ruler = make('div', 'ruler');
-  for (let px = 100; px < W; px += 100) { const s = document.createElement('span'); s.style.left = px + 'px'; s.textContent = px; ruler.appendChild(s); }
-  requestAnimationFrame(() => ruler.classList.add('on'));
-  setTimeout(() => ruler.classList.remove('on'), 2800);
+  /* ---------- hover: design-tool selection box ---------- */
+  const hov = mkBox('hover'); hov.box.style.display = 'none';
+  document.addEventListener('pointerover', e => {
+    const el = e.pointerType === 'mouse' && e.target.closest && e.target.closest(HOVER);
+    if (!el || el.closest('.bp-pending, #stage')) { hov.box.style.display = 'none'; return; }
+    hov.box.style.display = ''; around(hov, rectOf(el));
+  });
+  document.addEventListener('pointerleave', () => { hov.box.style.display = 'none'; });
+  window.addEventListener('scroll', () => { if (hov.box.style.display !== 'none') hov.box.style.display = 'none'; }, { passive: true });
 
   /* ---------- lab tabs re-select their panel ---------- */
   $$('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
