@@ -789,7 +789,8 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .js:not(.bp-live) :is(.brand,#nav a,.hero .kicker,.hero .name,.hero .whoami,.hero .lede,.hero .actions,.hero .sale-link,.hero .hero-meta,#stage,.stats,.marquee){opacity:0;animation:bp-failsafe 0s linear 4s forwards}
 @keyframes bp-failsafe{to{opacity:1}}
 @media (max-width:640px){
-  .hud{display:none}
+  .hud{left:auto;right:12px;bottom:12px;transform:none;padding:4px;gap:0}
+  .hud .dots,.hud .sep,.hud-sec,.hud-pct{display:none}
   .name{font-size:19vw}
   .brand-meta{display:inline}
 }
@@ -2088,8 +2089,9 @@ body{font-family:var(--sans);letter-spacing:-.005em}
    - repeated items (nav links, list items, cards) are made by red-selecting the previous one
      and dragging a copy into place, then retyping
    - while building: a ruler band, full-length guide lines and a red content edge
-   - afterwards: a few cursors loosely follow the visitor's pointer, one occasionally types a
-     short comment about the section in view, the rest park faintly at the edge; hovering
+   - afterwards: a few cursors loosely follow the visitor's pointer, the rest park faintly at the
+     edge; every 3-5 s one of them types a short comment about the section in view (now and then
+     two of them trade lines), drifting over to what it is talking about; hovering
      cards, buttons and chips shows their selection box; 'Cursors: on/off' in the status pill
    Decorative layers are aria-hidden; reduced-motion users get the plain page. */
 (() => {
@@ -2354,23 +2356,57 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     }
   }
 
-  /* ---------- after the build: follow the visitor, now and then say something ---------- */
+  /* ---------- after the build: follow the visitor and keep up a light chatter ---------- */
   const FOLLOW = small ? 0 : 5; // how many cursors trail the visitor's pointer
+  // lines about the section in view; 'a|b' is a two-cursor exchange (b is the reply)
   const LINES = {
-    top: ['definitely worth hiring', 'wait, this page builds itself?', 'ok, the intro is cool'],
-    work: ['from idea to application, nice', 'these labs are interactive?'],
-    stacksquire: ['$10K for all of this?', 'a Python interpreter… in Dart?', '660+ tests. respect.'],
-    paddock: ['works with no signal?!', 'exactly-once sync, nice'],
-    multitasked: ['a heap you can play with', 'clean MVVM'],
-    certmaster: ['30+ trade certs, wow'],
-    ai: ['human in the loop, good', 'AI-accelerated, human-verified'],
-    toolkit: ['Kotlin and Flutter, nice', 'that is a deep toolkit'],
-    experience: ['security + software, good combo'],
-    education: ['3× President’s List, noted', 'honors grad, nice'],
-    contact: ['ok, I’m convinced', 'send the email already', 'definitely worth hiring'],
+    top: ['definitely worth hiring', 'wait, this page builds itself?', 'ok, the intro is cool', '1,100+ tests? ok then',
+      '3.7 GPA, noted', 'someone hire Matthew already', 'love this headline', 'Matthew, if you’re reading: nice', 'scroll down, it gets better',
+      'who designed this?|Matthew. obviously.', 'should we hire Matthew?|already drafting the offer', 'nice logo tile'],
+    work: ['from idea to application, nice', 'these labs are interactive?', 'click the lab tabs, trust me',
+      'real apps, real tests', 'four case studies, let’s go', 'keep scrolling, it gets better', 'wait, it works offline?|yep, even with no signal'],
+    stacksquire: ['$10K for all of this?', 'a Python interpreter… in Dart?', '660+ tests. respect.', 'Windows, Android and iOS',
+      'try the spaced repetition demo', 'honestly a steal at $10K', 'someone buy this already', 'runs Python offline?!',
+      '$10K?|for the whole app, yes', 'is it really for sale?|yep, $10K, all of it'],
+    paddock: ['works with no signal?!', 'exactly-once sync, nice', 'a Python bridge for timing?', 'audited writes, nice',
+      'the server decides the money. good', 'race day ready', 'try the offline outbox', 'all six phases built?',
+      'what if the track has no wifi?|that’s the whole point', 'payments, waivers, timing…|in one app, yes'],
+    multitasked: ['a heap you can play with', 'clean MVVM', 'grocery mode is genius', 'real-time sync, nice',
+      'custom merge sort, old school', 'deep links done right', 'push a task, watch it sort',
+      'who wrote the heap?|Matthew, from scratch'],
+    certmaster: ['30+ trade certs, wow', 'Stripe payments, nice', 'timed exams + flashcards', 'offline question banks, smart',
+      'study anywhere, nice', 'seeding scripts too?|for the question banks, yes'],
+    ai: ['human in the loop, good', 'AI-accelerated, human-verified', 'click through the loop', 'reviews every change? rare',
+      'plan, generate, validate. yes', 'agentic workflows, nice', 'we approve of this section',
+      'who checks the AI?|Matthew does. every change.'],
+    toolkit: ['Kotlin and Flutter, nice', 'that is a deep toolkit', 'ranked honestly, love it', 'GLSL shaders too?',
+      'Stripe, Firebase, Room… ok', 'try the filter', 'honest skill tiers, rare', 'Kotlin or Dart?|both, apparently'],
+    experience: ['security + software, good combo', 'detail-oriented, clearly', 'protocols all day, code all night',
+      'trust is earned. noted', 'security mindset, nice'],
+    education: ['3× President’s List, noted', 'honors grad, nice', '3.7 GPA, nice', '10 honor roll terms?!',
+      'B.S. in CS, done ✓', 'graduated?|with honors, yes'],
+    contact: ['ok, I’m convinced', 'send the email already', 'definitely worth hiring', 'we’ll wait', 'still here? just hire Matthew',
+      'the copy button works btw', 'last chance to say hi', 'emailing now?|emailing now.'],
   };
-  let pointer = null, lastScroll = 0, chat = null, chatsLeft = small ? 3 : 5, nextChat = performance.now() + 8000;
-  const said = new Set();
+  const BANTER = ['definitely worth hiring', 'pixel perfect', 'this is so clean', 'I’d hire Matthew', 'can we ship this?', 'LGTM',
+    'approved ✓', 'nice spacing', 'no notes', 'ok this is fun', 'wait, we’re in the portfolio?', 'do we get paid for this?',
+    '10/10 would scroll again', 'hi there', 'don’t mind us', 'just admiring',
+    'adding this to my moodboard', 'bookmarking this', 'the dark mode tho', 'love the details', 'Matthew ships', 'nice type',
+    'is it done?|it’s shipped. that’s different.', 'LGTM?|LGTM ✓', 'who’s typing?|all of us, apparently', 'ship it?|ship it.',
+    'did anyone test this?|1,100+ times, yes'];
+  const BUSY = ['hold on, placing this', 'snapping to grid…', 'one sec, kerning', 'copy, paste, align', 'who moved my frame?',
+    '8px gutter, trust me', 'almost done here', 'typing as fast as I can', 'don’t scroll yet!', 'building, one sec'];
+  const AT = { // lines that point at something specific
+    '$10K for all of this?': '#stacksquire .price', 'honestly a steal at $10K': '#stacksquire .price', '1,100+ tests? ok then': '.stats .stat:nth-child(4)',
+    '3.7 GPA, noted': '.stats .stat:nth-child(1)', '3.7 GPA, nice': '#gpa-card', 'nice logo tile': '.brand', 'love this headline': '.hero .name',
+    'try the spaced repetition demo': '#stacksquire .lab', 'try the offline outbox': '#paddock .lab', 'a heap you can play with': '#multitasked .lab',
+    'push a task, watch it sort': '#multitasked .lab', 'click through the loop': '.ai-grid .loop', 'ranked honestly, love it': '.tier',
+    'try the filter': '.kit-tools', 'the copy button works btw': '.contact-row .copy', 'click the lab tabs, trust me': '.lab-bar',
+  };
+  const SPOTS = 'h2, .case-id, .chips, .stat, .step, .card, .tier, .job, .school, .lab-bar, .price, .contact-row, .kicker, .whoami, .marquee, .btn';
+  const CH = 34, HOLD = 2300, FADE = 350, MAXTALK = small ? 1 : 2;
+  let pointer = null, lastScroll = 0, nextChat = performance.now() + 3200, lastLine = '';
+  const chats = [], said = new Set();
   window.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const p = { x: e.clientX, y: e.clientY, t: performance.now(), dx: pointer ? pointer.dx : -1, dy: pointer ? pointer.dy : 0 };
@@ -2385,29 +2421,90 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     const host = el && el.closest('article.case[id], main > section[id], footer#contact');
     return host ? host.id : 'top';
   }
-  function chatter(now) { // at most one short comment at a time, rarely, never while building or scrolling
-    if (chat || chatsLeft <= 0 || now < nextChat || ready.length || now - lastBusy < 1500 || now - lastScroll < 1200) return;
-    const pool = (LINES[sectionKey()] || LINES.top).filter(l => !said.has(l));
-    const idle = cursors.filter((c, i) => !c.job && (!pointerActive(now) || i < FOLLOW));
-    if (!pool.length || !idle.length) { nextChat = now + 4000; return; }
-    const text = pool[Math.floor(Math.random() * pool.length)];
-    said.add(text); chatsLeft--; nextChat = now + 15000 + Math.random() * 8000;
-    chat = { c: idle[0], text, t0: now };
+  function draw(pool) { // random line from a pool, no repeats until the pool is used up
+    let avail = pool.filter(l => !said.has(l) && l !== lastLine);
+    if (!avail.length) { pool.forEach(l => said.delete(l)); avail = pool.filter(l => l !== lastLine); }
+    const l = avail[Math.floor(Math.random() * avail.length)];
+    said.add(l); lastLine = l; return l;
   }
-  function drawChat(now) { // Figma-style cursor chat: a pill next to the cursor, typed, then faded
-    if (!chat) return;
-    const c = chat.c, e = now - chat.t0, typedFor = Math.max(0, e - 350);
-    if (c.job) { chat = null; return; }
-    const n = Math.min(chat.text.length, Math.floor(typedFor / 40)), doneAt = 350 + chat.text.length * 40, end = doneAt + 2800;
-    if (e > end + 400) { chat = null; return; }
-    const alpha = e > end ? 1 - (e - end) / 400 : 1, text = chat.text.slice(0, n) + (n < chat.text.length ? '|' : '');
-    ctx.save(); ctx.font = '600 12.5px Inter, system-ui, sans-serif';
-    const w = Math.max(18, ctx.measureText(text).width + 18), h = 24;
-    let x = c.x + 14; const y = c.y + 16;
-    if (x + w > W - 8) x = c.x - 14 - w;
-    ctx.globalAlpha = alpha; ctx.fillStyle = c.c; ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x, y, w, h, [3, 11, 11, 11]); else ctx.rect(x, y, w, h);
-    ctx.fill(); ctx.fillStyle = '#0b0b0c'; ctx.fillText(text, x + 9, y + 16.5); ctx.restore();
+  const inView = r => r.width > 30 && r.top > 70 && r.bottom < H - 50 && r.left > 0 && r.right < W;
+  function spotFor(key, text) { // something visible in the section to hover while talking
+    const host = document.getElementById(key) || document.body, used = chats.map(ch => ch.el);
+    const ok = e => !used.includes(e) && inView(rectOf(e)) && !e.closest('.bp-pending');
+    let els = AT[text] ? $$(AT[text]).filter(ok) : [];
+    if (!els.length) els = $$(SPOTS, host).filter(ok);
+    return els.length ? els[Math.floor(Math.random() * els.length)] : null;
+  }
+  function addChat(c, text, key, now, after) {
+    const ch = { c, text, born: now, typeAt: null, after, off: 0, el: null, fx: .45 + Math.random() * .4, qx: .6 + Math.random() * .22, qy: .3 + Math.random() * .4 };
+    const idx = cursors.indexOf(c);
+    if (c.job || (pointerActive(now) && idx < FOLLOW)) ch.near = true; // already where it should be
+    else ch.el = after && after.el ? after.el : spotFor(key, text);
+    if (after) { ch.fx = clamp(after.fx - .3, .05, .9); ch.qx = after.qx - .12; ch.qy = after.qy + .12; }
+    if (small) { ch.el = null; ch.near = false; ch.qx = 1 - 40 / W; ch.qy = 1 - 88 / H; } // phones: one quiet spot, clear of the text
+    chats.push(ch); return ch;
+  }
+  function chatter(now) { // a short comment every 3-5 s; the odd exchange between two cursors
+    if (now < nextChat || now - lastScroll < 450) return;
+    if (chats.length >= MAXTALK) { nextChat = now + 400; return; }
+    const talking = chats.map(ch => ch.c), follow = pointerActive(now);
+    const onScreen = c => c.x > 0 && c.x < W && c.y > 0 && c.y < H;
+    let pool = cursors.filter((c, i) => !talking.includes(c) && !c.job && (!follow || i < FOLLOW));
+    if (!pool.length) pool = cursors.filter(c => !talking.includes(c) && !c.job);
+    const busy = !pool.length;
+    if (busy && small) { nextChat = now + 600; return; }
+    if (busy) pool = cursors.filter(c => !talking.includes(c) && c.job && c.job.state !== 'fly' && onScreen(c));
+    if (!pool.length) { nextChat = now + 600; return; }
+    const key = sectionKey(), own = LINES[key] || LINES.top;
+    const line = busy ? draw(BUSY) : draw(Math.random() < .62 ? own : BANTER);
+    const [a, b] = line.split('|'), c = pool[Math.floor(Math.random() * pool.length)];
+    const first = addChat(c, a, key, now);
+    if (b && !chats.some(ch => ch !== first)) {
+      const rest = pool.filter(o => o !== c);
+      const other = rest.length ? rest[Math.floor(Math.random() * rest.length)] : cursors.find(o => o !== c && !o.job);
+      if (other) addChat(other, b, key, now, first);
+    }
+    nextChat = now + 3000 + Math.random() * 2000;
+  }
+  function goalOf(ch) { // where a talking cursor without a pointer to follow should be
+    if (ch.el && ch.el.isConnected) { // just past the end of the element's text, where there is room
+      if (!ch.range) { ch.range = document.createRange(); ch.range.selectNodeContents(ch.el); }
+      const box = rectOf(ch.el), t = box.width * box.height < 150000 ? ch.range.getBoundingClientRect() : box, r = t.width ? t : box;
+      if (r.bottom > 60 && r.top < H - 40) return { x: Math.min(r.right + 4, W - 30) - (ch.after ? 26 : 0), y: r.top + Math.min(r.height * .5, 20) + (ch.after ? 30 : 0) };
+    }
+    return { x: W * ch.qx, y: H * ch.qy };
+  }
+  function drawChat(now) { // Figma-style cursor chat: pills next to the cursors, typed, then faded
+    const drawn = [];
+    for (let i = 0; i < chats.length; i++) {
+      const ch = chats[i], c = ch.c;
+      if (ch.typeAt === null) {
+        const g = ch.near || c.job ? null : goalOf(ch), arrived = !g || Math.hypot(g.x - c.x, g.y - c.y) < 26 || now - ch.born > 1300;
+        const p = ch.after, pDone = p && p.typeAt !== null ? p.typeAt + p.text.length * CH + (small ? HOLD + FADE : 650) : Infinity;
+        if (p ? now > pDone && (arrived || now > pDone + 900) : arrived) ch.typeAt = now + (p ? 0 : 150);
+        else if (now - ch.born > 9000 || (p && !chats.includes(p) && p.typeAt === null)) { chats.splice(i--, 1); }
+        continue;
+      }
+      const e = now - ch.typeAt;
+      if (e < 0) continue;
+      const end = ch.text.length * CH + HOLD;
+      if (e > end + FADE) { chats.splice(i--, 1); continue; }
+      const n = Math.min(ch.text.length, Math.floor(e / CH)), alpha = e > end ? 1 - (e - end) / FADE : 1;
+      const text = ch.text.slice(0, n) + (n < ch.text.length ? '|' : '');
+      ctx.save(); ctx.font = '600 12.5px Inter, system-ui, sans-serif';
+      const w = Math.max(18, ctx.measureText(text).width + 18), h = 24, fw = ctx.measureText(ch.text).width + 18;
+      let x = c.x + 14;
+      if (c.x + 14 + fw > W - 8) x = c.x - 14 - w; // flip to the left when the full line would not fit
+      x = clamp(x, 6, Math.max(6, W - 6 - w));
+      let y = clamp(c.y + 16 + ch.off, 6, H - 6 - h);
+      for (const d of drawn) { // keep two bubbles from overlapping
+        if (x < d.x + d.w && x + w > d.x && y < d.y + d.h + 4 && y + h + 4 > d.y && ch.off < 120) { ch.off += d.y + d.h + 6 - y; y = d.y + d.h + 6; }
+      }
+      drawn.push({ x, y, w, h });
+      ctx.globalAlpha = alpha; ctx.fillStyle = c.c; ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, w, h, [3, 11, 11, 11]); else ctx.rect(x, y, w, h);
+      ctx.fill(); ctx.fillStyle = '#0b0b0c'; ctx.fillText(text, x + 9, y + 16.5); ctx.restore();
+    }
   }
 
   /* ---------- intro loader ---------- */
@@ -2430,7 +2527,8 @@ body{font-family:var(--sans);letter-spacing:-.005em}
         const r = rectOf(job.el);
         if (r.bottom < -300 || r.top > H + 300 || now - job.readyAt > 4500) { finish(job); ready.splice(i, 1); continue; }
         if (job.after && !['type', 'fill', 'done'].includes(job.after.state)) { i++; continue; }
-        const free = cursors.filter(c => !c.job || c.job.kind === 'peek');
+        let free = cursors.filter(c => (!c.job || c.job.kind === 'peek') && !chats.some(ch => ch.c === c)); // let talkers finish
+        if (!free.length) free = cursors.filter(c => !c.job || c.job.kind === 'peek');
         if (!free.length) break;
         free.sort((a, b) => Math.hypot(a.x - r.left, a.y - r.top) - Math.hypot(b.x - r.left, b.y - r.top));
         if (free[0].job) { free[0].job.el.classList.remove('bp-sel'); release(free[0].job, 0); }
@@ -2468,8 +2566,8 @@ body{font-family:var(--sans);letter-spacing:-.005em}
               gx = pointer.x + Math.cos(a) * rad; gy = pointer.y + Math.sin(a) * rad * .8;
             }
             c.aT = .85;
-          } else if (chat && chat.c === c) { // without a pointer, comment from a quiet spot
-            gx = small ? W * .1 : W - 320; gy = small ? H - 170 : H * .7; c.aT = 1;
+          } else if (chats.some(ch => ch.c === c)) { // a talker drifts over to what it is talking about
+            const g = goalOf(chats.find(ch => ch.c === c)); gx = g.x; gy = g.y; c.aT = 1;
           } else { // park faintly along the right edge
             gx = W - (small ? 14 : 28) - (idx % 2) * (small ? 8 : 18) + Math.sin(t * .6 + c.ph) * 3;
             gy = H * (.2 + .055 * idx) + Math.cos(t * .5 + c.ph) * 3; c.aT = .2;
@@ -2525,7 +2623,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     muted = m;
     try { localStorage.setItem('mb-cursors', m ? 'off' : 'on'); } catch (e) { /* storage unavailable */ }
     btn.textContent = m ? 'Cursors: off' : 'Cursors: on'; btn.setAttribute('aria-pressed', String(!m));
-    if (m) { jobs.forEach(finish); ready.length = 0; chat = null; canvas.style.display = 'none'; ruler.classList.remove('on'); hov.box.style.display = 'none'; loader.remove(); }
+    if (m) { jobs.forEach(finish); ready.length = 0; chats.length = 0; canvas.style.display = 'none'; ruler.classList.remove('on'); hov.box.style.display = 'none'; loader.remove(); }
     else { canvas.style.display = ''; wake(); }
   }
   btn.addEventListener('click', () => setMuted(!muted));
