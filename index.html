@@ -753,25 +753,25 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .mail a{font:500 clamp(15px,1.9vw,22px)/1 var(--mono);letter-spacing:-.02em;background:var(--ink);color:#0b0b0c;padding:16px 18px;border:0;border-radius:3px}
 .mail a:hover{background:#fff;color:#0b0b0c}
 .viewer-head h2{font:700 1.5rem/1 var(--display);letter-spacing:-.04em;text-transform:none}
-.js .reveal{transform:none;transition:opacity .45s ease}
 
 /* ---------- blueprint build layer ---------- */
+.js .reveal{opacity:1;transform:none;transition:none}
+.bp-pending{opacity:0!important}
+.bp-show{transition:opacity .38s ease}
+.bp-ghost{color:transparent!important;-webkit-text-fill-color:transparent!important}
+.bp-caret{display:inline-block;width:0;height:.92em;border-left:2px solid var(--bp);margin-right:-2px;vertical-align:-.1em}
 .bp-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:55;pointer-events:none}
-.bp-box{position:absolute;border:1px solid var(--bp);background:#3d7bff0c;opacity:0;transition:opacity .22s ease}
-.bp-box.on{opacity:1}
+.bp-box{position:absolute;border:1px solid var(--bp);background:#3d7bff0a;transition:opacity .45s ease}
+.bp-box.out{opacity:0}
 .bp-box i{position:absolute;width:7px;height:7px;background:var(--bg);border:1px solid var(--bp)}
-.bp-box i:nth-child(1){left:-4px;top:-4px}.bp-box i:nth-child(2){right:-4px;top:-4px}
-.bp-box i:nth-child(3){left:-4px;bottom:-4px}.bp-box i:nth-child(4){right:-4px;bottom:-4px}
+.bp-box i:nth-of-type(1){left:-4px;top:-4px}.bp-box i:nth-of-type(2){right:-4px;top:-4px}
+.bp-box i:nth-of-type(3){left:-4px;bottom:-4px}.bp-box i:nth-of-type(4){right:-4px;bottom:-4px}
 .bp-box b{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);background:var(--bp);color:#fff;font:500 10px/1 var(--mono);padding:3px 5px;border-radius:2px;white-space:nowrap}
-.bp-box.alt{border-color:var(--red);background:#ff4b3e0a}
-.bp-box.alt i{border-color:var(--red)}.bp-box.alt b{background:var(--red)}
-.bp-guide{position:absolute;opacity:0;transition:opacity .3s ease}
-.bp-guide.h{height:1px;background:linear-gradient(90deg,transparent,#3d7bff88 10%,#3d7bff88 90%,transparent)}
-.bp-guide.v{width:1px;background:#ff4b3ebb}
-.bp-guide.on{opacity:1}
-.bp-wait{clip-path:inset(-10% 100% -10% 0)}
-.bp-type{clip-path:inset(-10% 100% -10% 0);animation:bp-type .72s steps(16,end) forwards}
-@keyframes bp-type{to{clip-path:inset(-10% 0 -10% 0)}}
+.bp-box.media{background:#7d879b4d;transition:background .45s ease,opacity .45s ease}
+.bp-box.media::after{content:'';position:absolute;left:50%;top:50%;width:28px;height:22px;margin:-11px 0 0 -14px;border:1.5px solid #dfe6f2b0;border-radius:3px;
+  background:radial-gradient(circle at 30% 34%,#dfe6f2b0 0 2.6px,transparent 3.2px),linear-gradient(140deg,transparent 58%,#dfe6f280 59%);transition:opacity .3s ease}
+.bp-box.media.filled{background:transparent}
+.bp-box.media.filled::after{opacity:0}
 .swarm{position:fixed;inset:0;z-index:58;pointer-events:none}
 .ruler{position:fixed;left:0;right:0;top:68px;height:18px;z-index:57;pointer-events:none;opacity:0;transition:opacity .5s ease;border-bottom:1px solid #3d7bff55;
   background:repeating-linear-gradient(90deg,#3d7bff70 0 1px,transparent 1px 10px) left bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,#3d7bffb0 0 1px,transparent 1px 100px) left bottom/100% 11px no-repeat,#0b0b0ccc}
@@ -782,9 +782,8 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .hud .dots i{width:9px;height:9px;border-radius:50%;margin-left:-3px;border:1.5px solid #0f0f11}
 .hud b{color:var(--ink);font-weight:500}
 .hud .sep{width:1px;height:12px;background:var(--line-2)}
-/* hero is built in by the intro; shown anyway after 2.6 s if scripts fail */
-.js .hero .kicker,.js #hero-name,.js .hero .whoami,.js .hero .lede,.js .hero .actions,.js .hero .sale-link,.js .hero .hero-meta,.js #stage{opacity:0;animation:bp-failsafe 0s linear 2.6s forwards}
-.js .hero .bp-in,.js #hero-name.bp-in,.js #stage.bp-in{opacity:1;animation:none;transition:opacity .35s ease}
+/* above-the-fold pieces stay hidden until the build script takes over; shown anyway after 4 s if it never does */
+.js:not(.bp-live) :is(.brand,#nav a,.hero .kicker,.hero .name,.hero .whoami,.hero .lede,.hero .actions,.hero .sale-link,.hero .hero-meta,#stage,.stats,.marquee){opacity:0;animation:bp-failsafe 0s linear 4s forwards}
 @keyframes bp-failsafe{to{opacity:1}}
 @media (max-width:640px){
   .hud{display:none}
@@ -793,10 +792,10 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 }
 @media (prefers-reduced-motion:reduce){
   .swarm,.ruler,.bp-layer{display:none}
-  .js .hero .kicker,.js #hero-name,.js .hero .whoami,.js .hero .lede,.js .hero .actions,.js .hero .sale-link,.js .hero .hero-meta,.js #stage{opacity:1;animation:none}
-  .bp-type,.bp-wait{clip-path:none;animation:none}
+  .js :is(.brand,#nav a,.hero .kicker,.hero .name,.hero .whoami,.hero .lede,.hero .actions,.hero .sale-link,.hero .hero-meta,#stage,.stats,.marquee){opacity:1;animation:none}
+  .bp-pending{opacity:1!important}
 }
-@media print{.swarm,.ruler,.bp-layer,.hud{display:none!important}}
+@media print{.swarm,.ruler,.bp-layer,.hud{display:none!important}.bp-pending{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -2021,154 +2020,244 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 })();
 </script>
 <script>
-/* Blueprint layer: design-tool selection boxes that "build" each section as it scrolls in,
-   a swarm of multiplayer cursors, an intro ruler and a status pill. Decorative only:
-   everything is aria-hidden, and reduced-motion users get the plain page. */
+/* Blueprint build: multiplayer-style cursors construct the page as it scrolls into view.
+   Each element starts hidden; a cursor flies to it, drags out a blue wireframe box
+   (grey placeholder for media), then types its text or fades its content in.
+   Decorative layers are aria-hidden; reduced-motion users get the plain page. */
 (() => {
   'use strict';
+  const root = document.documentElement;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const HERO = ['.hero .kicker', '#hero-name', '.hero .whoami', '.hero .lede', '.hero .actions', '.hero .sale-link', '.hero .hero-meta', '#stage'];
-  const showHero = () => HERO.forEach(s => { const el = $(s); if (el) el.classList.add('bp-in'); });
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { showHero(); return; }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { root.classList.add('bp-live'); return; }
 
-  const COLORS = ['#ff4b3e', '#ff8a1f', '#ffd23d', '#2fd27a', '#3dd6e0', '#3d7bff', '#a98bff', '#ff6fb5'];
-  const small = () => window.innerWidth < 700;
+  /* ---------- what gets built, and how ---------- */
+  const PLAN = [
+    ['media', '#stage, .case .fan, .ai-grid .loop'],
+    ['text', '#nav a:not(.nav-cta), .hero .kicker, .hero .name > span, .hero .lede, .sec-label, .sec-head h2, .sec-intro, .case-id, .case-lede, .case-desc, .case .points li, .case-note, #contact-title > span, .contact-lede'],
+    ['box', '.brand, .nav-cta, .hero .whoami, .hero .actions > *, .hero .sale-link, .hero .hero-meta, .stats .stat, .marquee, .case-links > *, .case .chips, .sale, .lab, .other, .ai-grid .step, .ai-cards .card, .kit-tools, .tier, .job, .school, .edu-side .card, .contact-row, .foot'],
+  ];
+  const jobs = [], picked = [];
+  for (const [kind, sel] of PLAN) {
+    for (const el of $$(sel)) {
+      if (!el.getClientRects().length || picked.some(p => p.contains(el) || el.contains(p))) continue;
+      picked.push(el); jobs.push({ el, kind, state: 'wait' });
+    }
+  }
+  jobs.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  jobs.forEach(j => j.el.classList.add('bp-pending'));
+  root.classList.add('bp-live'); // hand over from the CSS pre-hide to per-element pending
+
+  const COLORS = ['#ff4b3e', '#ff8a1f', '#ffd23d', '#2fd27a', '#3dd6e0', '#3d7bff', '#a98bff', '#ff6fb5', '#ff4b3e', '#2fd27a'];
+  const small = window.innerWidth < 700;
   const make = (tag, cls, parent = document.body) => { const e = document.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); parent.appendChild(e); return e; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-  /* ---------------- cursor swarm ---------------- */
-  const swarm = (() => {
-    const canvas = make('canvas', 'swarm'), ctx = canvas.getContext('2d');
-    let W = 0, H = 0;
-    const resize = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize(); window.addEventListener('resize', resize);
-    const n = small() ? 7 : 14;
-    const bots = Array.from({ length: n }, (_, i) => {
-      const a = i * 2.39996, rad = 46 + i * 11;
-      return { x: W * .5 + Math.cos(a) * 30, y: H * .5 + Math.sin(a) * 30, vx: Math.cos(a) * 3, vy: Math.sin(a) * 3,
-        ox: Math.cos(a) * rad, oy: Math.sin(a) * rad * .7, ux: Math.cos(a * 1.7), uy: Math.sin(a * 1.3),
-        k: .0016 + (i % 5) * .00035, c: COLORS[i % COLORS.length], ph: i * .7, trail: [], alpha: .5 };
+  /* ---------- reveal helpers ---------- */
+  function show(el) { el.classList.add('bp-show'); requestAnimationFrame(() => el.classList.remove('bp-pending')); }
+  function prepType(el) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+    const nodes = []; for (let n; (n = walk.nextNode());) nodes.push(n);
+    const parts = nodes.map(node => {
+      const ghost = document.createElement('span'); ghost.className = 'bp-ghost'; ghost.textContent = node.nodeValue;
+      const shown = document.createTextNode(''); node.parentNode.replaceChild(ghost, node); ghost.parentNode.insertBefore(shown, ghost);
+      return { shown, ghost, text: ghost.textContent };
     });
-    let target = null, targetUntil = 0, mouse = null, raf = 0, prev = 0;
-    window.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
-    const TIP = Math.atan2(-14, -5); // direction the arrow tip points in its own drawing space
-    function arrow(x, y, ang, color, alpha) {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(ang - TIP); ctx.globalAlpha = alpha; ctx.fillStyle = color;
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 15); ctx.lineTo(3.7, 11.3); ctx.lineTo(6.3, 17.2); ctx.lineTo(8.6, 16.2); ctx.lineTo(6.1, 10.4); ctx.lineTo(11, 10.3); ctx.closePath();
-      ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(11,11,12,.9)'; ctx.stroke(); ctx.restore();
-    }
-    function step(now) {
-      const dt = Math.min(2.5, (now - prev) / 16.67 || 1); prev = now;
-      const t = now / 1000, aimed = target && now < targetUntil, chasing = mouse && now - mouse.t < 1800;
-      ctx.clearRect(0, 0, W, H);
-      for (const b of bots) {
-        let gx, gy, k = b.k;
-        if (aimed) { gx = target.x + b.ox * .45 * Math.cos(t * .9 + b.ph); gy = target.y + b.oy * .45 * Math.sin(t * .9 + b.ph); k *= 2.2; }
-        else if (chasing) { gx = mouse.x + b.ox * 1.4; gy = mouse.y + b.oy * 1.4; }
-        else { gx = W * (.5 + .42 * b.ux * Math.cos(t * .11 + b.ph)); gy = H * (.5 + .38 * b.uy * Math.sin(t * .13 + b.ph)); }
-        b.alpha += ((aimed ? .95 : chasing ? .8 : .45) - b.alpha) * .05 * dt;
-        b.vx += ((gx - b.x) * k - b.vx * .045 + Math.sin(t * 1.7 + b.ph * 3) * .06) * dt;
-        b.vy += ((gy - b.y) * k - b.vy * .045 + Math.cos(t * 1.3 + b.ph * 2) * .06) * dt;
-        const sp = Math.hypot(b.vx, b.vy), max = 11;
-        if (sp > max) { b.vx *= max / sp; b.vy *= max / sp; }
-        b.x += b.vx * dt; b.y += b.vy * dt;
-        const ang = Math.atan2(b.vy, b.vx);
-        b.trail.unshift({ x: b.x, y: b.y }); if (b.trail.length > 5) b.trail.pop();
-        if (sp > 4.5) b.trail.slice(1).forEach((p, i) => arrow(p.x, p.y, ang, b.c, (.32 - i * .07) * b.alpha));
-        arrow(b.x, b.y, ang, b.c, b.alpha);
+    const caret = document.createElement('i'); caret.className = 'bp-caret'; caret.setAttribute('aria-hidden', 'true');
+    if (parts[0]) parts[0].ghost.parentNode.insertBefore(caret, parts[0].ghost);
+    return { parts, caret, total: parts.reduce((n, p) => n + p.text.length, 0) };
+  }
+  function setTyped(t, count) {
+    let left = count, placed = false;
+    for (const p of t.parts) {
+      const k = clamp(left, 0, p.text.length); left -= k;
+      if (p.shown.nodeValue.length !== k) { p.shown.nodeValue = p.text.slice(0, k); p.ghost.textContent = p.text.slice(k); }
+      if (!placed && k < p.text.length) { // the caret sits where typing is happening now
+        placed = true;
+        if (t.caret.nextSibling !== p.ghost) p.ghost.parentNode.insertBefore(t.caret, p.ghost);
       }
-      raf = document.hidden ? 0 : requestAnimationFrame(step);
     }
-    const wake = () => { if (!raf && !document.hidden) { prev = performance.now(); raf = requestAnimationFrame(step); } };
-    document.addEventListener('visibilitychange', wake);
-    wake();
-    return { attract(x, y, ms) { target = { x, y }; targetUntil = performance.now() + ms; } };
-  })();
+  }
+  function endType(t) {
+    for (const p of t.parts) { if (p.ghost.parentNode) { p.ghost.parentNode.replaceChild(document.createTextNode(p.text), p.ghost); p.shown.remove(); } }
+    t.caret.remove();
+  }
+  function finish(job) { // instant reveal, used for fast-forwarding and errors
+    if (job.state === 'done') return;
+    if (job.typing) endType(job.typing);
+    if (job.box) job.box.remove();
+    if (job.cursor) job.cursor.job = null;
+    job.state = 'done'; job.el.classList.remove('bp-pending');
+  }
 
-  /* ---------------- selection boxes, guides and typing ---------------- */
+  /* ---------- wireframe layer ---------- */
   const layer = make('div', 'bp-layer');
-  const live = () => layer.querySelectorAll('.bp-box').length;
-  function frame(el, { hold = 900, guides = false, alt = false } = {}) {
-    const r = el.getBoundingClientRect();
-    if (r.width < 8 || r.height < 8 || r.bottom < 0 || r.top > window.innerHeight || live() > 9) return;
-    const x = r.left + window.scrollX, y = r.top + window.scrollY, pad = 6;
-    const box = make('div', 'bp-box' + (alt ? ' alt' : ''), layer);
-    box.style.cssText = `left:${x - pad}px;top:${y - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
-    box.innerHTML = `<i></i><i></i><i></i><i></i><b>${Math.round(r.width)} × ${Math.round(r.height)}</b>`;
-    const parts = [box];
-    if (guides) {
-      const W = document.documentElement.clientWidth;
-      for (const gy of [y - pad, y + r.height + pad]) { const g = make('div', 'bp-guide h', layer); g.style.cssText = `left:0;top:${gy}px;width:${W}px`; parts.push(g); }
-      const v = make('div', 'bp-guide v', layer); v.style.cssText = `left:${x - pad}px;top:${y - 80}px;height:${r.height + 160}px`; parts.push(v);
-    }
-    requestAnimationFrame(() => parts.forEach(p => p.classList.add('on')));
-    setTimeout(() => { parts.forEach(p => p.classList.remove('on')); setTimeout(() => parts.forEach(p => p.remove()), 450); }, hold);
-    swarm.attract(Math.min(r.right + 28, window.innerWidth - 36), Math.max(40, Math.min(r.top + 18, window.innerHeight - 60)), hold + 400);
+  function placeBox(job, fw, fh) {
+    const r = job.el.getBoundingClientRect(), pad = 4;
+    const w = (r.width + pad * 2) * fw, h = (r.height + pad * 2) * fh;
+    job.box.style.cssText = `left:${r.left + window.scrollX - pad}px;top:${r.top + window.scrollY - pad}px;width:${w}px;height:${h}px`;
+    job.badge.textContent = Math.round(Math.max(0, w - pad * 2)) + ' × ' + Math.round(Math.max(0, h - pad * 2));
+    return { r, x: r.left - pad + w, y: r.top - pad + h };
   }
-  function type(el, delay = 0) {
-    if (!el || el.dataset.typed) return;
-    el.dataset.typed = '1'; el.style.animationDelay = delay + 'ms'; el.classList.remove('bp-wait'); el.classList.add('bp-type');
-    el.addEventListener('animationend', () => { el.classList.remove('bp-type'); el.style.animationDelay = ''; }, { once: true });
+  function flash(el) { // lab tabs: quick re-select of the new panel
+    const job = { el, box: make('div', 'bp-box', layer) }; job.badge = make('b', '', job.box);
+    for (let i = 0; i < 4; i++) make('i', '', job.box);
+    placeBox(job, 1, 1); setTimeout(() => job.box.classList.add('out'), 500); setTimeout(() => job.box.remove(), 950);
   }
 
-  /* ---------------- intro: ruler, nav, hero ---------------- */
-  const ruler = make('div', 'ruler');
-  for (let px = 100; px < window.innerWidth; px += 100) { const s = document.createElement('span'); s.style.left = px + 'px'; s.textContent = px; ruler.appendChild(s); }
-  requestAnimationFrame(() => ruler.classList.add('on'));
-  setTimeout(() => ruler.classList.remove('on'), 2300);
-  [$('.brand'), ...$$('#nav a')].filter(el => el && el.getClientRects().length).forEach((el, i) => setTimeout(() => frame(el, { hold: 480 }), 50 * i));
-  HERO.forEach((sel, i) => {
-    const el = $(sel); if (!el) return;
-    setTimeout(() => {
-      el.classList.add('bp-in');
-      if (sel === '#hero-name') { $$(':scope > span', el).forEach((line, k) => type(line, k * 240)); frame(el, { hold: 1100, guides: true }); }
-      else frame(el, { hold: 650, alt: sel === '.hero .sale-link' });
-    }, 160 + 105 * i);
+  /* ---------- cursors ---------- */
+  const canvas = make('canvas', 'swarm'), ctx = canvas.getContext('2d');
+  let W = 0, H = 0;
+  const resize = () => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize(); window.addEventListener('resize', resize);
+  const cursors = Array.from({ length: small ? 6 : 10 }, (_, i) => {
+    const a = i * 2.39996;
+    return { x: W / 2 + Math.cos(a) * 18, y: H * .46 + Math.sin(a) * 18, vx: 0, vy: 0, c: COLORS[i], job: null, mode: 'arrow', trail: [], ph: i * .9, alpha: 1 };
   });
+  function drawArrow(x, y, ang, color, a) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha = a; ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 15); ctx.lineTo(3.7, 11.3); ctx.lineTo(6.3, 17.2); ctx.lineTo(8.6, 16.2); ctx.lineTo(6.1, 10.4); ctx.lineTo(11, 10.3); ctx.closePath();
+    ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(11,11,12,.9)'; ctx.stroke(); ctx.restore();
+  }
+  function drawCross(x, y, color) {
+    ctx.save(); ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(11,11,12,.9)'; ctx.lineWidth = 4; ctx.beginPath();
+    ctx.moveTo(x - 7, y); ctx.lineTo(x + 7, y); ctx.moveTo(x, y - 7); ctx.lineTo(x, y + 7); ctx.stroke();
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+  }
+  function drawBeam(x, y, color) {
+    ctx.save(); ctx.globalAlpha = 1; ctx.lineCap = 'round'; ctx.beginPath();
+    ctx.moveTo(x - 3.5, y - 9); ctx.lineTo(x + 3.5, y - 9); ctx.moveTo(x, y - 9); ctx.lineTo(x, y + 9); ctx.moveTo(x - 3.5, y + 9); ctx.lineTo(x + 3.5, y + 9);
+    ctx.strokeStyle = 'rgba(11,11,12,.9)'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+  }
 
-  /* ---------------- build sections as they scroll in ---------------- */
-  let next = 0;
-  const queue = fn => { const now = performance.now(); next = Math.max(next, now); setTimeout(fn, Math.min(next - now, 300)); next += 110; };
-  $$('.sec-head h2, .case-top h3, #contact-title > span').forEach(h => {
-    if (h.getBoundingClientRect().top > window.innerHeight * .86) h.classList.add('bp-wait');
-  });
+  /* ---------- scheduling ---------- */
+  const ready = [];
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     io.unobserve(en.target);
-    const el = en.target;
-    const heading = el.matches('.sec-head') ? $('h2', el) : el.matches('.case-top') ? $('h3', el) : null;
-    if (heading) type(heading);
-    if (el.id === 'contact-title') $$(':scope > span', el).forEach((line, k) => type(line, k * 240));
-    queue(() => {
-      frame(el, { hold: heading || el.id === 'contact-title' ? 1000 : 750, guides: !!heading });
-    });
-  }), { rootMargin: '0px 0px -14% 0px' });
-  $$('.sec-head, .case-top, .reveal:not(.sec-head), #contact-title').forEach(el => io.observe(el));
-  // switching a lab tab re-selects the panel, like clicking a frame in a design tool
+    const job = jobs.find(j => j.el === en.target);
+    if (job && job.state === 'wait') { job.state = 'ready'; job.readyAt = performance.now(); ready.push(job); }
+  }), { rootMargin: '0px 0px -2% 0px' });
+  jobs.forEach(j => io.observe(j.el));
+
+  function start(cursor, job, now) {
+    job.state = 'fly'; job.cursor = cursor; job.t0 = now; cursor.job = job; cursor.mode = 'arrow';
+    job.speed = clamp(cursors.length / Math.max(1, ready.length + 1), .4, 1);
+  }
+  function tick(job, cursor, now, dt) {
+    const el = job.el;
+    if (job.state === 'fly') {
+      const r = el.getBoundingClientRect(), tx = r.left - 4, ty = r.top - 4;
+      const k = clamp(.16 * dt / job.speed, .05, .6);
+      cursor.vx = (tx - cursor.x) * k; cursor.vy = (ty - cursor.y) * k;
+      cursor.x += cursor.vx; cursor.y += cursor.vy;
+      if (Math.hypot(tx - cursor.x, ty - cursor.y) < 3 || now - job.t0 > 900 * job.speed) {
+        cursor.x = tx; cursor.y = ty; cursor.vx = cursor.vy = 0;
+        job.box = make('div', 'bp-box' + (job.kind === 'media' ? ' media' : ''), layer); job.badge = make('b', '', job.box);
+        for (let i = 0; i < 4; i++) make('i', '', job.box);
+        job.state = 'draw'; job.t0 = now; job.dur = clamp(220 + (r.width + r.height) * .22, 260, 620) * job.speed; cursor.mode = 'cross';
+      }
+    } else if (job.state === 'draw') {
+      const p = ease(clamp((now - job.t0) / job.dur, 0, 1)), at = placeBox(job, Math.max(p, .02), Math.max(p, .02));
+      cursor.x = at.x; cursor.y = at.y;
+      if (p >= 1) {
+        job.t0 = now;
+        if (job.kind === 'text') {
+          job.typing = prepType(el); el.classList.remove('bp-pending'); job.state = 'type'; cursor.mode = 'beam';
+          job.dur = clamp(job.typing.total * 13, 240, 1100) * job.speed;
+        } else { show(el); job.state = 'fill'; job.dur = 420 * job.speed; cursor.mode = 'arrow'; if (job.kind === 'media') job.box.classList.add('filled'); }
+      }
+    } else if (job.state === 'type') {
+      placeBox(job, 1, 1);
+      const p = clamp((now - job.t0) / job.dur, 0, 1);
+      setTyped(job.typing, Math.round(job.typing.total * p));
+      const c = job.typing.caret.getBoundingClientRect();
+      if (c.height) { cursor.x += (c.right + 6 - cursor.x) * .5; cursor.y += (c.top + c.height / 2 - cursor.y) * .5; }
+      if (p >= 1) { endType(job.typing); job.typing = null; job.state = 'fill'; job.t0 = now; job.dur = 160; cursor.mode = 'arrow'; }
+    } else if (job.state === 'fill') {
+      const at = placeBox(job, 1, 1); cursor.x += (at.x + 6 - cursor.x) * .3; cursor.y += (at.y + 4 - cursor.y) * .3;
+      if (now - job.t0 > job.dur) {
+        const box = job.box; setTimeout(() => box.classList.add('out'), 260); setTimeout(() => box.remove(), 800);
+        job.state = 'done'; cursor.job = null; job.cursor = null;
+      }
+    }
+  }
+
+  let prev = performance.now(), raf = 0;
+  function frame(now) {
+    const dt = clamp((now - prev) / 16.67, .2, 3); prev = now;
+    // assign ready jobs to free cursors (nearest cursor first)
+    for (let i = 0; i < ready.length;) {
+      const job = ready[i];
+      if (job.state !== 'ready') { ready.splice(i, 1); continue; }
+      const r = job.el.getBoundingClientRect();
+      if (r.bottom < -300 || r.top > H + 300 || now - job.readyAt > 3500) { finish(job); ready.splice(i, 1); continue; } // scrolled past or waited too long
+      const free = cursors.filter(c => !c.job);
+      if (!free.length) break;
+      free.sort((a, b) => Math.hypot(a.x - r.left, a.y - r.top) - Math.hypot(b.x - r.left, b.y - r.top));
+      start(free[0], job, now); ready.splice(i, 1);
+    }
+    ctx.clearRect(0, 0, W, H);
+    const t = now / 1000;
+    for (const c of cursors) {
+      const px = c.x, py = c.y;
+      if (c.job) { try { tick(c.job, c, now, dt); } catch (e) { finish(c.job); } }
+      else { // idle: drift near the right edge, out of the way of the text
+        const gx = W * (small ? .86 : .9) + Math.cos(t * .4 + c.ph) * 40, gy = H * (.3 + .08 * (cursors.indexOf(c) % 6)) + Math.sin(t * .5 + c.ph) * 30;
+        c.vx += ((gx - c.x) * .002 - c.vx * .06) * dt; c.vy += ((gy - c.y) * .002 - c.vy * .06) * dt; c.x += c.vx * dt; c.y += c.vy * dt;
+      }
+      // rotate so the arrow tip (pointing up-left at rest) leads in the direction of travel
+      const sp = Math.hypot(c.x - px, c.y - py), ang = sp > 1 ? Math.atan2(c.y - py, c.x - px) - Math.atan2(-15, -6) : 0;
+      c.alpha += ((c.job ? 1 : .55) - c.alpha) * .08 * dt;
+      c.trail.unshift({ x: c.x, y: c.y }); if (c.trail.length > 6) c.trail.pop();
+      if (c.mode === 'cross') drawCross(c.x, c.y, c.c);
+      else if (c.mode === 'beam') drawBeam(c.x, c.y, c.c);
+      else {
+        if (sp > 6) c.trail.slice(1).forEach((p, i) => drawArrow(p.x, p.y, ang, c.c, (.35 - i * .06) * c.alpha));
+        drawArrow(c.x, c.y, sp > 6 ? ang : 0, c.c, c.alpha);
+      }
+    }
+    raf = document.hidden ? 0 : requestAnimationFrame(frame);
+  }
+  const wake = () => { if (!raf && !document.hidden) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    ready.slice().forEach(finish); // anything that queued while the tab was hidden appears at once
+    wake();
+  });
+  wake();
+  const revealAll = () => jobs.forEach(finish);
+  window.addEventListener('beforeprint', revealAll);
+  window.addEventListener('error', revealAll);
+
+  /* ---------- intro ruler ---------- */
+  const ruler = make('div', 'ruler');
+  for (let px = 100; px < W; px += 100) { const s = document.createElement('span'); s.style.left = px + 'px'; s.textContent = px; ruler.appendChild(s); }
+  requestAnimationFrame(() => ruler.classList.add('on'));
+  setTimeout(() => ruler.classList.remove('on'), 2800);
+
+  /* ---------- lab tabs re-select their panel ---------- */
   $$('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
     const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    if (panel) requestAnimationFrame(() => frame(panel, { hold: 600 }));
+    if (panel) requestAnimationFrame(() => flash(panel));
   }));
 
-  /* ---------------- status pill ---------------- */
+  /* ---------- status pill ---------- */
   const hud = make('div', 'hud');
   hud.innerHTML = '<span class="dots">' + COLORS.slice(0, 6).map(c => `<i style="background:${c}"></i>`).join('') +
-    '</span><span>matthewbaerg.dev</span><span class="sep"></span><b class="hud-sec">[00] Intro</b><span class="sep"></span><span class="hud-pct">0%</span>';
+    `</span><span>${cursors.length} cursors</span><span class="sep"></span><b class="hud-sec">[00] Intro</b><span class="sep"></span><span class="hud-pct">0%</span>`;
   const secEl = $('.hud-sec', hud), pctEl = $('.hud-pct', hud);
   const sections = $$('main > section[id], footer#contact');
   const names = new Map(sections.map(s => {
-    const lab = $('.sec-label', s);
-    return [s, lab ? '[' + lab.querySelector('b').textContent + '] ' + lab.textContent.replace(lab.querySelector('b').textContent, '').trim() : '[00] Intro'];
+    const lab = $('.sec-label', s), b = lab && lab.querySelector('b');
+    return [s, lab ? `[${b.textContent}] ${lab.textContent.replace(b.textContent, '').trim()}` : '[00] Intro'];
   }));
-  const secIO = new IntersectionObserver(entries => entries.forEach(en => {
-    if (en.isIntersecting) secEl.textContent = names.get(en.target);
-  }), { rootMargin: '-45% 0px -50% 0px' });
+  const secIO = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) secEl.textContent = names.get(en.target); }), { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach(s => secIO.observe(s));
   let hudRaf = 0;
   window.addEventListener('scroll', () => {
