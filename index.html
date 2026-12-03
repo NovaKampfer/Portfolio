@@ -782,6 +782,9 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .hud .dots i{width:9px;height:9px;border-radius:50%;margin-left:-3px;border:1.5px solid #0f0f11}
 .hud b{color:var(--ink);font-weight:500}
 .hud .sep{width:1px;height:12px;background:var(--line-2)}
+.hud-btn{pointer-events:auto;font:inherit;color:var(--ink);background:none;border:1px solid var(--line-2);border-radius:3px;padding:4px 7px;cursor:pointer}
+.hud-btn:hover{border-color:#4a4a52}
+.hud-btn[aria-pressed="false"]{color:var(--muted)}
 /* above-the-fold pieces stay hidden until the build script takes over; shown anyway after 4 s if it never does */
 .js:not(.bp-live) :is(.brand,#nav a,.hero .kicker,.hero .name,.hero .whoami,.hero .lede,.hero .actions,.hero .sale-link,.hero .hero-meta,#stage,.stats,.marquee){opacity:0;animation:bp-failsafe 0s linear 4s forwards}
 @keyframes bp-failsafe{to{opacity:1}}
@@ -2085,8 +2088,9 @@ body{font-family:var(--sans);letter-spacing:-.005em}
    - repeated items (nav links, list items, cards) are made by red-selecting the previous one
      and dragging a copy into place, then retyping
    - while building: a ruler band, full-length guide lines and a red content edge
-   - afterwards: idle cursors fly in flocks and keep selecting finished elements; hovering
-     cards, buttons and chips shows their selection box
+   - afterwards: a few cursors loosely follow the visitor's pointer, one occasionally types a
+     short comment about the section in view, the rest park faintly at the edge; hovering
+     cards, buttons and chips shows their selection box; 'Cursors: on/off' in the status pill
    Decorative layers are aria-hidden; reduced-motion users get the plain page. */
 (() => {
   'use strict';
@@ -2101,9 +2105,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     ['text', '#nav a:not(.nav-cta), .hero .kicker, .hero .name > span, .hero .lede, .sec-label, .sec-head h2, .sec-intro, .case-id, .case-lede, .case-desc, .case .points li, .case-note, #contact-title > span, .contact-lede'],
     ['box', '.brand, .nav-cta, .hero .whoami, .hero .actions > *, .hero .sale-link, .hero .hero-meta, .stats .stat, .marquee, .case-links > *, .case .chips, .sale, .lab, .other, .ai-grid .step, .ai-cards .card, .kit-tools, .tier, .job, .school, .edu-side .card, .contact-row, .foot-col, .foot-base'],
   ];
-  const DUP = '#nav a:not(.nav-cta), .hero .actions > *, .stats .stat, .case .points li, .ai-grid .step, .ai-cards .card, .tier, .foot-col';
-  const INSPECT = '.btn, .btn-sm, .chip, .stat, .step, .card, .tier, .flow > li, .points li, .foot-col a, .sale-link, .sec-label, .mini-label, .case-num, .eyebrow';
-  const HILITE = '.chip, .foot-col a, .sec-label, .mini-label, .eyebrow, .case-num';
+  const DUP = '#nav a:not(.nav-cta), .hero .actions > *, .stats .stat, .case .points li, .ai-grid .step, .ai-cards .card, .tier';
   const STRUCT = [
     ['.lab', '.lab-bar, .panel-intro, .flash, .mem > div, .curve, .revlog, .heap-ctrl, .heap-tree, .next-up, .heap-array, .sorted, .flow > li, .legend, .share, .cc, .tk, .cells, .cells-cap, .ob-ctrl, .queue, .server, .panel-note'],
     ['.sale', '.price, .sale-body > strong, .sale-body > p, .sale-list, .sale-cta > *'],
@@ -2301,8 +2303,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       const k = clamp(.17 * dt / job.speed, .05, .6); c.x += (tx - c.x) * k; c.y += (ty - c.y) * k;
       if (Math.hypot(tx - c.x, ty - c.y) < 3 || now - job.t0 > 900 * job.speed) {
         c.x = tx; c.y = ty; job.t0 = now;
-        if (job.kind === 'peek') { job.b = mkBox(job.alt ? 'alt' : '', job); around(job.b, r); if (job.hilite) el.classList.add('bp-sel'); job.state = 'peek'; c.mode = 'cross'; job.dur = 900; }
-        else if (job.after) { job.sel = mkBox('alt', job); job.state = 'select'; job.dur = 200 * job.speed; }
+        if (job.after) { job.sel = mkBox('alt', job); job.state = 'select'; job.dur = 200 * job.speed; }
         else { job.b = mkBox(job.kind === 'media' ? 'media' : job.panel ? 'panel' : '', job); job.state = 'draw'; job.dur = clamp(220 + (r.width + r.height) * .22, 260, 620) * job.speed; c.mode = 'cross'; }
       }
     } else if (job.state === 'draw') {
@@ -2350,26 +2351,63 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       const r = rectOf(el); around(job.b, r);
       c.x += (r.right + 8 - c.x) * .3; c.y += (r.bottom + 6 - c.y) * .3;
       if (now - job.t0 > job.dur) release(job);
-    } else if (job.state === 'peek') { // ambient: a collaborator selects something that is already built
-      const r = rectOf(el); around(job.b, r); c.x += (r.right + PAD - c.x) * .3; c.y += (r.bottom + PAD - c.y) * .3;
-      if (now - job.t0 > job.dur) { el.classList.remove('bp-sel'); release(job, 0); }
     }
   }
 
-  /* ---------- ambient activity once things are built ---------- */
-  let nextPeek = 0;
-  function ambient(now) {
-    if (now < nextPeek || ready.length) return;
-    nextPeek = now + (small ? 3400 : 1500) + Math.random() * 900;
-    const idle = cursors.filter(c => !c.job); if (idle.length < 3) return;
-    const cands = $$(INSPECT).filter(e => {
-      if (e.closest('.bp-pending, .bp-clone, #stage')) return false;
-      const r = e.getBoundingClientRect(); return r.width > 12 && r.height > 8 && r.top > 100 && r.bottom < H - 70 && r.left > 0 && r.right < W;
-    });
-    if (!cands.length) return;
-    const el = cands[Math.floor(Math.random() * cands.length)], r = el.getBoundingClientRect();
-    idle.sort((a, b) => Math.hypot(a.x - r.left, a.y - r.top) - Math.hypot(b.x - r.left, b.y - r.top));
-    start(idle[0], { el, kind: 'peek', state: 'fly', nodes: [], alt: Math.random() < .4, hilite: el.matches(HILITE) && Math.random() < .5 }, now);
+  /* ---------- after the build: follow the visitor, now and then say something ---------- */
+  const FOLLOW = small ? 0 : 5; // how many cursors trail the visitor's pointer
+  const LINES = {
+    top: ['definitely worth hiring', 'wait, this page builds itself?', 'ok, the intro is cool'],
+    work: ['from idea to application, nice', 'these labs are interactive?'],
+    stacksquire: ['$10K for all of this?', 'a Python interpreter… in Dart?', '660+ tests. respect.'],
+    paddock: ['works with no signal?!', 'exactly-once sync, nice'],
+    multitasked: ['a heap you can play with', 'clean MVVM'],
+    certmaster: ['30+ trade certs, wow'],
+    ai: ['human in the loop, good', 'AI-accelerated, human-verified'],
+    toolkit: ['Kotlin and Flutter, nice', 'that is a deep toolkit'],
+    experience: ['security + software, good combo'],
+    education: ['3× President’s List, noted', 'honors grad, nice'],
+    contact: ['ok, I’m convinced', 'send the email already', 'definitely worth hiring'],
+  };
+  let pointer = null, lastScroll = 0, chat = null, chatsLeft = small ? 3 : 5, nextChat = performance.now() + 8000;
+  const said = new Set();
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const p = { x: e.clientX, y: e.clientY, t: performance.now(), dx: pointer ? pointer.dx : -1, dy: pointer ? pointer.dy : 0 };
+    if (pointer) { const dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy); if (d > 2) { p.dx = dx / d; p.dy = dy / d; } }
+    pointer = p;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { pointer = null; });
+  window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+  const pointerActive = now => pointer && now - pointer.t < 4000;
+  function sectionKey() {
+    const el = document.elementFromPoint(W / 2, H * .45);
+    const host = el && el.closest('article.case[id], main > section[id], footer#contact');
+    return host ? host.id : 'top';
+  }
+  function chatter(now) { // at most one short comment at a time, rarely, never while building or scrolling
+    if (chat || chatsLeft <= 0 || now < nextChat || ready.length || now - lastBusy < 1500 || now - lastScroll < 1200) return;
+    const pool = (LINES[sectionKey()] || LINES.top).filter(l => !said.has(l));
+    const idle = cursors.filter((c, i) => !c.job && (!pointerActive(now) || i < FOLLOW));
+    if (!pool.length || !idle.length) { nextChat = now + 4000; return; }
+    const text = pool[Math.floor(Math.random() * pool.length)];
+    said.add(text); chatsLeft--; nextChat = now + 15000 + Math.random() * 8000;
+    chat = { c: idle[0], text, t0: now };
+  }
+  function drawChat(now) { // Figma-style cursor chat: a pill next to the cursor, typed, then faded
+    if (!chat) return;
+    const c = chat.c, e = now - chat.t0, typedFor = Math.max(0, e - 350);
+    if (c.job) { chat = null; return; }
+    const n = Math.min(chat.text.length, Math.floor(typedFor / 40)), doneAt = 350 + chat.text.length * 40, end = doneAt + 2800;
+    if (e > end + 400) { chat = null; return; }
+    const alpha = e > end ? 1 - (e - end) / 400 : 1, text = chat.text.slice(0, n) + (n < chat.text.length ? '|' : '');
+    ctx.save(); ctx.font = '600 12.5px Inter, system-ui, sans-serif';
+    const w = Math.max(18, ctx.measureText(text).width + 18), h = 24;
+    let x = c.x + 14; const y = c.y + 16;
+    if (x + w > W - 8) x = c.x - 14 - w;
+    ctx.globalAlpha = alpha; ctx.fillStyle = c.c; ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, [3, 11, 11, 11]); else ctx.rect(x, y, w, h);
+    ctx.fill(); ctx.fillStyle = '#0b0b0c'; ctx.fillText(text, x + 9, y + 16.5); ctx.restore();
   }
 
   /* ---------- intro loader ---------- */
@@ -2380,8 +2418,9 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   for (let px = 100; px < W; px += 100) { const s = document.createElement('span'); s.style.left = px + 'px'; s.textContent = px; ruler.appendChild(s); }
 
   /* ---------- main loop ---------- */
-  let prev = performance.now(), raf = 0, lastBusy = 0;
+  let prev = performance.now(), raf = 0, lastBusy = 0, muted = false;
   function frame(now) {
+    if (muted) { raf = 0; return; }
     const dt = clamp((now - prev) / 16.67, .2, 3); prev = now;
     const t = now / 1000, intro = now < introUntil;
     if (!intro) {
@@ -2397,7 +2436,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
         if (free[0].job) { free[0].job.el.classList.remove('bp-sel'); release(free[0].job, 0); }
         start(free[0], job, now); ready.splice(i, 1);
       }
-      ambient(now);
+      chatter(now);
     }
     for (const c of cursors) { // anything that scrolled well out of view while being built appears at once
       const j = c.job; if (!j) continue;
@@ -2417,16 +2456,31 @@ body{font-family:var(--sans);letter-spacing:-.005em}
         if (intro) { // two clusters orbiting the logo tile
           const a = t * 2.4 + (c.flock % 2) * Math.PI + c.rank * .32, rad = 74 + (c.rank % 2) * 16;
           gx = W / 2 + Math.cos(a) * rad; gy = H * .55 + Math.sin(a) * rad * .8;
-        } else { // flocks: each cursor follows its flock's path a little behind the one ahead
-          const L = c.flock, tt = t - c.rank * .3;
-          gx = W * (.5 + .4 * Math.sin(tt * (.21 + L * .05) + L * 2.1)); gy = H * (.52 + .33 * Math.sin(tt * (.27 + L * .04) + L * 1.3));
+          c.aT = 1;
+        } else {
+          const idx = cursors.indexOf(c);
+          if (pointerActive(now) && idx < FOLLOW) {
+            if (now - pointer.t < 350) { // trail behind a moving pointer, never on top of it
+              const back = 46 + idx * 26, side = (idx % 2 ? 1 : -1) * (10 + idx * 4);
+              gx = pointer.x - pointer.dx * back - pointer.dy * side; gy = pointer.y - pointer.dy * back + pointer.dx * side;
+            } else { // settle in a slow, loose ring around a resting pointer
+              const a = t * .25 + idx * 1.26, rad = 64 + idx * 9;
+              gx = pointer.x + Math.cos(a) * rad; gy = pointer.y + Math.sin(a) * rad * .8;
+            }
+            c.aT = .85;
+          } else if (chat && chat.c === c) { // without a pointer, comment from a quiet spot
+            gx = small ? W * .1 : W - 320; gy = small ? H - 170 : H * .7; c.aT = 1;
+          } else { // park faintly along the right edge
+            gx = W - (small ? 14 : 28) - (idx % 2) * (small ? 8 : 18) + Math.sin(t * .6 + c.ph) * 3;
+            gy = H * (.2 + .055 * idx) + Math.cos(t * .5 + c.ph) * 3; c.aT = .2;
+          }
         }
-        const k = intro ? .08 : .03;
+        const k = intro ? .08 : .04;
         c.vx += ((gx - c.x) * k - c.vx * .12) * dt; c.vy += ((gy - c.y) * k - c.vy * .12) * dt; c.x += c.vx * dt; c.y += c.vy * dt;
       }
       // the arrow tip (pointing up-left at rest) leads in the direction of travel
       const sp = Math.hypot(c.x - px, c.y - py), ang = sp > 1 ? Math.atan2(c.y - py, c.x - px) - Math.atan2(-15, -6) : 0;
-      c.alpha += ((c.job || intro ? 1 : .6) - c.alpha) * .08 * dt;
+      c.alpha += ((c.job || intro ? 1 : c.aT || .6) - c.alpha) * .06 * dt;
       c.trail.unshift({ x: c.x, y: c.y }); if (c.trail.length > 6) c.trail.pop();
       if (c.mode === 'cross') drawCross(c.x, c.y, c.c);
       else if (c.mode === 'beam') drawBeam(c.x, c.y, c.c);
@@ -2435,9 +2489,10 @@ body{font-family:var(--sans);letter-spacing:-.005em}
         drawArrow(c.x, c.y, sp > 5 ? ang : 0, c.c, c.alpha);
       }
     }
+    drawChat(now);
     raf = document.hidden ? 0 : requestAnimationFrame(frame);
   }
-  const wake = () => { if (!raf && !document.hidden) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
+  const wake = () => { if (!raf && !document.hidden && !muted) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; ready.slice().forEach(finish); wake(); });
   wake();
   const revealAll = () => jobs.forEach(finish);
@@ -2448,7 +2503,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   const hov = mkBox('hover'); hov.box.style.display = 'none';
   document.addEventListener('pointerover', e => {
     const el = e.pointerType === 'mouse' && e.target.closest && e.target.closest(HOVER);
-    if (!el || el.closest('.bp-pending, #stage')) { hov.box.style.display = 'none'; return; }
+    if (muted || !el || el.closest('.bp-pending, #stage')) { hov.box.style.display = 'none'; return; }
     hov.box.style.display = ''; around(hov, rectOf(el));
   });
   document.addEventListener('pointerleave', () => { hov.box.style.display = 'none'; });
@@ -2457,14 +2512,26 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   /* ---------- lab tabs re-select their panel ---------- */
   $$('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
     const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    if (panel) requestAnimationFrame(() => flash(panel));
+    if (panel && !muted) requestAnimationFrame(() => flash(panel));
   }));
 
   /* ---------- status pill ---------- */
-  const hud = make('div', 'hud');
-  hud.innerHTML = '<span class="dots">' + COLORS.slice(0, 6).map(c => `<i style="background:${c}"></i>`).join('') +
-    `</span><span>${cursors.length} cursors</span><span class="sep"></span><b class="hud-sec">[00] Intro</b><span class="sep"></span><span class="hud-pct">0%</span>`;
-  const secEl = $('.hud-sec', hud), pctEl = $('.hud-pct', hud);
+  const hud = document.createElement('div'); hud.className = 'hud'; document.body.appendChild(hud);
+  hud.innerHTML = '<span class="dots" aria-hidden="true">' + COLORS.slice(0, 6).map(c => `<i style="background:${c}"></i>`).join('') +
+    `</span><button class="hud-btn" type="button" aria-pressed="true">Cursors: on</button><span class="sep" aria-hidden="true"></span>` +
+    `<b class="hud-sec" aria-hidden="true">[00] Intro</b><span class="sep" aria-hidden="true"></span><span class="hud-pct" aria-hidden="true">0%</span>`;
+  const secEl = $('.hud-sec', hud), pctEl = $('.hud-pct', hud), btn = $('.hud-btn', hud);
+  function setMuted(m) { // switching the cursors off also finishes every build at once
+    muted = m;
+    try { localStorage.setItem('mb-cursors', m ? 'off' : 'on'); } catch (e) { /* storage unavailable */ }
+    btn.textContent = m ? 'Cursors: off' : 'Cursors: on'; btn.setAttribute('aria-pressed', String(!m));
+    if (m) { jobs.forEach(finish); ready.length = 0; chat = null; canvas.style.display = 'none'; ruler.classList.remove('on'); hov.box.style.display = 'none'; loader.remove(); }
+    else { canvas.style.display = ''; wake(); }
+  }
+  btn.addEventListener('click', () => setMuted(!muted));
+  let saved = null;
+  try { saved = localStorage.getItem('mb-cursors'); } catch (e) { /* storage unavailable */ }
+  if (saved === 'off') setMuted(true);
   const sections = $$('main > section[id], footer#contact');
   const names = new Map(sections.map(s => {
     const lab = $('.sec-label', s), b = lab && lab.querySelector('b');
