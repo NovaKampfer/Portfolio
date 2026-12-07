@@ -917,6 +917,41 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .pyrun-out li.err{border-color:color-mix(in srgb,var(--red) 45%,var(--line));color:var(--soft)}
 .pyrun-out pre{margin-top:6px;white-space:pre-wrap;color:var(--dim);font:inherit}
 @media (max-width:860px){.pyrun{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- CertMaster v2 lab ---------- */
+.cm-shuffle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.cm-bars{display:grid;gap:8px;margin-top:6px}
+.cm-bar{display:grid;grid-template-columns:22px minmax(0,1fr) 58px;align-items:center;gap:10px;font:500 .78rem/1 var(--mono);color:var(--muted)}
+.cm-bar b{color:var(--ink);font-weight:600}
+.cm-track{height:14px;border-radius:3px;background:#ffffff0a;overflow:hidden}
+.cm-fill{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .7s var(--ease)}
+.cm-bars.dim .cm-fill{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+.cm-bar span:last-child{text-align:right}
+.cm-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:20px}
+.cm-actions .btn-sm{margin-top:0}
+.cm-guess{font:400 .8rem/1.4 var(--mono);color:var(--muted)}
+.cm-guess b{color:var(--ink)}
+.lt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.lt-boxes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lt-boxes li{border:1px solid var(--line-2);border-radius:10px;padding:12px;background:#0a0e16;display:grid;gap:4px;transition:border-color .3s,background-color .3s,box-shadow .3s}
+.lt-boxes b{font:600 .9rem/1.2 var(--sans);color:var(--ink)}
+.lt-boxes span{font:400 .72rem/1.3 var(--mono);color:var(--dim)}
+.lt-boxes li.mastered{border-style:dashed;border-color:color-mix(in srgb,var(--accent) 35%,var(--line-2))}
+.lt-boxes li.on{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,#0a0e16);box-shadow:0 0 0 1px var(--accent)}
+.lt-boxes li.on b{color:var(--accent)}.lt-boxes li.on b::after{content:"  ← here";font:500 .7rem/1 var(--mono)}
+.lt-card{border:1px solid var(--line-2);border-radius:14px;padding:16px 18px;background:#0a0e16}
+.lt-q{margin-top:8px;color:var(--ink);font:500 1.05rem/1.45 var(--sans)}
+.lt-q small{display:block;font:400 .7rem/1.3 var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.lt-state{margin-top:10px;color:var(--muted);font-size:.9rem;line-height:1.5}
+.lt-state b{color:var(--ink)}
+.lt-card .heap-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lt-card .heap-ctrl .btn-sm{margin-top:0}
+.lt-log{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.lt-log li{font:400 .72rem/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+.lt-log li.up{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.lt-log li.miss{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+@media (max-width:860px){.cm-shuffle,.lt{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.lt-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -993,11 +1028,11 @@ body{font-family:var(--sans);letter-spacing:-.005em}
             <img class="on" data-asset="stacksquire-dashboard.jpg" data-project="stacksquire" data-shot="0" data-caption="StackSquire · Dashboard" alt="StackSquire app: dashboard with level, streak, readiness and the daily challenge" width="709" height="1536" decoding="async" fetchpriority="high">
             <img data-asset="paddock-events.jpg" data-project="paddock" data-shot="0" data-caption="BSCC Paddock · Events" alt="BSCC Paddock app: upcoming events" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="multitasked-boards.jpg" data-project="multitasked" data-shot="0" data-caption="MultiTasked · Your boards" alt="MultiTasked app: Your boards screen" width="709" height="1536" decoding="async" loading="lazy">
-            <img data-asset="certmaster-home.jpg" data-project="certmaster" data-shot="0" data-caption="CertMaster · Study dashboard" alt="CertMaster app: study dashboard" width="709" height="1536" decoding="async" loading="lazy">
+            <img data-asset="certmaster-home.webp" data-project="certmaster" data-shot="0" data-caption="CertMaster · Home" alt="CertMaster home: mastery ring, daily goal, and study modes" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="stacksquire-skilltree.jpg" data-project="stacksquire" data-shot="1" data-caption="StackSquire · Skill tree" alt="StackSquire app: algorithms skill tree" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="paddock-live-timing.jpg" data-project="paddock" data-shot="4" data-caption="BSCC Paddock · Live timing" alt="BSCC Paddock app: live timing" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="multitasked-tasks.jpg" data-project="multitasked" data-shot="5" data-caption="MultiTasked · Task progress" alt="MultiTasked app: task progress" width="709" height="1536" decoding="async" loading="lazy">
-            <img data-asset="certmaster-quiz.jpg" data-project="certmaster" data-shot="2" data-caption="CertMaster · Practice quiz" alt="CertMaster app: practice quiz" width="709" height="1536" decoding="async" loading="lazy">
+            <img data-asset="certmaster-question.webp" data-project="certmaster" data-shot="2" data-caption="CertMaster · Practice question" alt="CertMaster practice question answered correctly, with its explanation" width="709" height="1536" decoding="async" loading="lazy">
           </span>
         </button>
         <svg class="ring ring-front" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M94 60 A44 10 0 0 1 6 60"/></svg>
@@ -1344,61 +1379,90 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     <!-- CertMaster -->
     <article class="case cm flip" id="certmaster" aria-labelledby="cm-title">
       <div class="case-top">
-        <div class="case-id"><span class="case-num">/04</span><div><p class="eyebrow">Learning &amp; exam prep · Payments</p><h3 id="cm-title">CertMaster</h3></div></div>
+        <div class="case-id"><span class="case-num">/04</span><div><p class="eyebrow">Learning &amp; exam prep · Offline-first</p><h3 id="cm-title">CertMaster</h3></div></div>
         <div class="case-links">
           <a class="btn-sm" href="https://github.com/NovaKampfer/CertMaster" target="_blank" rel="noopener noreferrer">Source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <button class="btn-sm solid" type="button" data-gallery="certmaster" data-index="0"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>All 5 screens</button>
+          <a class="btn-sm" href="/writing/certmaster-rebuild/">Deep dive <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="btn-sm solid" type="button" data-gallery="certmaster" data-index="0"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>All 9 screens</button>
         </div>
       </div>
       <div class="case-grid">
         <div class="fan">
           <div class="fan-inner">
-            <button class="phone f1" type="button" data-gallery="certmaster" data-index="1" aria-label="Enlarge CertMaster: Choose a trade"><span class="screen"><img data-asset="certmaster-trades.jpg" alt="CertMaster: choose a trade screen" width="709" height="1536" decoding="async" loading="lazy"></span></button>
-            <button class="phone f2" type="button" data-gallery="certmaster" data-index="3" aria-label="Enlarge CertMaster: Timed exam"><span class="screen"><img data-asset="certmaster-exam.jpg" alt="CertMaster: timed exam screen" width="709" height="1536" decoding="async" loading="lazy"></span></button>
-            <button class="phone f0" type="button" data-gallery="certmaster" data-index="0" aria-label="Enlarge CertMaster: Study dashboard"><span class="screen"><img data-asset="certmaster-home.jpg" alt="CertMaster: study dashboard with PRO status active" width="709" height="1536" decoding="async" loading="lazy"></span></button>
+            <button class="phone f1" type="button" data-gallery="certmaster" data-index="1" aria-label="Enlarge CertMaster: Choose a trade"><span class="screen"><img data-asset="certmaster-trades.webp" alt="CertMaster trade picker with search" width="709" height="1536" decoding="async" loading="lazy"></span></button>
+            <button class="phone f2" type="button" data-gallery="certmaster" data-index="3" aria-label="Enlarge CertMaster: Timed exam"><span class="screen"><img data-asset="certmaster-exam.webp" alt="CertMaster timed exam question with the timer and a flag" width="709" height="1536" decoding="async" loading="lazy"></span></button>
+            <button class="phone f0" type="button" data-gallery="certmaster" data-index="0" aria-label="Enlarge CertMaster: Home"><span class="screen"><img data-asset="certmaster-home.webp" alt="CertMaster home: mastery ring, daily goal, and study modes" width="709" height="1536" decoding="async" loading="lazy"></span></button>
           </div>
         </div>
         <div class="reveal">
           <p class="case-lede">A study routine that goes wherever you do.</p>
-          <p class="case-desc">A mobile study platform with preparation materials and dynamic practice exams for 30+ trade certifications — practice quizzes, timed exams, flashcards, and progress statistics, with a premium tier powered by Stripe.</p>
+          <p class="case-desc">An Android study app with practice exams for 31 trade certifications, from Electrician and HVAC to CDL Class A and Crane Operator. Version 2 is a rebuild: 2,997 questions with explanations bundled for offline study, progress kept on the device, and Pro through Google Play Billing.</p>
           <ul class="points">
-            <li>Stripe API integration for secure payment processing, digital tokenization, and subscription state management.</li>
-            <li>Custom data-seeding utilities in staging to populate, validate, and maintain large multi-category question datasets.</li>
-            <li>Firebase Firestore indexed queries with local offline caching, keeping question banks highly available.</li>
-            <li>Ten-question practice quizzes, 25-minute timed exams, flashcard review, and learning statistics.</li>
+            <li>Smart 10-question practice: the questions you missed come first, then ones you haven’t seen, then the ones due for review.</li>
+            <li>Spaced repetition in boxes that come due after 1, 3, 7, 14, and 30 days; three correct answers on separate days mark a question mastered.</li>
+            <li>Timed exam: 25 questions in 30 minutes with a 70% pass mark, flag-and-jump navigation, and a full review.</li>
+            <li>Google Play decides who is Pro: subscriptions or a lifetime purchase, switched off when Play reports a lapsed or refunded subscription, and cached for offline use.</li>
+            <li>Answer options are shuffled every time (in the bundled order the right answer was B 49% of the time), and 22 unit tests cover every question file and the study logic.</li>
           </ul>
-          <div class="chips"><span class="chip hot">Kotlin</span><span class="chip hot">Stripe API</span><span class="chip">Android</span><span class="chip">Firebase</span><span class="chip">Firestore</span></div>
+          <div class="chips"><span class="chip hot">Kotlin</span><span class="chip hot">Jetpack Compose</span><span class="chip">Play Billing</span><span class="chip">DataStore</span><span class="chip">AdMob</span><span class="chip">Android</span></div>
         </div>
       </div>
       <div class="lab reveal">
         <div class="lab-bar" role="tablist" aria-label="CertMaster lab">
           <span class="lab-title">Lab</span>
-          <button class="tab" role="tab" id="cm-tab-1" aria-controls="cm-p-1" aria-selected="true" type="button">Payments</button>
-          <button class="tab" role="tab" id="cm-tab-2" aria-controls="cm-p-2" aria-selected="false" tabindex="-1" type="button">Question bank</button>
+          <button class="tab" role="tab" id="cm-tab-1" aria-controls="cm-p-1" aria-selected="true" type="button">Answer shuffle · live</button>
+          <button class="tab" role="tab" id="cm-tab-2" aria-controls="cm-p-2" aria-selected="false" tabindex="-1" type="button">Spaced repetition · live</button>
+          <button class="tab" role="tab" id="cm-tab-3" aria-controls="cm-p-3" aria-selected="false" tabindex="-1" type="button">Pro status</button>
+          <button class="tab" role="tab" id="cm-tab-4" aria-controls="cm-p-4" aria-selected="false" tabindex="-1" type="button">Question bank</button>
         </div>
         <div class="panel" role="tabpanel" id="cm-p-1" aria-labelledby="cm-tab-1">
-          <ol class="flow">
-            <li><span class="flow-k">01 · Upgrade</span><span class="flow-t">Premium tier</span><span class="flow-d">Offered in-app from the study dashboard.</span></li>
-            <li><span class="flow-k">02 · Pay</span><span class="flow-t">Stripe API</span><span class="flow-d">Secure payment processing with digital tokenization.</span></li>
-            <li><span class="flow-k">03 · Track</span><span class="flow-t">Subscription state</span><span class="flow-d">Status is managed and kept in step with the account.</span></li>
-            <li><span class="flow-k">04 · Unlock</span><span class="flow-t">PRO active</span><span class="flow-d">Premium features plus “Manage Subscription.”</span></li>
-          </ol>
-          <div class="tokenize" id="tokenize">
-            <div class="cc" aria-hidden="true"><span class="cc-chip"></span><span class="cc-num">4242 4242 4242 4242</span><small>Card details · handled by Stripe</small></div>
-            <div class="tk-arrow" aria-hidden="true"><svg viewBox="0 0 46 14" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 7h42M37 1.5 43 7l-6 5.5"/></svg>Tokenize</div>
-            <div class="tk"><span class="mini-label">The app works with a token</span><code id="tk-out">tok_••••••••••••••</code><span class="panel-note">Illustration using Stripe’s public test card number.</span></div>
+          <p class="panel-intro">Where the correct answer sits across the app’s 2,997 questions. In the original order it was <strong>B almost half the time and D only 2%</strong>, so always guessing B would score about 49% without reading a word. Version 2 shuffles the options every time a question appears.</p>
+          <div class="cm-shuffle">
+            <div class="cm-col"><span class="mini-label">Bundled order</span><div class="cm-bars" id="cm-before"></div></div>
+            <div class="cm-col"><span class="mini-label">Shuffled, as the app shows them</span><div class="cm-bars" id="cm-after"></div></div>
           </div>
+          <div class="cm-actions"><button class="btn-sm solid" type="button" id="cm-shuffle">Shuffle all 2,997 questions</button><span class="cm-guess" id="cm-guess" aria-live="polite"></span></div>
+          <span class="panel-note">Counts come from the app’s question files. The shuffle runs here, in your browser.</span>
         </div>
         <div class="panel" role="tabpanel" id="cm-p-2" aria-labelledby="cm-tab-2" hidden>
+          <p class="panel-intro">Every question sits in a box. A correct answer moves it up one box, <strong>but only when it was due</strong>, so getting it right three times in one sitting doesn’t count. Box 3 means mastered, and a miss sends it back to the start. These are the app’s own rules.</p>
+          <div class="lt">
+            <ol class="lt-boxes" id="lt-boxes" aria-label="Spaced-repetition boxes"><li data-b="0"><b>Start</b><span>due now</span></li><li data-b="1"><b>Box 1</b><span>after 1 day</span></li><li data-b="2"><b>Box 2</b><span>after 3 days</span></li><li data-b="3"><b>Box 3</b><span>after 7 days</span></li><li data-b="4"><b>Box 4</b><span>after 14 days</span></li><li data-b="5"><b>Box 5</b><span>after 30 days</span></li></ol>
+            <div class="lt-card">
+              <span class="mini-label" id="lt-day">Day 0</span>
+              <p class="lt-q"><small>Electrician</small>What is a ‘Ufer’ ground?</p>
+              <p class="lt-state" id="lt-state" aria-live="polite"></p>
+              <div class="heap-ctrl">
+                <button class="btn-sm solid" type="button" data-lt="due">Answer right when it’s due</button>
+                <button class="btn-sm" type="button" data-lt="again">Answer right again today</button>
+                <button class="btn-sm" type="button" data-lt="miss">Miss it</button>
+                <button class="btn-sm" type="button" data-lt="reset">Reset</button>
+              </div>
+            </div>
+          </div>
+          <ol class="lt-log" id="lt-log" aria-label="Answer history"></ol>
+        </div>
+        <div class="panel" role="tabpanel" id="cm-p-3" aria-labelledby="cm-tab-3" hidden>
+          <p class="panel-intro">Google Play is the source of truth for Pro. The app asks instead of remembering, so a lapsed or refunded subscription switches Pro off, and the last answer is cached so Pro still works offline.</p>
           <ol class="flow">
-            <li><span class="flow-k">01 · Seed</span><span class="flow-t">Staging utilities</span><span class="flow-d">Custom tools populate multi-category question datasets.</span></li>
-            <li><span class="flow-k">02 · Validate</span><span class="flow-t">Check before release</span><span class="flow-d">Datasets are validated and maintained over time.</span></li>
-            <li><span class="flow-k">03 · Serve</span><span class="flow-t">Firestore</span><span class="flow-d">Indexed queries plus local offline caching.</span></li>
-            <li><span class="flow-k">04 · Study</span><span class="flow-t">Four modes</span><span class="flow-d">Quizzes, timed exams, flashcards, statistics.</span></li>
+            <li><span class="flow-k">01 · Ask</span><span class="flow-t">On start and return</span><span class="flow-d">Each time the app opens or comes back to the foreground, it asks Play for active purchases.</span></li>
+            <li><span class="flow-k">02 · Decide</span><span class="flow-t">Play answers</span><span class="flow-d">An active monthly or yearly subscription, or the lifetime purchase, turns Pro on. None turns it off.</span></li>
+            <li><span class="flow-k">03 · Cache</span><span class="flow-t">Works offline</span><span class="flow-d">The last answer is saved, so Pro keeps working without a connection.</span></li>
+            <li><span class="flow-k">04 · Unlock</span><span class="flow-t">What Pro adds</span><span class="flow-d">No ads, the timed exam, and detailed progress: mastery per trade, toughest questions, session history.</span></li>
+          </ol>
+          <p class="legend"><span><b>3</b> products: monthly, yearly, lifetime</span><span><b>Debug builds only</b> developer unlock</span><span><b>UMP</b> ad consent; at most one ad per 90 s</span></p>
+        </div>
+        <div class="panel" role="tabpanel" id="cm-p-4" aria-labelledby="cm-tab-4" hidden>
+          <p class="panel-intro">All 2,997 questions ship inside the app, one file per trade, so studying works with no connection and nothing about your studying leaves the device.</p>
+          <ol class="flow">
+            <li><span class="flow-k">01 · Bundle</span><span class="flow-t">31 question files</span><span class="flow-d">Each question has four options, the correct answer, and an explanation.</span></li>
+            <li><span class="flow-k">02 · Validate</span><span class="flow-t">On first load</span><span class="flow-d">Blank questions, missing options, or an out-of-range answer are dropped, and IDs must be unique.</span></li>
+            <li><span class="flow-k">03 · Test</span><span class="flow-t">Every file, in CI</span><span class="flow-d">Unit tests load all 31 trades and fail if any question is malformed or would be dropped.</span></li>
+            <li><span class="flow-k">04 · Study</span><span class="flow-t">Four modes</span><span class="flow-d">Smart practice, review mistakes, flashcards, and the timed exam.</span></li>
           </ol>
           <div class="modules-grid" id="cells-wrap">
             <div class="cells" aria-hidden="true" id="cells"></div>
-            <p class="cells-cap"><strong>30<em>+</em></strong>Trade-certification study modules in one app. Learners pick an active module, such as Appliance Repair, and every study mode follows it.</p>
+            <p class="cells-cap"><strong>31</strong>Trade certifications, from Appliance Repair to Wind Turbine Tech. Learners pick one, and every study mode follows it.</p>
           </div>
         </div>
       </div>
@@ -1725,7 +1789,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   <div class="viewer-thumbs" id="viewer-thumbs"></div>
 </dialog>
 
-<script type="application/json" id="gallery-data">{"assets":{"certmaster-exam.jpg":"/assets/shots/certmaster-exam.webp","certmaster-home.jpg":"/assets/shots/certmaster-home.webp","certmaster-quiz.jpg":"/assets/shots/certmaster-quiz.webp","certmaster-stats.jpg":"/assets/shots/certmaster-stats.webp","certmaster-trades.jpg":"/assets/shots/certmaster-trades.webp","multitasked-boards.jpg":"/assets/shots/multitasked-boards.webp","multitasked-complete.jpg":"/assets/shots/multitasked-complete.webp","multitasked-create.jpg":"/assets/shots/multitasked-create.webp","multitasked-details.jpg":"/assets/shots/multitasked-details.webp","multitasked-join.jpg":"/assets/shots/multitasked-join.webp","multitasked-tasks.jpg":"/assets/shots/multitasked-tasks.webp","stacksquire-dashboard.jpg":"/assets/shots/stacksquire-dashboard.webp","stacksquire-skilltree.jpg":"/assets/shots/stacksquire-skilltree.webp","stacksquire-coding.jpg":"/assets/shots/stacksquire-coding.webp","stacksquire-boss.jpg":"/assets/shots/stacksquire-boss.webp","stacksquire-visualizer.jpg":"/assets/shots/stacksquire-visualizer.webp","stacksquire-devmode.jpg":"/assets/shots/stacksquire-devmode.webp","stacksquire-progress.jpg":"/assets/shots/stacksquire-progress.webp","paddock-events.jpg":"/assets/shots/paddock-events.webp","paddock-register.jpg":"/assets/shots/paddock-register.webp","paddock-checkin-code.jpg":"/assets/shots/paddock-checkin-code.webp","paddock-checkin-offline.jpg":"/assets/shots/paddock-checkin-offline.webp","paddock-live-timing.jpg":"/assets/shots/paddock-live-timing.webp","paddock-staff-timing.jpg":"/assets/shots/paddock-staff-timing.webp","paddock-dashboard.jpg":"/assets/shots/paddock-dashboard.webp"},"projects":[{"id":"stacksquire","name":"StackSquire","shots":[{"file":"stacksquire-dashboard.jpg","label":"Dashboard"},{"file":"stacksquire-skilltree.jpg","label":"Skill tree"},{"file":"stacksquire-coding.jpg","label":"Coding challenge"},{"file":"stacksquire-boss.jpg","label":"Boss battle"},{"file":"stacksquire-visualizer.jpg","label":"Algorithm visualizer"},{"file":"stacksquire-devmode.jpg","label":"Developer Mode · PR review"},{"file":"stacksquire-progress.jpg","label":"Progress analytics"}]},{"id":"paddock","name":"BSCC Paddock","shots":[{"file":"paddock-events.jpg","label":"Events"},{"file":"paddock-register.jpg","label":"Registration review"},{"file":"paddock-checkin-code.jpg","label":"Check-in code"},{"file":"paddock-checkin-offline.jpg","label":"Offline check-in"},{"file":"paddock-live-timing.jpg","label":"Live timing"},{"file":"paddock-staff-timing.jpg","label":"Staff timing"},{"file":"paddock-dashboard.jpg","label":"Staff dashboard"}]},{"id":"multitasked","name":"MultiTasked","shots":[{"file":"multitasked-boards.jpg","label":"Your boards"},{"file":"multitasked-details.jpg","label":"Task details"},{"file":"multitasked-complete.jpg","label":"Completed grocery list"},{"file":"multitasked-create.jpg","label":"Create a board"},{"file":"multitasked-join.jpg","label":"Join a board"},{"file":"multitasked-tasks.jpg","label":"Task progress"}]},{"id":"certmaster","name":"CertMaster","shots":[{"file":"certmaster-home.jpg","label":"Study dashboard"},{"file":"certmaster-trades.jpg","label":"Choose a trade"},{"file":"certmaster-quiz.jpg","label":"Practice quiz"},{"file":"certmaster-exam.jpg","label":"Timed exam"},{"file":"certmaster-stats.jpg","label":"Learning statistics"}]}]}</script>
+<script type="application/json" id="gallery-data">{"assets":{"multitasked-boards.jpg":"/assets/shots/multitasked-boards.webp","multitasked-complete.jpg":"/assets/shots/multitasked-complete.webp","multitasked-create.jpg":"/assets/shots/multitasked-create.webp","multitasked-details.jpg":"/assets/shots/multitasked-details.webp","multitasked-join.jpg":"/assets/shots/multitasked-join.webp","multitasked-tasks.jpg":"/assets/shots/multitasked-tasks.webp","stacksquire-dashboard.jpg":"/assets/shots/stacksquire-dashboard.webp","stacksquire-skilltree.jpg":"/assets/shots/stacksquire-skilltree.webp","stacksquire-coding.jpg":"/assets/shots/stacksquire-coding.webp","stacksquire-boss.jpg":"/assets/shots/stacksquire-boss.webp","stacksquire-visualizer.jpg":"/assets/shots/stacksquire-visualizer.webp","stacksquire-devmode.jpg":"/assets/shots/stacksquire-devmode.webp","stacksquire-progress.jpg":"/assets/shots/stacksquire-progress.webp","paddock-events.jpg":"/assets/shots/paddock-events.webp","paddock-register.jpg":"/assets/shots/paddock-register.webp","paddock-checkin-code.jpg":"/assets/shots/paddock-checkin-code.webp","paddock-checkin-offline.jpg":"/assets/shots/paddock-checkin-offline.webp","paddock-live-timing.jpg":"/assets/shots/paddock-live-timing.webp","paddock-staff-timing.jpg":"/assets/shots/paddock-staff-timing.webp","paddock-dashboard.jpg":"/assets/shots/paddock-dashboard.webp","certmaster-home.webp":"/assets/shots/certmaster-home.webp","certmaster-trades.webp":"/assets/shots/certmaster-trades.webp","certmaster-question.webp":"/assets/shots/certmaster-question.webp","certmaster-exam.webp":"/assets/shots/certmaster-exam.webp","certmaster-results.webp":"/assets/shots/certmaster-results.webp","certmaster-flashcards.webp":"/assets/shots/certmaster-flashcards.webp","certmaster-progress.webp":"/assets/shots/certmaster-progress.webp","certmaster-pro.webp":"/assets/shots/certmaster-pro.webp","certmaster-home-dark.webp":"/assets/shots/certmaster-home-dark.webp"},"projects":[{"id":"stacksquire","name":"StackSquire","shots":[{"file":"stacksquire-dashboard.jpg","label":"Dashboard"},{"file":"stacksquire-skilltree.jpg","label":"Skill tree"},{"file":"stacksquire-coding.jpg","label":"Coding challenge"},{"file":"stacksquire-boss.jpg","label":"Boss battle"},{"file":"stacksquire-visualizer.jpg","label":"Algorithm visualizer"},{"file":"stacksquire-devmode.jpg","label":"Developer Mode · PR review"},{"file":"stacksquire-progress.jpg","label":"Progress analytics"}]},{"id":"paddock","name":"BSCC Paddock","shots":[{"file":"paddock-events.jpg","label":"Events"},{"file":"paddock-register.jpg","label":"Registration review"},{"file":"paddock-checkin-code.jpg","label":"Check-in code"},{"file":"paddock-checkin-offline.jpg","label":"Offline check-in"},{"file":"paddock-live-timing.jpg","label":"Live timing"},{"file":"paddock-staff-timing.jpg","label":"Staff timing"},{"file":"paddock-dashboard.jpg","label":"Staff dashboard"}]},{"id":"multitasked","name":"MultiTasked","shots":[{"file":"multitasked-boards.jpg","label":"Your boards"},{"file":"multitasked-details.jpg","label":"Task details"},{"file":"multitasked-complete.jpg","label":"Completed grocery list"},{"file":"multitasked-create.jpg","label":"Create a board"},{"file":"multitasked-join.jpg","label":"Join a board"},{"file":"multitasked-tasks.jpg","label":"Task progress"}]},{"id":"certmaster","name":"CertMaster","shots":[{"file":"certmaster-home.webp","label":"Home: mastery, streak, and daily goal"},{"file":"certmaster-trades.webp","label":"Choose from 31 trades"},{"file":"certmaster-question.webp","label":"Practice with explanations"},{"file":"certmaster-exam.webp","label":"Timed exam (Pro)"},{"file":"certmaster-results.webp","label":"Results and answer review"},{"file":"certmaster-flashcards.webp","label":"Flashcards"},{"file":"certmaster-progress.webp","label":"Progress"},{"file":"certmaster-pro.webp","label":"CertMaster Pro plans"},{"file":"certmaster-home-dark.webp","label":"Dark theme"}]}]}</script>
 <script>
 (() => {
   'use strict';
@@ -2015,24 +2079,72 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     input.addEventListener('input', render); render();
   })();
 
-  /* CertMaster: tokenization + module grid */
+  /* CertMaster v2: answer shuffle, spaced repetition (the app's rules), module grid */
   (() => {
-    const tk = $('#tk-out');
-    const b62 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    const token = () => { let s = 'tok_'; for (let i = 0; i < 14; i++) s += b62[Math.floor(Math.random() * b62.length)]; return s; };
-    let started = false;
-    watch($('#tokenize'), () => {
-      if (started) return; started = true;
-      scramble(tk, token());
-      if (!reduce) setInterval(() => { if (!document.hidden && !$('#cm-p-1').hidden) scramble(tk, token()); }, 4200);
-    });
+    const N = 2997, BEFORE = [1077, 1472, 390, 58]; // correct-answer position across the bundled question files
+    const pct = n => (n / N * 100).toFixed(1) + '%';
+    const bars = (el, counts, dim) => {
+      el.classList.toggle('dim', !!dim);
+      el.innerHTML = counts.map((n, i) => `<div class="cm-bar"><b>${'ABCD'[i]}</b><span class="cm-track"><span class="cm-fill" style="width:0"></span></span><span>${pct(n)}</span></div>`).join('');
+      requestAnimationFrame(() => el.querySelectorAll('.cm-fill').forEach((f, i) => { f.style.width = (counts[i] / N * 100 * 1.9) + '%'; }));
+    };
+    const before = $('#cm-before'), after = $('#cm-after'), guess = $('#cm-guess');
+    const shuffle = () => { // where the right answer lands when each question's four options are shuffled
+      const c = [0, 0, 0, 0];
+      for (let q = 0; q < N; q++) {
+        const order = [0, 1, 2, 3];
+        for (let i = 3; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+        c[order.indexOf(0)]++;
+      }
+      bars(after, c);
+      guess.innerHTML = `Always guessing B: <b>${pct(BEFORE[1])}</b> before, <b>${pct(c[1])}</b> after`;
+    };
+    bars(before, BEFORE, true); bars(after, [0, 0, 0, 0]);
+    guess.textContent = 'Press shuffle to see where the right answers land.';
+    $('#cm-shuffle').addEventListener('click', shuffle);
+    let shuffledOnce = false;
+    watch($('#cm-shuffle'), () => { if (!shuffledOnce) { shuffledOnce = true; shuffle(); } });
+
+    // spaced repetition: ProgressLogic.isDue / nextBox from the app
+    const WAIT = [0, 1, 3, 7, 14, 30], MASTERED = 3, MAX = 5;
+    let box = 0, last = -1, day = 0, log = [];
+    const due = () => last < 0 || day - last >= WAIT[box];
+    const nextDue = () => (last < 0 ? day : last + WAIT[box]);
+    const ltBoxes = $$('#lt-boxes li'), ltDay = $('#lt-day'), ltState = $('#lt-state'), ltLog = $('#lt-log');
+    const render = () => {
+      ltBoxes.forEach((li, i) => { li.classList.toggle('on', i === box); li.classList.toggle('mastered', i >= MASTERED); });
+      ltDay.textContent = 'Day ' + day;
+      const nd = nextDue();
+      ltState.innerHTML = (box >= MASTERED ? '<b>Mastered.</b> ' : '') +
+        `In <b>${box === 0 ? 'the start box' : 'box ' + box}</b>. ` +
+        (nd <= day ? 'Due now.' : `Due again on <b>day ${nd}</b> (in ${nd - day} day${nd - day === 1 ? '' : 's'}).`);
+      ltLog.innerHTML = log.slice(-8).map(e => `<li class="${e.c}">${e.t}</li>`).join('');
+    };
+    const answer = (correct, sameDay) => {
+      if (!sameDay) day = Math.max(day, nextDue());
+      const wasDue = due(), from = box;
+      box = !correct ? 0 : (wasDue ? Math.min(box + 1, MAX) : box);
+      last = day;
+      log.push(!correct ? { c: 'miss', t: `Day ${day}: missed → start` }
+        : box > from ? { c: 'up', t: `Day ${day}: right → box ${box}` }
+        : { c: '', t: `Day ${day}: right, not due → stays` });
+      render();
+    };
+    $$('[data-lt]').forEach(b => b.addEventListener('click', () => {
+      const a = b.dataset.lt;
+      if (a === 'due') answer(true, false);
+      else if (a === 'again') answer(true, true);
+      else if (a === 'miss') answer(false, false);
+      else { box = 0; last = -1; day = 0; log = []; render(); }
+    }));
+    render();
+
     const cells = $('#cells');
     let html = '';
-    for (let i = 0; i < 30; i++) html += '<i style="--d:' + i + '"' + (i === 11 ? ' class="act"' : '') + '></i>';
+    for (let i = 0; i < 31; i++) html += '<i style="--d:' + i + '"' + (i === 8 ? ' class="act"' : '') + '></i>';
     cells.innerHTML = html;
     const wrap = $('#cells-wrap');
-    const tab = $('#cm-tab-2');
-    tab.addEventListener('click', () => { requestAnimationFrame(() => watch(wrap)); });
+    $('#cm-tab-4').addEventListener('click', () => { requestAnimationFrame(() => watch(wrap)); });
   })();
 
   /* StackSquire: FSRS-4.5 spaced-repetition demo (same weights and formulas as lib/domain/fsrs.dart) */
@@ -2295,7 +2407,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   ];
   const DUP = '#nav a:not(.nav-cta), .hero .actions > *, .stats .stat, .case .points li, .ai-grid .step, .ai-cards .card, .tier';
   const STRUCT = [
-    ['.lab', '.lab-bar, .panel-intro, .flash, .mem > div, .curve, .revlog, .heap-ctrl, .heap-tree, .next-up, .heap-array, .sorted, .flow > li, .legend, .share, .cc, .tk, .cells, .cells-cap, .ob-ctrl, .queue, .server, .panel-note'],
+    ['.lab', '.lab-bar, .panel-intro, .flash, .mem > div, .curve, .revlog, .heap-ctrl, .heap-tree, .next-up, .heap-array, .sorted, .flow > li, .legend, .share, .cc, .tk, .cells, .cells-cap, .cm-col, .lt-boxes, .lt-card, .ob-ctrl, .queue, .server, .panel-note'],
     ['.sale', '.price, .sale-body > strong, .sale-body > p, .sale-list, .sale-cta > *'],
   ];
   const structOf = el => { const hit = STRUCT.find(([sel]) => el.matches(sel)); return hit ? hit[1] : null; };
@@ -2561,8 +2673,8 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     multitasked: ['a heap you can play with', 'clean MVVM', 'grocery mode is genius', 'real-time sync, nice',
       'custom merge sort, old school', 'deep links done right', 'push a task, watch it sort',
       'who wrote the heap?|Matthew, from scratch'],
-    certmaster: ['30+ trade certs, wow', 'Stripe payments, nice', 'timed exams + flashcards', 'offline question banks, smart',
-      'study anywhere, nice', 'seeding scripts too?|for the question banks, yes'],
+    certmaster: ['31 trades, ~3,000 questions', 'B was right 49% of the time?!', 'shuffled answers, smart', 'works offline, nice',
+      'timed exams + flashcards', 'Play decides who is Pro. good', 'mastered after 3 spaced answers?|real spaced repetition'],
     ai: ['human in the loop, good', 'AI-accelerated, human-verified', 'click through the loop', 'reviews every change? rare',
       'plan, generate, validate. yes', 'agentic workflows, nice', 'we approve of this section',
       'who checks the AI?|Matthew does. every change.', 'that prompt is airtight', 'the typo-domain line, nice',
@@ -2589,7 +2701,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     '3.7 GPA, noted': '.stats .stat:nth-child(1)', '3.7 GPA, nice': '#gpa-card', 'nice logo tile': '.brand', 'love this headline': '.hero .name',
     'try the spaced repetition demo': '#stacksquire .lab', 'try the offline outbox': '#paddock .lab', 'a heap you can play with': '#multitasked .lab',
     'push a task, watch it sort': '#multitasked .lab', 'click through the loop': '.ai-grid .loop', 'ranked honestly, love it': '.tier',
-    'try the filter': '.kit-tools', 'you can run the Python here': '#ss-tab-run', 'that prompt is airtight': '#prompt-lab .pmt-prompt',
+    'try the filter': '.kit-tools', 'B was right 49% of the time?!': '#cm-before', 'shuffled answers, smart': '#cm-shuffle', 'you can run the Python here': '#ss-tab-run', 'that prompt is airtight': '#prompt-lab .pmt-prompt',
     'the typo-domain line, nice': '.pmt-mark[data-k="4"]', 'real CPython as the judge. smart': '.vflow li.gate',
     'a review log? respect': '#review-log .proof-head h3', 'the copy button works btw': '.contact-row .copy', 'click the lab tabs, trust me': '.lab-bar',
   };

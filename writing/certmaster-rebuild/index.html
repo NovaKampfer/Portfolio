@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a study app honest · Matthew Baerg</title>
+<meta name="description" content="Shuffled answers, spaced repetition that only rewards real recall, and letting Google Play decide who is Pro: what changed in CertMaster 2.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://matthewbaerg.dev/writing/certmaster-rebuild">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matthewbaerg.dev/writing/certmaster-rebuild">
+<meta property="og:title" content="Making a study app honest · Matthew Baerg">
+<meta property="og:description" content="Shuffled answers, spaced repetition that only rewards real recall, and letting Google Play decide who is Pro: what changed in CertMaster 2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Ctext x='29' y='43' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' fill='%23eef2f8'%3EMB%3C/text%3E%3Ccircle cx='51' cy='40' r='4' fill='%23d5f76b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/writing/writing.css">
+<style>:root{--accent:var(--cm)}</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MB</span><span><b>Matthew</b> Baerg</span></a>
+  <nav aria-label="Site"><a href="/writing/">Writing</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<header class="post-head">
+  <p class="kicker">CertMaster · Rebuild</p>
+  <h1>Making a study app honest</h1>
+  <p class="dek">Shuffled answers, spaced repetition that only rewards real recall, and letting Google Play decide who is Pro: what changed in CertMaster 2.</p>
+  <p class="meta">Matthew Baerg · December 2026 · 4 min read · <a href="/writing/">All writing</a></p>
+</header>
+<article>
+
+<p>CertMaster is an Android study app with practice exams for 31 trade certifications, from Electrician and HVAC to CDL Class A, Crane Operator, and Certified Welder. Version 2 is a rebuild. Most of the work wasn’t new screens; it was making the app <strong>honest</strong>: about what you know, about what you paid for, and about where your data goes.</p>
+
+<div class="facts">
+  <div><b>2,997</b><span>questions, bundled for offline study</span></div>
+  <div><b>49.1%</b><span>of answers were option B before the fix</span></div>
+  <div><b>22</b><span>unit tests on questions and study logic</span></div>
+</div>
+
+<h2>The answer key had a tell</h2>
+<p>Every question has four options and one correct answer. Counting where the correct answer sat across all 2,997 questions gave this:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Position</th><th>Questions</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>1,077</td><td>35.9%</td></tr>
+<tr><td>B</td><td>1,472</td><td>49.1%</td></tr>
+<tr><td>C</td><td>390</td><td>13.0%</td></tr>
+<tr><td>D</td><td>58</td><td>1.9%</td></tr>
+</tbody></table></div>
+<p>A learner who always picked B would score about 49% without reading a single question, and anyone who noticed “it’s never D” could eliminate an option for free. A study app that rewards pattern-matching on the answer key teaches the wrong thing.</p>
+<p>Version 2 shuffles the options every time a question appears, so the right answer lands in each position about a quarter of the time. A unit test checks that shuffling never changes which answer is correct. You can run the same shuffle on the <a href="/#certmaster">CertMaster case study</a>.</p>
+
+<h2>Questions ship with the app</h2>
+<p>Version 1 read its questions from Firestore and, on first launch, wrote the whole question bank there from each device. That created duplicate documents and made a shared database depend on every install behaving.</p>
+<p>Version 2 doesn’t use Firestore at all. The 2,997 questions ship inside the app as one JSON file per trade and are read once at startup, so studying works with no connection. Loading also validates them: a question with blank text, fewer than two options, or an answer index out of range is dropped, and IDs must be unique. 359 questions had no ID, so they were given stable ones; without that, progress on those questions couldn’t be saved reliably.</p>
+<p>Six unit tests guard the bank: all 31 trades load, every question is well formed, IDs are unique within each trade, no question is dropped when the catalog is built, every trade has a matching icon, and lookups by key work.</p>
+<p>Progress stays on the device too, in a JSON file saved with DataStore and included in Android’s auto-backup. Nothing about your studying leaves the phone.</p>
+
+<h2>Spaced repetition that only rewards spaced recall</h2>
+<p>Each question sits in a box. A correct answer moves it up one box, and each box comes due again after a longer wait:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Box</th><th>Due again after</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>Now</td></tr>
+<tr><td>1</td><td>1 day</td></tr>
+<tr><td>2</td><td>3 days</td></tr>
+<tr><td>3 (mastered)</td><td>7 days</td></tr>
+<tr><td>4</td><td>14 days</td></tr>
+<tr><td>5</td><td>30 days</td></tr>
+</tbody></table></div>
+<p>The rule that matters is small: <strong>a correct answer only moves a question up when it was due.</strong> Getting the same question right three times in one sitting proves short-term memory, not learning, so it doesn’t count. Mastery takes three correct answers on separate days, and a miss sends the question back to the start.</p>
+<pre><code><span class="k">fun</span> nextBox(stat: QuestionStat, correct: Boolean, today: Long): Int = <span class="k">when</span> {
+    !correct -&gt; 0
+    isDue(stat, today) -&gt; min(stat.box + 1, StudyRules.MAX_BOX)
+    <span class="k">else</span> -&gt; stat.box
+}</code></pre>
+<p>The rest of the study loop builds on it. Smart practice serves 10-question sessions that ask the questions you missed first, then ones you haven’t seen, then the ones due for review. Flashcards move a question’s box but don’t change your accuracy. All of this lives in pure functions that take “today” as a parameter, which is why the 16 study-logic tests can cover streaks, due dates, and even time zones without waiting for real days to pass.</p>
+
+<h2>Let Google Play decide who is Pro</h2>
+<p>Pro removes ads and unlocks the timed exam and detailed progress. It’s sold as a monthly or yearly subscription, or a lifetime one-time purchase.</p>
+<p>Version 1 saved “Pro” on the device the first time it saw a purchase and never cleared it, so a lapsed or refunded subscription stayed Pro. It also had a developer unlock button in release builds. In version 2, Google Play is the source of truth:</p>
+<ul>
+<li>When the app starts, and every time it comes back to the foreground, it asks Play for active purchases.</li>
+<li>An active subscription or the lifetime purchase turns Pro on; no active purchase turns it off.</li>
+<li>The last answer is cached, so Pro keeps working offline.</li>
+<li>“Restore purchases” asks Play again on demand, and the developer unlock only exists in debug builds. The flag that the old button could leave behind is cleared on upgrade.</li>
+</ul>
+<p>There is no backend, so purchases are checked with Google Play on the device rather than by a server. That’s a deliberate trade-off for a study app with no accounts.</p>
+
+<h2>Ads with consent and limits</h2>
+<p>Free users see an interstitial ad after a quiz, at most one every 90 seconds, and one every 20 flashcards. Before any ad, the app asks for consent through Google’s User Messaging Platform where the law requires it. Release builds use Google’s test ad IDs unless the real ones are supplied as Gradle properties, so a build made without them can’t serve real ads.</p>
+
+<h2>The smaller things</h2>
+<ul>
+<li><strong>Timed exam:</strong> 25 questions in 30 minutes with a 70% pass mark. Answers stay hidden until you submit, and you can flag questions and jump between them.</li>
+<li><strong>Accessibility:</strong> light and dark themes, an edge-to-edge layout, and TalkBack labels on answers, timers, and stats.</li>
+<li><strong>Release builds:</strong> targeting API 36, with R8 code minification and resource shrinking.</li>
+</ul>
+<p>The source is on <a href="https://github.com/NovaKampfer/CertMaster">GitHub</a>, including a README that documents every one of these rules.</p>
+
+</article>
+<div class="post-foot">
+  <div class="row"><a class="btn primary" href="/#certmaster">See the case study</a><a class="btn" href="https://github.com/NovaKampfer/CertMaster">Source on GitHub</a></div>
+</div>
+</main>
+<footer class="site">© 2026 Matthew Baerg · <a href="/">matthewbaerg.dev</a> · <a href="mailto:baerg.matthew@gmail.com">baerg.matthew@gmail.com</a></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a03b59cd7d41488e57e5de05135a41", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
