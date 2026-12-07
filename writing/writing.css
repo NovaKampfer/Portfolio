@@ -1,6 +1,6 @@
 /* matthewbaerg.dev/writing: engineering deep dives */
 :root{--bg:#0b0b0c;--surface:#111113;--surface-2:#17171a;--line:#1f1f23;--line-2:#2d2d33;--ink:#f2f2ef;--soft:#c8c8cc;--muted:#8e8e95;--dim:#64646c;
---blue:#3d7bff;--amber:#ffa53d;--red:#ff4b3e;--go:#2fd27a;--ss:#45e0a2;--pd:#ff7f6e;--mt:#4fd3e3;--cm:#f3c74b;
+--blue:#3d7bff;--amber:#ffa53d;--red:#ff4b3e;--go:#2fd27a;--ss:#45e0a2;--pd:#ff7f6e;--mt:#4fd3e3;--cm:#f3c74b;--eb:#34c9a6;
 --display:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
 --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono','SFMono-Regular',Consolas,monospace;--pad:clamp(16px,4vw,48px);color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}

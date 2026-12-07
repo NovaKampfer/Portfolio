@@ -961,6 +961,49 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .other-shots img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease)}
 .other-shots button:hover img,.other-shots button:focus-visible img{transform:scale(1.03)}
 @media (max-width:640px){.other-shots{gap:6px}}
+
+/* ---------- EasyBudget case study ---------- */
+.case.eb{--accent:#34c9a6}
+.ebcal{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,32px);align-items:start}
+.ebcal-side{display:grid;gap:10px;align-content:start}
+.ebcal-side .btn-sm{margin-top:4px;justify-self:start}
+.ebcal-side .btn-sm[aria-pressed="true"]{border-color:var(--red);color:var(--ink)}
+.eb-hero{border-radius:14px;padding:16px 18px;background:linear-gradient(135deg,#1c8a74,#0f5e50);color:#fff;display:grid;gap:4px;margin-bottom:6px}
+.eb-hero .mini-label{color:#d6f5ee;margin:0}
+.eb-hero b{font:700 clamp(1.7rem,3vw,2.2rem)/1.1 var(--display);letter-spacing:-.02em}
+.eb-status{font:500 .74rem/1.3 var(--mono);color:#ffe2a8;min-height:1em}
+.eb-select{font:500 .86rem/1 var(--sans);color:var(--ink);background:#0a0e16;border:1px solid var(--line-2);border-radius:8px;padding:9px 10px;justify-self:start}
+.eb-entries{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.eb-entries li{display:flex;justify-content:space-between;gap:12px;font:400 .82rem/1.4 var(--sans);color:var(--soft);border-bottom:1px dashed var(--line-2);padding-bottom:6px}
+.eb-entries li b{font:500 .8rem/1.4 var(--mono);color:var(--ink);white-space:nowrap}
+.eb-entries li b.in{color:#4fd8a8}.eb-entries li b.out{color:#ff8a80}
+.eb-entries .none{color:var(--dim);border:0}
+.ebcal-grid{border:1px solid var(--line-2);border-radius:14px;padding:12px;background:#0a0e16}
+.ebcal-head{text-align:center;font:600 .95rem/1.2 var(--sans);color:var(--ink);margin:2px 0 10px}
+.ebcal-dow,.ebcal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ebcal-dow span{text-align:center;font:500 .66rem/1 var(--mono);color:var(--dim);padding-bottom:6px}
+.ebcal-days button{display:grid;justify-items:center;gap:3px;padding:7px 2px;border-radius:8px;border:1px solid transparent;background:none;color:var(--soft);font:500 .82rem/1 var(--sans);cursor:pointer}
+.ebcal-days button small{font:600 .62rem/1 var(--mono)}
+.ebcal-days button.g small{color:#4fd8a8}.ebcal-days button.o small{color:#ffb454}.ebcal-days button.r small{color:#ff6b6b}
+.ebcal-days button.out{opacity:.38}
+.ebcal-days button:hover{background:#ffffff08}
+.ebcal-days button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink)}
+.eb-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.eb-dot.g{background:#4fd8a8}.eb-dot.o{background:#ffb454}.eb-dot.r{background:#ff6b6b}
+.eb-rules{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(16px,3vw,32px);align-items:start}
+.eb-rule-ctrl{display:grid;gap:8px;align-content:start}
+.eb-rule-ctrl .eb-select+.mini-label{margin-top:10px}
+.table-scroll{overflow-x:auto;border:1px solid var(--line-2);border-radius:12px}
+.eb-table{width:100%;border-collapse:collapse;font:400 .86rem/1.4 var(--sans)}
+.eb-table th{text-align:left;font:500 .66rem/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--line-2);background:#0f0f11}
+.eb-table td{padding:8px 12px;border-bottom:1px solid var(--line);color:var(--soft)}
+.eb-table tr:last-child td{border-bottom:0}
+.eb-table td:first-child{color:var(--dim);font-family:var(--mono);width:36px}
+.eb-table td.app{color:var(--ink)}
+.eb-table tr.drift td.naive{color:var(--red)}
+.eb-table tr.drift td.naive::after{content:"  drifted";font:500 .66rem/1 var(--mono)}
+@media (max-width:860px){.ebcal,.eb-rules{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.ebcal-days button{padding:6px 0}.ebcal-days button small{font-size:.55rem}}
 </style>
 </head>
 <body>
@@ -1038,10 +1081,12 @@ body{font-family:var(--sans);letter-spacing:-.005em}
             <img data-asset="paddock-events.jpg" data-project="paddock" data-shot="0" data-caption="BSCC Paddock · Events" alt="BSCC Paddock app: upcoming events" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="multitasked-boards.jpg" data-project="multitasked" data-shot="0" data-caption="MultiTasked · Your boards" alt="MultiTasked app: Your boards screen" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="certmaster-home.webp" data-project="certmaster" data-shot="0" data-caption="CertMaster · Home" alt="CertMaster home: mastery ring, daily goal, and study modes" width="709" height="1536" decoding="async" loading="lazy">
+            <img data-asset="easybudget-calendar.webp" data-project="easybudget" data-shot="0" data-caption="EasyBudget · Calendar of balances" alt="EasyBudget calendar with each day’s ending balance" width="720" height="1600" decoding="async" loading="lazy">
             <img data-asset="stacksquire-skilltree.jpg" data-project="stacksquire" data-shot="1" data-caption="StackSquire · Skill tree" alt="StackSquire app: algorithms skill tree" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="paddock-live-timing.jpg" data-project="paddock" data-shot="4" data-caption="BSCC Paddock · Live timing" alt="BSCC Paddock app: live timing" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="multitasked-tasks.jpg" data-project="multitasked" data-shot="5" data-caption="MultiTasked · Task progress" alt="MultiTasked app: task progress" width="709" height="1536" decoding="async" loading="lazy">
             <img data-asset="certmaster-question.webp" data-project="certmaster" data-shot="2" data-caption="CertMaster · Practice question" alt="CertMaster practice question answered correctly, with its explanation" width="709" height="1536" decoding="async" loading="lazy">
+            <img data-asset="easybudget-edit-series.webp" data-project="easybudget" data-shot="5" data-caption="EasyBudget · Repeating entries" alt="EasyBudget options for a repeating entry" width="720" height="1600" decoding="async" loading="lazy">
           </span>
         </button>
         <svg class="ring ring-front" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M94 60 A44 10 0 0 1 6 60"/></svg>
@@ -1477,14 +1522,86 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       </div>
     </article>
 
-    <div class="others">
-      <article class="other reveal" aria-labelledby="budget-title">
-        <span class="num">/05</span>
-        <div><h3 id="budget-title">EasyBudget</h3><p class="eyebrow">Ad-free rebuild · Python · Windows &amp; Android</p></div>
-        <div><p>Rebuilt a personal budgeting app in Python to remove the ads: first as a Windows desktop app, then as a redesigned Android app (version 1.2) with light and dark themes. Every calendar day shows its ending balance in green, orange once it drops below your low-balance warning, or red when it goes negative. Income and expenses can repeat from every day to every year, and a series can be changed one occurrence at a time, from a date onward, or as a whole. Separate profiles, backup and restore through Android’s file picker, and no ads, tracking, account, or internet permission. The SQLite data layer migrates older data forward and has 39 unit tests, and GitHub Actions builds and signs every APK so updates install in place.</p><div class="chips"><span class="chip">Python</span><span class="chip">Kivy</span><span class="chip">KivyMD</span><span class="chip">SQLite</span><span class="chip">OOP</span><span class="chip">Buildozer</span><span class="chip">PyInstaller</span><span class="chip">GitHub Actions</span></div><div class="other-links"><a class="btn-sm" href="https://github.com/NovaKampfer/Budget_App" target="_blank" rel="noopener noreferrer">Source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="btn-sm solid" type="button" data-gallery="easybudget" data-index="0"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>All 8 screens</button></div><div class="other-shots"><button type="button" data-gallery="easybudget" data-index="0" aria-label="Enlarge EasyBudget: Every day’s ending balance, colored green, orange, or red"><img data-asset="easybudget-calendar.webp" alt="EasyBudget calendar with each day’s ending balance in green, orange, or red" width="720" height="1600" loading="lazy" decoding="async"></button><button type="button" data-gallery="easybudget" data-index="1" aria-label="Enlarge EasyBudget: Dark mode, one tap from the moon button"><img data-asset="easybudget-calendar-dark.webp" alt="EasyBudget calendar in dark mode" width="720" height="1600" loading="lazy" decoding="async"></button><button type="button" data-gallery="easybudget" data-index="5" aria-label="Enlarge EasyBudget: Change one occurrence, this and future ones, or the whole series"><img data-asset="easybudget-edit-series.webp" alt="EasyBudget options to edit or delete one occurrence, this and future ones, or all" width="720" height="1600" loading="lazy" decoding="async"></button><button type="button" data-gallery="easybudget" data-index="6" aria-label="Enlarge EasyBudget: Separate profiles, each with its own balance"><img data-asset="easybudget-profiles.webp" alt="EasyBudget profiles: Personal, Side gig, and Savings" width="720" height="1600" loading="lazy" decoding="async"></button></div></div>
-        <span class="tag">Personal</span>
-      </article>
-    </div>
+    <article class="case eb" id="easybudget" aria-labelledby="eb-title">
+      <div class="case-top">
+        <div class="case-id"><span class="case-num">/05</span><div><p class="eyebrow">Personal finance · Python · Windows &amp; Android</p><h3 id="eb-title">EasyBudget</h3></div></div>
+        <div class="case-links">
+          <a class="btn-sm" href="https://github.com/NovaKampfer/Budget_App" target="_blank" rel="noopener noreferrer">Source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn-sm" href="/writing/easybudget-recurring/">Deep dive <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="btn-sm solid" type="button" data-gallery="easybudget" data-index="0"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>All 8 screens</button>
+        </div>
+      </div>
+      <div class="case-grid">
+        <div class="fan">
+          <div class="fan-inner">
+            <button class="phone f1" type="button" data-gallery="easybudget" data-index="1" aria-label="Enlarge EasyBudget: Dark mode"><span class="screen"><img data-asset="easybudget-calendar-dark.webp" alt="EasyBudget calendar in dark mode" width="720" height="1600" decoding="async" loading="lazy"></span></button>
+            <button class="phone f2" type="button" data-gallery="easybudget" data-index="5" aria-label="Enlarge EasyBudget: Edit a repeating entry"><span class="screen"><img data-asset="easybudget-edit-series.webp" alt="EasyBudget options to edit or delete one occurrence, this and future ones, or all" width="720" height="1600" decoding="async" loading="lazy"></span></button>
+            <button class="phone f0" type="button" data-gallery="easybudget" data-index="0" aria-label="Enlarge EasyBudget: Calendar of balances"><span class="screen"><img data-asset="easybudget-calendar.webp" alt="EasyBudget calendar with each day’s ending balance in green, orange, or red" width="720" height="1600" decoding="async" loading="lazy"></span></button>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="case-lede">Every day’s balance, before it happens.</p>
+          <p class="case-desc">An ad-free, offline budget tracker rebuilt in Python: first as a Windows desktop app, now also as a redesigned Android app (version 1.2) with light and dark themes. Plan ahead with recurring income and expenses and see where every day will end up, with no ads, tracking, account, or internet permission.</p>
+          <ul class="points">
+            <li>A calendar of ending balances: green, orange once a day drops below your low-balance warning, red below zero.</li>
+            <li>Repeats from every day to every year, counted from the start date so monthly rules never drift: a rule that starts on January 31 lands on February 28, then March 31.</li>
+            <li>Change one occurrence, this and future ones, or the whole series; deleted or edited occurrences are never re-created.</li>
+            <li>Separate profiles, backups that are checked before they replace anything, and a SQLite data layer that migrates older data forward.</li>
+            <li>39 unit tests, and GitHub Actions signs every APK with the same key so a new version installs over the old one and keeps your data.</li>
+          </ul>
+          <div class="chips"><span class="chip hot">Python</span><span class="chip hot">SQLite</span><span class="chip">Kivy</span><span class="chip">KivyMD</span><span class="chip">Buildozer</span><span class="chip">GitHub Actions</span></div>
+        </div>
+      </div>
+      <div class="lab reveal">
+        <div class="lab-bar" role="tablist" aria-label="EasyBudget lab">
+          <span class="lab-title">Lab</span>
+          <button class="tab" role="tab" id="eb-tab-1" aria-controls="eb-p-1" aria-selected="true" type="button">Day balances · live</button>
+          <button class="tab" role="tab" id="eb-tab-2" aria-controls="eb-p-2" aria-selected="false" tabindex="-1" type="button">Repeating rules · live</button>
+          <button class="tab" role="tab" id="eb-tab-3" aria-controls="eb-p-3" aria-selected="false" tabindex="-1" type="button">Private by design</button>
+        </div>
+        <div class="panel" role="tabpanel" id="eb-p-1" aria-labelledby="eb-tab-1">
+          <p class="panel-intro">The Personal profile from the screenshots, worked out with the app’s own rules: a day’s ending balance is every entry up to and including that day. <strong>Pick a day, change the warning, or add an expense</strong> and watch every later day move.</p>
+          <div class="ebcal">
+            <div class="ebcal-side">
+              <div class="eb-hero"><span class="mini-label" id="eb-day-label">Balance</span><b id="eb-day-bal">$0.00</b><span class="eb-status" id="eb-day-status"></span></div>
+              <label class="mini-label" for="eb-warn">Low-balance warning</label>
+              <select class="eb-select" id="eb-warn"><option value="0">$0</option><option value="25000">$250</option><option value="50000" selected>$500</option><option value="75000">$750</option><option value="100000">$1,000</option></select>
+              <button class="btn-sm" type="button" id="eb-extra" aria-pressed="false">Add a one-time $400 expense on Dec 10</button>
+              <ul class="eb-entries" id="eb-entries" aria-live="polite"></ul>
+            </div>
+            <div class="ebcal-grid">
+              <p class="ebcal-head">December 2026</p>
+              <div class="ebcal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+              <div class="ebcal-days" id="eb-days"></div>
+            </div>
+          </div>
+          <p class="legend"><span><i class="eb-dot g"></i>At or above the warning</span><span><i class="eb-dot o"></i>Below the warning</span><span><i class="eb-dot r"></i>Below zero</span></p>
+        </div>
+        <div class="panel" role="tabpanel" id="eb-p-2" aria-labelledby="eb-tab-2" hidden>
+          <p class="panel-intro">The app works out occurrence number <em>k</em> from the start date every time. Adding a month to the <em>previous</em> date instead looks the same until a short month comes along, and then the rule <strong>slides to an earlier day for good</strong>.</p>
+          <div class="eb-rules">
+            <div class="eb-rule-ctrl">
+              <label class="mini-label" for="eb-start">Starts on</label>
+              <select class="eb-select" id="eb-start"><option value="2027-01-31" selected>Jan 31, 2027</option><option value="2027-01-30">Jan 30, 2027</option><option value="2026-08-31">Aug 31, 2026</option><option value="2027-03-31">Mar 31, 2027</option></select>
+              <label class="mini-label" for="eb-every">Repeats</label>
+              <select class="eb-select" id="eb-every"><option value="1" selected>Every month</option><option value="2">Every 2 months</option><option value="3">Every 3 months</option></select>
+            </div>
+            <div class="table-scroll"><table class="eb-table"><thead><tr><th>#</th><th>Counted from the start (the app)</th><th>Added to the previous date</th></tr></thead><tbody id="eb-rule-rows"></tbody></table></div>
+          </div>
+          <span class="panel-note">Same arithmetic as the app: the day is clamped to the end of a shorter month, but the next occurrence starts again from the original day.</span>
+        </div>
+        <div class="panel" role="tabpanel" id="eb-p-3" aria-labelledby="eb-tab-3" hidden>
+          <p class="panel-intro">A budget is private, so EasyBudget keeps everything on the phone and still makes it easy to keep: backups you control and updates that never cost you your data.</p>
+          <ol class="flow">
+            <li><span class="flow-k">01 · Store</span><span class="flow-t">SQLite on the phone</span><span class="flow-d">Entries, repeating rules, profiles, and settings live in one local database.</span></li>
+            <li><span class="flow-k">02 · Isolate</span><span class="flow-t">No permissions</span><span class="flow-d">The app asks Android for nothing: no internet, contacts, or storage.</span></li>
+            <li><span class="flow-k">03 · Back up</span><span class="flow-t">Android’s file picker</span><span class="flow-d">Export to Downloads or Google Drive and import it again. A backup is checked before it replaces anything.</span></li>
+            <li><span class="flow-k">04 · Update</span><span class="flow-t">One signing key</span><span class="flow-d">Every APK from GitHub Actions is signed with the same key, so a new version installs over the old one.</span></li>
+          </ol>
+          <p class="legend"><span><b>39</b> unit tests</span><span><b>3</b> sample profiles for demos, no real finances</span><span><b>Older data</b> migrates forward on update</span></p>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -1773,7 +1890,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       </div>
       <nav class="foot-col" aria-label="Projects">
         <h3>Work</h3>
-        <a href="#stacksquire">StackSquire</a><a href="#paddock">BSCC Paddock</a><a href="#multitasked">MultiTasked</a><a href="#certmaster">CertMaster</a><a href="#budget-title">EasyBudget</a>
+        <a href="#stacksquire">StackSquire</a><a href="#paddock">BSCC Paddock</a><a href="#multitasked">MultiTasked</a><a href="#certmaster">CertMaster</a><a href="#easybudget">EasyBudget</a>
       </nav>
       <nav class="foot-col" aria-label="Resources">
         <h3>Resources</h3>
@@ -2108,8 +2225,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       bars(after, c);
       guess.innerHTML = `Always guessing B: <b>${pct(BEFORE[1])}</b> before, <b>${pct(c[1])}</b> after`;
     };
-    bars(before, BEFORE, true); bars(after, [0, 0, 0, 0]);
-    guess.textContent = 'Press shuffle to see where the right answers land.';
+    bars(before, BEFORE, true); shuffle();
     $('#cm-shuffle').addEventListener('click', shuffle);
     let shuffledOnce = false;
     watch($('#cm-shuffle'), () => { if (!shuffledOnce) { shuffledOnce = true; shuffle(); } });
@@ -2416,7 +2532,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   ];
   const DUP = '#nav a:not(.nav-cta), .hero .actions > *, .stats .stat, .case .points li, .ai-grid .step, .ai-cards .card, .tier';
   const STRUCT = [
-    ['.lab', '.lab-bar, .panel-intro, .flash, .mem > div, .curve, .revlog, .heap-ctrl, .heap-tree, .next-up, .heap-array, .sorted, .flow > li, .legend, .share, .cc, .tk, .cells, .cells-cap, .cm-col, .lt-boxes, .lt-card, .ob-ctrl, .queue, .server, .panel-note'],
+    ['.lab', '.lab-bar, .panel-intro, .flash, .mem > div, .curve, .revlog, .heap-ctrl, .heap-tree, .next-up, .heap-array, .sorted, .flow > li, .legend, .share, .cc, .tk, .cells, .cells-cap, .cm-col, .lt-boxes, .lt-card, .ebcal-side, .ebcal-grid, .eb-rule-ctrl, .table-scroll, .ob-ctrl, .queue, .server, .panel-note'],
     ['.sale', '.price, .sale-body > strong, .sale-body > p, .sale-list, .sale-cta > *'],
   ];
   const structOf = el => { const hit = STRUCT.find(([sel]) => el.matches(sel)); return hit ? hit[1] : null; };
@@ -2671,7 +2787,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       '3.7 GPA, noted', 'someone hire Matthew already', 'love this headline', 'Matthew, if you’re reading: nice', 'scroll down, it gets better',
       'who designed this?|Matthew. obviously.', 'should we hire Matthew?|already drafting the offer', 'nice logo tile'],
     work: ['from idea to application, nice', 'these labs are interactive?', 'click the lab tabs, trust me',
-      'real apps, real tests', 'four case studies, let’s go', 'keep scrolling, it gets better', 'wait, it works offline?|yep, even with no signal'],
+      'real apps, real tests', 'five case studies, let’s go', 'keep scrolling, it gets better', 'wait, it works offline?|yep, even with no signal'],
     stacksquire: ['$5K for all of this?', 'a Python interpreter… in Dart?', '660+ tests. respect.', 'Windows, Android and iOS',
       'try the spaced repetition demo', 'honestly a steal at $5K', 'someone buy this already', 'runs Python offline?!',
       '$5K?|for the whole app, yes', 'is it really for sale?|yep, $5K, all of it', 'you can run the Python here',
@@ -2684,6 +2800,8 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       'who wrote the heap?|Matthew, from scratch'],
     certmaster: ['31 trades, ~3,000 questions', 'B was right 49% of the time?!', 'shuffled answers, smart', 'works offline, nice',
       'timed exams + flashcards', 'Play decides who is Pro. good', 'mastered after 3 spaced answers?|real spaced repetition'],
+    easybudget: ['no internet permission at all?', 'Jan 31 → Feb 28 → Mar 31. nice', 'every day’s balance, ahead of time',
+      'backups get checked first. good', 'ad-free, the way it should be', 'does it drift?|not when you count from the start'],
     ai: ['human in the loop, good', 'AI-accelerated, human-verified', 'click through the loop', 'reviews every change? rare',
       'plan, generate, validate. yes', 'agentic workflows, nice', 'we approve of this section',
       'who checks the AI?|Matthew does. every change.', 'that prompt is airtight', 'the typo-domain line, nice',
@@ -2710,7 +2828,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
     '3.7 GPA, noted': '.stats .stat:nth-child(1)', '3.7 GPA, nice': '#gpa-card', 'nice logo tile': '.brand', 'love this headline': '.hero .name',
     'try the spaced repetition demo': '#stacksquire .lab', 'try the offline outbox': '#paddock .lab', 'a heap you can play with': '#multitasked .lab',
     'push a task, watch it sort': '#multitasked .lab', 'click through the loop': '.ai-grid .loop', 'ranked honestly, love it': '.tier',
-    'try the filter': '.kit-tools', 'B was right 49% of the time?!': '#cm-before', 'shuffled answers, smart': '#cm-shuffle', 'you can run the Python here': '#ss-tab-run', 'that prompt is airtight': '#prompt-lab .pmt-prompt',
+    'try the filter': '.kit-tools', 'Jan 31 → Feb 28 → Mar 31. nice': '#eb-tab-2', 'every day’s balance, ahead of time': '#eb-days', 'B was right 49% of the time?!': '#cm-before', 'shuffled answers, smart': '#cm-shuffle', 'you can run the Python here': '#ss-tab-run', 'that prompt is airtight': '#prompt-lab .pmt-prompt',
     'the typo-domain line, nice': '.pmt-mark[data-k="4"]', 'real CPython as the judge. smart': '.vflow li.gate',
     'a review log? respect': '#review-log .proof-head h3', 'the copy button works btw': '.contact-row .copy', 'click the lab tabs, trust me': '.lab-bar',
   };
@@ -3085,6 +3203,95 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   $('#pyrun-answer').addEventListener('click', () => { code.value = CH[cur].answer; run(); });
   $('#pyrun-reset').addEventListener('click', () => { code.value = drafts[cur] = `def ${CH[cur].entry}(${CH[cur].sig.slice(CH[cur].sig.indexOf('(') + 1, CH[cur].sig.indexOf(')')).split(',').map(a => a.split(':')[0].trim()).join(', ')}):\n    pass\n`; out.innerHTML = ''; setStatus(''); });
   code.value = drafts[0]; pick(0);
+})();
+</script>
+<script>
+/* EasyBudget lab: day balances (the app's sample data and rules) and month arithmetic */
+(() => {
+  'use strict';
+  const root = document.getElementById('easybudget');
+  if (!root) return;
+  const $ = q => root.querySelector(q);
+  const DAY = 86400000;
+  const toDay = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / DAY;
+  const parts = n => { const d = new Date(n * DAY); return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]; };
+  const fromParts = (y, m, d) => Date.UTC(y, m - 1, d) / DAY;
+  // database._add_months: add months, clamping the day to the end of a shorter month
+  const addMonths = (n, months) => {
+    const [y, m, d] = parts(n), idx = y * 12 + (m - 1) + months, Y = Math.floor(idx / 12), M = idx - Y * 12 + 1;
+    const dim = new Date(Date.UTC(Y, M, 0)).getUTCDate();
+    return fromParts(Y, M, Math.min(d, dim));
+  };
+  // database.nth_occurrence: always counted from the start date
+  const nth = (start, every, unit, k) => unit === 'day' ? start + every * k : unit === 'week' ? start + 7 * every * k : addMonths(start, every * k);
+
+  // the Personal profile from android/tools/sample_backup.py, centred on December 2026
+  const ONE = [['2026-11-01', 115000, 'Starting balance'], ['2026-12-03', -475, 'Coffee'], ['2026-12-06', -4820, 'Gas'], ['2026-12-09', -2310, 'Pharmacy'],
+    ['2026-12-10', 12000, 'Sold old bike'], ['2026-12-14', -6280, 'Dinner out'], ['2026-12-17', -4000, 'Birthday gift'], ['2026-12-20', -31000, 'Car repair'], ['2026-12-24', -5430, 'Gas']];
+  const RULES = [['2026-11-06', 98000, 'Paycheck', 2, 'week'], ['2026-11-01', -115000, 'Rent', 1, 'month'], ['2026-11-05', -2999, 'Gym membership', 1, 'month'],
+    ['2026-11-12', -4500, 'Phone bill', 1, 'month'], ['2026-11-18', -6000, 'Internet', 1, 'month'], ['2026-11-22', -1549, 'Streaming', 1, 'month'],
+    ['2026-11-26', -13250, 'Car insurance', 1, 'month'], ['2026-11-07', -8500, 'Groceries', 1, 'week'], ['2026-11-15', -24000, 'Car payment', 1, 'month']];
+  const FIRST = toDay('2026-11-29'), LAST = toDay('2027-01-09'), EXTRA = toDay('2026-12-10');
+  const entries = new Map();
+  const add = (day, cents, note) => { if (!entries.has(day)) entries.set(day, []); entries.get(day).push([cents, note]); };
+  ONE.forEach(([d, c, n]) => add(toDay(d), c, n));
+  RULES.forEach(([d, c, n, every, unit]) => { const start = toDay(d); for (let k = 0; ; k++) { const day = nth(start, every, unit, k); if (day > LAST) break; add(day, c, n); } });
+
+  const money = c => (c < 0 ? '-$' : '$') + (Math.abs(c) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const short = c => Math.round(c / 100).toLocaleString('en-US');
+  const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const label = n => { const d = new Date(n * DAY); return `${WEEK[d.getUTCDay()]}, ${MON[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+  let extra = false, selected = toDay('2026-12-18');
+  const balances = () => { // ending balance of each day = everything up to and including it (database.daily_balances)
+    const out = new Map(); let run = 0;
+    const days = [...entries.keys()].sort((a, b) => a - b);
+    for (const d of days) if (d < FIRST) run += entries.get(d).reduce((t, [c]) => t + c, 0);
+    for (let d = FIRST; d <= LAST; d++) {
+      run += (entries.get(d) || []).reduce((t, [c]) => t + c, 0) + (extra && d === EXTRA ? -40000 : 0);
+      out.set(d, run);
+    }
+    return out;
+  };
+  const grid = $('#eb-days'), warnEl = $('#eb-warn');
+  const render = () => {
+    const bal = balances(), warn = +warnEl.value;
+    const tone = c => (c < 0 ? 'r' : c < warn ? 'o' : 'g');
+    let html = '';
+    for (let d = FIRST; d <= LAST; d++) {
+      const [, m, day] = parts(d), c = bal.get(d);
+      html += `<button type="button" class="${tone(c)}${m === 12 ? '' : ' out'}" data-d="${d}" aria-pressed="${d === selected}" aria-label="${label(d)}: ${money(c)}">${day}<small>${short(c)}</small></button>`;
+    }
+    grid.innerHTML = html;
+    const c = bal.get(selected);
+    $('#eb-day-label').textContent = 'Balance on ' + label(selected);
+    $('#eb-day-bal').textContent = money(c);
+    $('#eb-day-status').textContent = c < 0 ? 'Below zero' : c < warn ? `Below your ${money(warn)} warning` : '';
+    const list = (entries.get(selected) || []).slice();
+    if (extra && selected === EXTRA) list.push([-40000, 'One-time expense']);
+    $('#eb-entries').innerHTML = list.length ? list.map(([cents, note]) => `<li><span>${note}</span><b class="${cents < 0 ? 'out' : 'in'}">${cents < 0 ? '' : '+'}${money(cents)}</b></li>`).join('')
+      : '<li class="none">No entries on this day</li>';
+  };
+  grid.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; selected = +b.dataset.d; render(); });
+  warnEl.addEventListener('change', render);
+  $('#eb-extra').addEventListener('click', e => { extra = !extra; e.currentTarget.setAttribute('aria-pressed', String(extra)); e.currentTarget.textContent = extra ? 'Remove the $400 expense' : 'Add a one-time $400 expense on Dec 10'; render(); });
+  render();
+  root.ebBalances = () => Object.fromEntries([...balances()].map(([d, c]) => [new Date(d * DAY).toISOString().slice(0, 10), c])); // for tests
+
+  // repeating rules: counted from the start vs added to the previous date
+  const rows = $('#eb-rule-rows'), startEl = $('#eb-start'), everyEl = $('#eb-every');
+  const fmt = n => { const [y, m, d] = parts(n); return `${MON[m - 1]} ${d}, ${y}`; };
+  const rules = () => {
+    const start = toDay(startEl.value), every = +everyEl.value;
+    let naive = start, html = '';
+    for (let k = 0; k < 8; k++) {
+      const app = nth(start, every, 'month', k);
+      if (k > 0) naive = addMonths(naive, every);
+      html += `<tr class="${app === naive ? '' : 'drift'}"><td>${k + 1}</td><td class="app">${fmt(app)}</td><td class="naive">${fmt(naive)}</td></tr>`;
+    }
+    rows.innerHTML = html;
+  };
+  startEl.addEventListener('change', rules); everyEl.addEventListener('change', rules);
+  rules();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a03b59cd7d41488e57e5de05135a41", "spa": false}'></script><!-- End Cloudflare Web Analytics -->

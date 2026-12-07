@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring money that never drifts · Matthew Baerg</title>
+<meta name="description" content="How EasyBudget shows every day’s future balance, keeps monthly rules from sliding, and edits a series without overlaps.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://matthewbaerg.dev/writing/easybudget-recurring">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matthewbaerg.dev/writing/easybudget-recurring">
+<meta property="og:title" content="Recurring money that never drifts · Matthew Baerg">
+<meta property="og:description" content="How EasyBudget shows every day’s future balance, keeps monthly rules from sliding, and edits a series without overlaps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Ctext x='29' y='43' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' fill='%23eef2f8'%3EMB%3C/text%3E%3Ccircle cx='51' cy='40' r='4' fill='%23d5f76b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/writing/writing.css">
+<style>:root{--accent:var(--eb)}</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MB</span><span><b>Matthew</b> Baerg</span></a>
+  <nav aria-label="Site"><a href="/writing/">Writing</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<header class="post-head">
+  <p class="kicker">EasyBudget · Recurring money</p>
+  <h1>Recurring money that never drifts</h1>
+  <p class="dek">How EasyBudget shows every day’s future balance, keeps monthly rules from sliding, and edits a series without overlaps.</p>
+  <p class="meta">Matthew Baerg · December 2026 · 4 min read · <a href="/writing/">All writing</a></p>
+</header>
+<article>
+
+<p>EasyBudget is an ad-free, offline budget tracker I rebuilt in Python: first as a Windows desktop app, now also as a redesigned Android app (version 1.2). Its core promise is simple to state: <strong>every day on the calendar shows what your balance will be at the end of that day</strong>, including the bills and paychecks that haven’t happened yet. Keeping that promise is mostly about getting repeating money exactly right.</p>
+
+<div class="facts">
+  <div><b>39</b><span>unit tests on the data layer, formatting, and sample data</span></div>
+  <div><b>0</b><span>Android permissions requested</span></div>
+  <div><b>1</b><span>signing key for every APK, so updates keep your data</span></div>
+</div>
+
+<h2>A balance is a running sum</h2>
+<p>A day’s ending balance is the sum of every entry up to and including that day. To draw a month, the data layer asks SQLite for two things: the total of everything before the first visible day, and each visible day’s total. A running sum over the month does the rest, so a month of balances costs two queries rather than one per day.</p>
+<p>Each day is colored by the same rule the balance card uses: red below zero, orange below your low-balance warning, green otherwise. You can try it with the sample data from the screenshots on the <a href="/#easybudget">EasyBudget case study</a>.</p>
+
+<h2>Count from the start, never from the last date</h2>
+<p>A repeating entry is a rule: an amount, a start date, and an interval of N days, weeks, or months (a year is 12 months). The tempting way to find the next occurrence is to add one interval to the previous one. For monthly rules that drifts: a rule that starts on January 31 becomes February 28, and “February 28 plus a month” is March 28. From then on, rent is due three days early forever.</p>
+<p>EasyBudget computes occurrence number <em>k</em> from the start date every time, clamping the day to the end of a shorter month:</p>
+<pre><code><span class="k">def</span> nth_occurrence(start, every_n, unit, k):
+    <span class="k">if</span> unit == <span class="s">"day"</span>:   <span class="k">return</span> start + timedelta(days=every_n * k)
+    <span class="k">if</span> unit == <span class="s">"week"</span>:  <span class="k">return</span> start + timedelta(weeks=every_n * k)
+    <span class="k">if</span> unit == <span class="s">"month"</span>: <span class="k">return</span> _add_months(start, every_n * k)  <span class="c"># Jan 31 → Feb 28 → Mar 31</span></code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Occurrence</th><th>Counted from the start</th><th>Added to the previous date</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Jan 31</td><td>Jan 31</td></tr>
+<tr><td>2</td><td>Feb 28</td><td>Feb 28</td></tr>
+<tr><td>3</td><td>Mar 31</td><td>Mar 28</td></tr>
+<tr><td>4</td><td>Apr 30</td><td>Apr 28</td></tr>
+</tbody></table></div>
+
+<h2>Generated once, never resurrected</h2>
+<p>Occurrences are stored as ordinary entries, created up to a horizon ahead of today. Each rule remembers the last date it generated, and generation only ever creates dates after that. That detail is what makes editing safe: if you delete or change a single occurrence, the rule never re-creates it. As a safety net, a unique index on (date, amount, note, rule) means a rule can never insert the same occurrence twice.</p>
+
+<h2>Changing a series without overlaps</h2>
+<p>Tapping a repeating entry offers five actions, and each maps to one small operation on the data:</p>
+<ul>
+<li><strong>Edit or delete this occurrence</strong> changes or removes that one stored entry. The rule won’t bring it back.</li>
+<li><strong>Edit this and future occurrences</strong> ends the old rule the day before and starts a new rule from that date. If the new start is earlier than the edited occurrence, the old rule ends before the new start instead, so the two never overlap.</li>
+<li><strong>Delete this and future occurrences</strong> ends the rule the day before and removes the entries from that date on. If nothing would be left, the whole rule goes.</li>
+<li><strong>Delete all occurrences</strong> removes the rule and every entry it created.</li>
+</ul>
+
+<h2>Profiles, backups, and updates that keep your data</h2>
+<p>Profiles arrived in version 1.1. The migration adds a profile column to entries and rules and puts everything that already existed into the first profile, so upgrading never asks you to start over. The same migration step adds the end-date column that “this and future” relies on.</p>
+<p>Backups go through Android’s own file picker, so they can live in Downloads or Google Drive without the app asking for any storage permission. Before an import replaces anything, the file is checked: it has to be an EasyBudget backup, from this version or an older one, with valid profiles, rules, and entries. A bad file gets a readable message, not a half-restored budget.</p>
+<p>Android only installs an update over an existing app when both APKs are signed with the same key; otherwise you’d have to uninstall and lose your data. So the GitHub Actions workflow signs every build with one key, kept as a repository secret or in the workflow’s cache, which is touched weekly so GitHub doesn’t expire it.</p>
+
+<h2>Private by default, testable by design</h2>
+<p>The app requests no Android permissions at all: no internet, contacts, or storage. Everything lives in a local SQLite database. The data layer has no Kivy dependency, so its 39 unit tests run with plain Python, and a small tool builds a backup full of made-up sample data for demos and screenshots, with tests that check it always imports cleanly.</p>
+<p>The source, both apps, and the screenshots are on <a href="https://github.com/NovaKampfer/Budget_App">GitHub</a>.</p>
+
+</article>
+<div class="post-foot">
+  <div class="row"><a class="btn primary" href="/#easybudget">See the case study</a><a class="btn" href="https://github.com/NovaKampfer/Budget_App">Source on GitHub</a></div>
+</div>
+</main>
+<footer class="site">© 2026 Matthew Baerg · <a href="/">matthewbaerg.dev</a> · <a href="mailto:baerg.matthew@gmail.com">baerg.matthew@gmail.com</a></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a03b59cd7d41488e57e5de05135a41", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
