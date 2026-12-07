@@ -883,7 +883,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .caught{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0}
 .caught li{border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;background:#0a0e16}
 .rv-tag{--c:var(--blue);display:inline-block;font:500 .62rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;padding:5px 8px}
-.rv-ci{--c:var(--blue)}.rv-audit{--c:var(--amber)}.rv-review{--c:var(--lime)}
+.rv-ci{--c:var(--blue)}.rv-audit{--c:var(--amber)}.rv-review{--c:var(--lime)}.rv-test{--c:var(--go)}.rv-deploy{--c:var(--violet)}
 .rv-proj{margin-left:8px;font:400 .7rem/1 var(--mono);color:var(--dim)}
 .rv-was{margin-top:12px;color:var(--soft);font-size:.9rem;line-height:1.55}
 .rv-fix{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2);color:var(--muted);font-size:.86rem;line-height:1.55}
@@ -1511,15 +1511,15 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       <div class="proof-head">
         <p class="mini-label">Review log</p>
         <h3>What review caught.</h3>
-        <p>A first draft is fast, not finished. Tests, CI, a separate pre-sale audit pass, and my own review catch what slips in. Real examples:</p>
+        <p>A first draft is fast, not finished. Tests, CI, end-to-end test runs, real deploys, an audit pass, and my own review catch what slips in. Real examples:</p>
       </div>
       <ul class="caught">
         <li><span class="rv-tag rv-ci">CI</span><span class="rv-proj">StackSquire</span><p class="rv-was">A test passed locally but failed on CI run #18: on a busy machine, grading could finish before a zero-length timer fired.</p><p class="rv-fix">Made the test deterministic instead of re-running it until it went green.</p></li>
         <li><span class="rv-tag rv-audit">Audit</span><span class="rv-proj">StackSquire</span><p class="rv-was">Android release builds quietly fell back to the debug signing key when the real key was missing.</p><p class="rv-fix">Release builds now stop with instructions; debug signing is an explicit, warned opt-in.</p></li>
         <li><span class="rv-tag rv-audit">Audit</span><span class="rv-proj">StackSquire</span><p class="rv-was">Deleting an account erased the cloud data first, so an expired sign-in could leave an empty account behind.</p><p class="rv-fix">It now confirms the password and signs in again before deleting anything, and every step is safe to retry.</p></li>
-        <li><span class="rv-tag rv-review">Review</span><span class="rv-proj">StackSquire</span><p class="rv-was">A progress tile was hard-coded to 0 with “available in Phase 6”, though mock interviews had already shipped.</p><p class="rv-fix">It counts real interviews and shows the best score, with a widget test.</p></li>
+        <li><span class="rv-tag rv-test">Test run</span><span class="rv-proj">BSCC Paddock</span><p class="rv-was">An end-to-end run against Stripe’s test mode showed that a new account also offered Cash App Pay, Affirm, Klarna, Amazon Pay, and crypto, which the app would have recorded as “card”.</p><p class="rv-fix">Payments are restricted to cards, and other methods are listed as an open decision for the club.</p></li>
         <li><span class="rv-tag rv-review">Review</span><span class="rv-proj">This site</span><p class="rv-was">The build animation drew nested wireframes over screenshots, which then turned into a single photo. It didn’t make sense.</p><p class="rv-fix">Photos get one placeholder; part-by-part wireframes only go on panels made of real parts.</p></li>
-        <li><span class="rv-tag rv-review">Review</span><span class="rv-proj">Writing</span><p class="rv-was">A draft post described BSCC Paddock as already in use by the club.</p><p class="rv-fix">It isn’t yet, so every description says pre-release.</p></li>
+        <li><span class="rv-tag rv-deploy">Deploy</span><span class="rv-proj">BSCC Paddock</span><p class="rv-was">The first deploy to a real Firebase project was refused: one database index was invalid, and the local emulator never checks for that.</p><p class="rv-fix">Removed it (Firestore’s automatic index already served that query) and wrote the commands that worked into the release guide.</p></li>
       </ul>
     </div>
     <div class="ai-cards">
