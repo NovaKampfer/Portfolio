@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Python offline: an interpreter in pure Dart · Matthew Baerg</title>
+<meta name="description" content="How StackSquire runs and grades learners’ Python with no internet, fences it in, and proves it matches CPython.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://matthewbaerg.dev/writing/stacksquire-python-in-dart">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matthewbaerg.dev/writing/stacksquire-python-in-dart">
+<meta property="og:title" content="Running Python offline: an interpreter in pure Dart · Matthew Baerg">
+<meta property="og:description" content="How StackSquire runs and grades learners’ Python with no internet, fences it in, and proves it matches CPython.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Ctext x='29' y='43' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' fill='%23eef2f8'%3EMB%3C/text%3E%3Ccircle cx='51' cy='40' r='4' fill='%23d5f76b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/writing/writing.css">
+<style>:root{--accent:var(--ss)}</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MB</span><span><b>Matthew</b> Baerg</span></a>
+  <nav aria-label="Site"><a href="/writing/">Writing</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<header class="post-head">
+  <p class="kicker">StackSquire · Offline code execution</p>
+  <h1>Running Python offline: an interpreter in pure Dart</h1>
+  <p class="dek">How StackSquire runs and grades learners’ Python with no internet, fences it in, and proves it matches CPython.</p>
+  <p class="meta">Matthew Baerg · December 2026 · 5 min read · <a href="/writing/">All writing</a></p>
+</header>
+<article>
+
+<p>StackSquire is an interview-prep app for junior software engineers, built from one Flutter codebase for Windows, Android, and iOS. Its coding challenges needed to run learners’ Python and grade it against hidden tests, with no internet connection and no server. So the app carries its own Python interpreter, written in pure Dart.</p>
+<p>You can try it on this site: the <a href="/#stacksquire">StackSquire case study</a> has a <strong>Run Python · live</strong> tab running the same interpreter in your browser. This post is about how it’s built, how it’s fenced in, and how I know it behaves like real Python.</p>
+
+<div class="facts">
+  <div><b>≈6,400</b><span>lines of Dart in the interpreter</span></div>
+  <div><b>2,000,000</b><span>steps per test, then it stops</span></div>
+  <div><b>660+</b><span>tests in the app’s CI</span></div>
+</div>
+
+<h2>Why an interpreter</h2>
+<p>A coding challenge that needs the network to run code isn’t usable on a train, and the app is offline-first everywhere else. Apple’s App Review rules also allow code execution when the interpreter ships inside the app and only runs code the user writes for an exercise. Other languages in StackSquire would need a remote sandbox, so they’re labelled “online only”. Python, the language the app teaches with, runs on the device.</p>
+
+<h2>The shape of it</h2>
+<p>It’s a classic tree-walking interpreter for a teaching subset of Python 3, about 6,400 lines across seven files:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Lines</th><th>Job</th></tr></thead>
+<tbody>
+<tr><td>Lexer</td><td>342</td><td>Source text to tokens, including indentation as INDENT/DEDENT</td></tr>
+<tr><td>Parser</td><td>1,147</td><td>Tokens to an abstract syntax tree; syntax errors with line numbers</td></tr>
+<tr><td>AST</td><td>326</td><td>The tree’s node types</td></tr>
+<tr><td>Interpreter</td><td>1,821</td><td>Walks the tree: scopes, calls, classes, exceptions, iteration</td></tr>
+<tr><td>Builtins</td><td>2,189</td><td>Built-in functions, methods, and the common standard-library modules</td></tr>
+<tr><td>Values, errors</td><td>591</td><td>Python’s value types and exception hierarchy</td></tr>
+</tbody></table></div>
+<p>The subset covers what interview questions use: classes, comprehensions, exceptions, f-strings, and common standard-library modules. Integers are 64-bit; going past that raises an <code>OverflowError</code> that says so, rather than silently wrapping.</p>
+
+<h2>Fenced in by design</h2>
+<p>Learner code is untrusted code, even when the learner is you. The interpreter has no access to files, the network, the clock, other processes, or randomness: <code>open</code> and <code>input</code> are refused, and so are modules such as <code>os</code> and <code>socket</code>. Its only effect is writing to an output buffer. On top of that, every run has hard limits:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Limit</th><th>Value</th><th>Stops</th></tr></thead>
+<tbody>
+<tr><td>Steps</td><td>2,000,000 per test</td><td>Infinite loops and algorithms that are too slow</td></tr>
+<tr><td>Recursion depth</td><td>400 calls</td><td>Runaway recursion</td></tr>
+<tr><td>Allocations</td><td>3,000,000 items</td><td>Programs that build huge data</td></tr>
+<tr><td>Output</td><td>20 KB</td><td>Print loops</td></tr>
+<tr><td>Wall clock</td><td>8 seconds</td><td>Anything else: each run happens in a fresh isolate that is killed</td></tr>
+</tbody></table></div>
+<p>The step budget is the interesting one. Every statement and call is charged against it, so “too slow” becomes a deterministic, testable property instead of a timing race:</p>
+<pre><code><span class="k">void</span> tick([<span class="k">int</span> n = 1]) {
+  steps += n;
+  <span class="k">if</span> (steps &gt; maxSteps) {
+    <span class="k">throw</span> PyLimitExceeded(<span class="s">'time'</span>,
+        <span class="s">'Time limit exceeded: the program ran more than $maxSteps steps '</span>
+        <span class="s">'(infinite loop or too slow an algorithm?).'</span>);
+  }
+}</code></pre>
+<p>That’s why plain recursive Fibonacci passes the small tests of the “climbing stairs” challenge and fails the hidden one with <code>n = 45</code>: the learner gets the same lesson an interviewer would give, with a line number.</p>
+<p>Strings are charged too. Building a string counts against the allocation budget before it’s built, at 1/16 of a list item per character, so <code>"x" * 10**9</code> is refused up front instead of exhausting memory.</p>
+
+<h2>How I know it behaves like Python</h2>
+<p>An interpreter that’s almost Python is worse than none, because learners trust its answers. Three checks run in CI on every change:</p>
+<ol>
+<li><strong>Conformance against CPython.</strong> Ten Python programs (basics, strings, collections, functions and classes, errors, limits, the standard library, multiline literals, syntax errors, and algorithms) run under real CPython, which writes golden output files. The interpreter must reproduce them exactly, and CI fails if a golden file no longer matches CPython.</li>
+<li><strong>Every reference solution and answer key under CPython.</strong> The challenge content was developed with the help of an AI coding agent, so none of it is trusted without being run. CI executes every reference solution and answer key with real CPython and fails the build on any mismatch.</li>
+<li><strong>The test suite.</strong> Over 660 tests cover the app, including hostile-code sandbox tests that try to escape or exhaust the limits.</li>
+</ol>
+
+<h2>Grading the way an interviewer would</h2>
+<p>A challenge defines an entry function, sample tests the learner can see, and hidden tests they can’t. Results are compared with care: floats within 1e-6, lists and tuples interchangeable, and some challenges accept answers in any order, or groups in any order, because “return the anagram groups” has many correct shapes.</p>
+
+<h2>Bonus: the same interpreter, in a browser</h2>
+<p>For this portfolio I compiled the interpreter to WebAssembly with <code>dart2wasm</code>. It’s about 285 KB, downloads only when someone presses Run, and runs in a Web Worker so a slow program can’t freeze the page; the worker is terminated after 8 seconds, mirroring the app’s isolate kill.</p>
+<p>The obvious alternative, compiling to JavaScript, would have been subtly wrong. In JavaScript every number is a double, so the compiled Dart can’t tell <code>2</code> from <code>2.0</code> at runtime, and the interpreter relies on Dart’s <code>int</code> and <code>double</code> types to tell Python’s <code>int</code> and <code>float</code> apart. With WebAssembly, <code>4 / 2</code> prints <code>2.0</code> and <code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>, exactly as CPython does.</p>
+
+<h2>The other half: rewards that can’t be forged</h2>
+<p>StackSquire is gamified, and XP that can be edited is worthless. Progress is event-sourced: every learning action appends an immutable event, and a pure reducer replays the log to compute XP, mastery, streaks, and spaced-repetition state. Rewards use deterministic keys such as <code>lesson:prog.basics</code>, and a key can be awarded once, so the same lesson finished on two devices yields one award.</p>
+<p>Clients never upload XP, only activity. A Cloud Function re-reads a user’s events, validates them, and replays them with the <strong>same rules engine</strong>, compiled from Dart to JavaScript so the server can’t drift from the app. A parity test runs a realistic multi-week history through both builds and requires identical results.</p>
+
+<h2>What it doesn’t do</h2>
+<ul>
+<li>It’s a subset of Python 3, not all of it, and integers stop at 64 bits.</li>
+<li>Java, JavaScript, and C++ challenges need an online sandbox and are labelled “online only”.</li>
+<li>iOS builds compile in CI but haven’t been run on a simulator or device yet.</li>
+</ul>
+<p>StackSquire is for sale as a whole: code, curriculum, and the handover documentation. Details are on the <a href="/stacksquire/">sale page</a>.</p>
+
+</article>
+<div class="post-foot">
+  <div class="row"><a class="btn primary" href="/#stacksquire">See the case study</a><a class="btn" href="/#stacksquire">Try it in your browser</a><a class="btn" href="/stacksquire/">StackSquire sale page</a></div>
+</div>
+</main>
+<footer class="site">© 2026 Matthew Baerg · <a href="/">matthewbaerg.dev</a> · <a href="mailto:baerg.matthew@gmail.com">baerg.matthew@gmail.com</a></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a03b59cd7d41488e57e5de05135a41", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

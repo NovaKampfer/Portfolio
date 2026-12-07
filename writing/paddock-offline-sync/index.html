@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exactly-once sync at a race track with no signal · Matthew Baerg</title>
+<meta name="description" content="How BSCC Paddock records check-ins, cash, waivers, and inspections offline without ever losing one or applying it twice.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://matthewbaerg.dev/writing/paddock-offline-sync">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matthewbaerg.dev/writing/paddock-offline-sync">
+<meta property="og:title" content="Exactly-once sync at a race track with no signal · Matthew Baerg">
+<meta property="og:description" content="How BSCC Paddock records check-ins, cash, waivers, and inspections offline without ever losing one or applying it twice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Ctext x='29' y='43' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' fill='%23eef2f8'%3EMB%3C/text%3E%3Ccircle cx='51' cy='40' r='4' fill='%23d5f76b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/writing/writing.css">
+<style>:root{--accent:var(--pd)}</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MB</span><span><b>Matthew</b> Baerg</span></a>
+  <nav aria-label="Site"><a href="/writing/">Writing</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<header class="post-head">
+  <p class="kicker">BSCC Paddock · Offline sync</p>
+  <h1>Exactly-once sync at a race track with no signal</h1>
+  <p class="dek">How BSCC Paddock records check-ins, cash, waivers, and inspections offline without ever losing one or applying it twice.</p>
+  <p class="meta">Matthew Baerg · December 2026 · 5 min read · <a href="/writing/">All writing</a></p>
+</header>
+<article>
+
+<p>Autocross is a timed driving event in a parking lot or at a track, and the track often has weak signal or none at all. On race day, staff check people in, take cash, verify paper waivers, and record tech inspections, usually on whatever phones they brought. If one of those actions is lost, someone who paid isn’t on the list. If it’s applied twice, someone is charged twice.</p>
+<p>BSCC Paddock is an Android app and Firebase backend I built around the Bremerton Sports Car Club’s autocross events. It’s pre-release and not yet adopted by the club. The design rule for race day was simple to say and harder to build: <strong>an outage should degrade the app predictably, and no offline action can be applied twice or silently lost.</strong></p>
+
+<div class="facts">
+  <div><b>1</b><span>path from a device to the server</span></div>
+  <div><b>0</b><span>direct client writes to Firestore</span></div>
+  <div><b>450+</b><span>tests in CI (Kotlin, TypeScript, Python)</span></div>
+</div>
+
+<h2>One offline store, not two</h2>
+<p>Firestore ships with its own offline cache and its own queue of writes made while offline. That sounds like free offline support, and it’s the first thing I turned off. Firestore’s persistent cache is disabled (memory only), and Room, Android’s SQLite library, is the only durable offline store.</p>
+<p>The reason is double delivery. If the app queued a staff action in its own outbox <em>and</em> Firestore also queued a write, the same check-in could be replayed by two independent mechanisms. With no direct client writes and no persistent Firestore cache, that can’t happen. It also means one place to clear on sign-out, one place to apply expiry rules to staff data, and explicit, tested migrations for everything stored on a device.</p>
+
+<h2>Every tap is a row first</h2>
+<p>Each staff action becomes one row in a Room table called <code>pending_operations</code>, written in the same tap that records it, before any network attempt. The row is the action:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Column</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>operationId</code></td><td>A random UUID created on the device at the moment of the action. This is the idempotency key.</td></tr>
+<tr><td><code>type</code></td><td><code>check_in</code>, <code>undo_check_in</code>, <code>record_cash</code>, <code>verify_waiver</code>, or <code>record_inspection</code></td></tr>
+<tr><td><code>payloadJson</code></td><td>Exactly what was entered: amount in cents, waiver method, checklist, notes</td></tr>
+<tr><td><code>actorUid</code>, <code>deviceId</code></td><td>Who recorded it, on which device</td></tr>
+<tr><td><code>state</code></td><td><code>Pending → Sending → Accepted / Duplicate / Conflict / Rejected</code></td></tr>
+</tbody></table></div>
+<p>Recording an action asks WorkManager for one unique sync job with a “network connected” constraint and exponential backoff starting at 30 seconds. WorkManager persists that request, so delivery resumes after the app is killed or the phone reboots. The syncer sends the signed-in person’s rows oldest first, in batches of 25, to one callable Cloud Function. A batch is marked <code>Sending</code> before the call; if the app dies mid-call, those rows are simply sent again <em>with the same IDs</em>.</p>
+
+<h2>The server decides, once</h2>
+<p>On the server, each operation gets its own Firestore transaction, and the first thing that transaction does is look for a record of that operation ID:</p>
+<pre><code><span class="k">for</span> op <span class="k">in</span> batch:                         <span class="c"># each in its own transaction</span>
+    seen = read(<span class="s">"operations/"</span> + op.operationId)
+    <span class="k">if</span> seen: <span class="k">return</span> seen.outcome            <span class="c"># a resend changes nothing</span>
+    check the actor’s CURRENT permissions
+    apply the operation
+    write outcome to <span class="s">"operations/"</span> + op.operationId</code></pre>
+<p>Checking for the outcome and writing it happen in the same transaction as the change itself, so there’s no window where the change is applied but not recorded. A resend gets the stored answer back. No answer at all (network failure, server busy) puts the rows back to <code>Pending</code>; a malformed request is marked <code>Rejected</code> rather than retried forever.</p>
+<div class="note"><b>Verified on the emulator</b><p>A check-in and a cash payment recorded in airplane mode survived a force-stop of the app, synced about 4 seconds after the connection came back, and produced exactly one check-in and one payment record.</p></div>
+
+<h2>Conflicts are decisions, not overwrites</h2>
+<p>Last-write-wins is the default answer to sync conflicts, and it’s the wrong answer for money, capacity, and safety inspections. Paddock never uses it for those. Instead, the server returns a specific outcome and keeps the evidence:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Situation</th><th>What the server does</th></tr></thead>
+<tbody>
+<tr><td>Same person checked in on two phones</td><td>First is accepted; the second is <code>duplicate</code> (“already checked in by X”). Informational, not an error.</td></tr>
+<tr><td>Cash recorded for an entry that’s already paid</td><td><code>conflict: possible_duplicate_payment</code>. Both payments are kept, because the money was taken, and the second is flagged for a manager.</td></tr>
+<tr><td>Inspection decisions arrive out of order</td><td><code>conflict: inspection_out_of_order</code>. The later decision is kept, both are in the history, and a re-inspection is requested.</td></tr>
+<tr><td>Staff access removed while the phone was offline</td><td><code>rejected: permission_revoked</code>. Nothing is applied, and the device shows “needs review”.</td></tr>
+</tbody></table></div>
+<p>Open conflicts land on a review screen for event managers, and resolving one writes an audit record. What staff see on their own phone is just as deliberate: a queued action shows as “waiting to sync”, never as done, and eligibility to compete is computed only from server-confirmed state.</p>
+
+<h2>The timing laptop follows the same rules</h2>
+<p>Run times come from a timing laptop at the track, through a small Python bridge I wrote. The bridge writes every run to a SQLite journal on the laptop with <code>synchronous=FULL</code> before uploading anything, then uploads in journal order with backoff up to 60 seconds. Each run is identified by its source record ID plus a revision, so the server treats a resend as a duplicate and an older revision as stale.</p>
+<div class="note"><b>Verified end to end</b><p>31 runs went through live. Then the bridge’s connection was cut while 16 more runs were driven, and the bridge was restarted mid-outage. On reconnection all 16 uploaded in order. Then, with the laptop’s journal deleted entirely, a full resend of 47 records was answered 42 duplicate and 5 stale, and changed nothing.</p></div>
+<p>Corrections to results are online only and never last-write-wins either: a correction names the run revision it was based on, and if that run changed in the meantime, the server refuses it and the app asks the person to check the latest values.</p>
+
+<h2>Money is only believed from Stripe</h2>
+<p>Card payments use Stripe, and the phone is never trusted about them. A payment is marked paid only from a webhook whose signature the server has verified, or from the server asking Stripe directly. What the app saw (“the payment sheet said completed”) changes nothing; the app shows “Payment sent, waiting for confirmation” until the server’s record changes. Webhook redeliveries are recorded by event ID inside the same transaction, so a repeated webhook is a no-op.</p>
+
+<h2>What it can’t do</h2>
+<ul>
+<li><strong>A disconnected phone can’t learn that access was revoked.</strong> Until it reconnects, or the 12-hour offline access window runs out, it can still show the cached roster and queue actions. Those actions are rejected when they arrive. Wiping a lost phone remotely needs device management, which is outside the app.</li>
+<li><strong>Walk-up registration at the track isn’t built</strong>, because it needs club decisions on pricing and capacity.</li>
+<li><strong>Card payments, refunds, and registration are online only</strong> on purpose: capacity, numbers, and deadlines are checked in a server transaction.</li>
+</ul>
+<p>The lesson I took from this project: offline support isn’t a cache. It’s a contract about what happens to each action, written down per operation, enforced in one place, and tested with the network actually turned off.</p>
+
+</article>
+<div class="post-foot">
+  <div class="row"><a class="btn primary" href="/#paddock">See the case study</a><a class="btn" href="/writing/">More writing</a></div>
+</div>
+</main>
+<footer class="site">© 2026 Matthew Baerg · <a href="/">matthewbaerg.dev</a> · <a href="mailto:baerg.matthew@gmail.com">baerg.matthew@gmail.com</a></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a03b59cd7d41488e57e5de05135a41", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

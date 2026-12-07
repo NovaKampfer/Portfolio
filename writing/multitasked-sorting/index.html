@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting a to-do list honestly · Matthew Baerg</title>
+<meta name="description" content="A stable merge sort, a hand-written min-heap, and the time and missing-data rules that make “sort by urgency” trustworthy.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://matthewbaerg.dev/writing/multitasked-sorting">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matthewbaerg.dev/writing/multitasked-sorting">
+<meta property="og:title" content="Sorting a to-do list honestly · Matthew Baerg">
+<meta property="og:description" content="A stable merge sort, a hand-written min-heap, and the time and missing-data rules that make “sort by urgency” trustworthy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Ctext x='29' y='43' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' fill='%23eef2f8'%3EMB%3C/text%3E%3Ccircle cx='51' cy='40' r='4' fill='%23d5f76b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/writing/writing.css">
+<style>:root{--accent:var(--mt)}</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MB</span><span><b>Matthew</b> Baerg</span></a>
+  <nav aria-label="Site"><a href="/writing/">Writing</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<header class="post-head">
+  <p class="kicker">MultiTasked · Algorithms</p>
+  <h1>Sorting a to-do list honestly</h1>
+  <p class="dek">A stable merge sort, a hand-written min-heap, and the time and missing-data rules that make “sort by urgency” trustworthy.</p>
+  <p class="meta">Matthew Baerg · December 2026 · 3 min read · <a href="/writing/">All writing</a></p>
+</header>
+<article>
+
+<p>MultiTasked is a collaborative Android task manager I enhanced for my CS 499 capstone. One of the enhancements sounds like a one-liner: let people sort a board’s tasks by due date or by urgency. Writing it properly took two hand-written algorithms, a set of rules about time and missing data, and some care with coroutines. This post walks through the decisions, with the code in the <a href="https://github.com/NovaKampfer/Capstone">public capstone repository</a>.</p>
+
+<div class="facts">
+  <div><b>2</b><span>algorithms written by hand: merge sort and a min-heap</span></div>
+  <div><b>36</b><span>unit tests on the sorting code</span></div>
+  <div><b>60 s</b><span>between overdue refreshes while you watch</span></div>
+</div>
+
+<h2>Rules before algorithms</h2>
+<p>The edge cases decide whether a sort is trustworthy, so they live in one place, <code>TaskUrgency</code>, with no Android or clock dependencies:</p>
+<ul>
+<li><strong>Priority ranks are explicit</strong> (HIGH 0, MEDIUM 1, LOW 2, NONE 3), not the enum’s declaration order, so reordering the enum can’t silently change sorting.</li>
+<li><strong>A task with no due date sorts after every real date</strong>, including the largest possible timestamp.</li>
+<li><strong>Dates are compared, never subtracted.</strong> <code>a - b</code> on two <code>Long</code> timestamps can overflow and flip the sign.</li>
+<li><strong>“Now” is captured once per sort.</strong> Reading the clock inside a comparator can make the same pair compare differently halfway through a sort.</li>
+<li><strong>A task due exactly now is due, but not yet overdue.</strong></li>
+</ul>
+<pre><code><span class="c">// Incomplete before complete; overdue first; HIGH before NONE;</span>
+<span class="c">// then earlier date, older creation time, and ID.</span>
+<span class="k">fun</span> comparator(nowMillis: Long): Comparator&lt;TaskItem&gt; =
+    compareBy&lt;TaskItem&gt; { it.isDone }
+        .thenBy { task -&gt; <span class="k">if</span> (isOverdue(task, nowMillis)) 0 <span class="k">else</span> 1 }
+        .thenBy { rank(it.priority) }
+        .thenComparator { l, r -&gt; compareDates(l.dueDate, r.dueDate) }
+        .thenBy { it.createdAt }
+        .thenBy { it.id }</code></pre>
+<p>The final tie-breakers (creation time, then ID) make the order total: two different tasks never compare equal, so the result never depends on the input order.</p>
+
+<h2>Due date: a stable merge sort</h2>
+<p>Sorting by due date uses a top-down merge sort over half-open ranges. It’s stable, which matters here: tasks with the same date and priority keep the order the user already sees instead of shuffling on every refresh. The whole stability guarantee is one decision in the merge step: on equality, take from the left.</p>
+<pre><code>buffer[destination] = <span class="k">when</span> {
+    left &gt;= middle -&gt; values[right++]
+    right &gt;= end -&gt; values[left++]
+    comparator.compare(values[left], values[right]) &lt;= 0 -&gt; values[left++]  <span class="c">// left on ties</span>
+    <span class="k">else</span> -&gt; values[right++]
+}</code></pre>
+<p>It never reorders the caller’s list, runs in O(n log n) time with O(n) extra space, and takes a <code>checkActive</code> callback so it can be cancelled midway without depending on Android.</p>
+
+<h2>Urgency: a binary min-heap</h2>
+<p>Urgency mode uses an array-backed min-heap: every task is offered (sift up), then polled until empty (sift down). A parent never compares greater than either child, so the root is always the most urgent task. Two details worth pointing out:</p>
+<ul>
+<li><strong>Only the first <code>size / 2</code> nodes have children</strong>, so sift-down stops there. That also avoids computing child indexes that could overflow.</li>
+<li><strong>Tasks are copied in and out of the heap</strong>, because the older data model has mutable fields. A task changed while it’s inside the heap would break the heap’s invariant without any error.</li>
+</ul>
+
+<h2>Keeping the screen honest</h2>
+<p>Correct algorithms can still show the wrong thing. <code>TaskSortingService</code> handles the parts that happen over time:</p>
+<ul>
+<li><strong>Sorting runs off the main thread</strong>, on a dedicated dispatcher for CPU-bound work, so a long list never stutters the UI.</li>
+<li><strong>Stale sorts are cancelled.</strong> Switching from “due date” to “urgency” mid-sort cancels the old one (<code>flatMapLatest</code> and <code>mapLatest</code>), and both algorithms check for cancellation inside their loops, so they actually stop.</li>
+<li><strong>Overdue status refreshes on its own.</strong> In urgency mode the service re-emits the time every 60 seconds while the screen is observed, so a task that becomes overdue moves up without a manual refresh.</li>
+<li><strong>The label travels with the result.</strong> The chosen option and the sorted list are emitted together, so the screen can never say “Urgency” above a list sorted by date.</li>
+</ul>
+
+<h2>Tests</h2>
+<p>The sorting code has 36 unit tests: 8 for the urgency rules, 8 for the merge sort, 7 for the heap, 7 for the sort policy, and 6 for the service, including cancellation and the minute-by-minute refresh with a fake clock. The rules being free of Android and of the real clock is what makes that possible.</p>
+
+<p>The full capstone, including narratives for software design, algorithms, and databases and a recorded code review, is in my <a href="https://novakampfer.github.io/Capstone/">public ePortfolio</a>.</p>
+
+</article>
+<div class="post-foot">
+  <div class="row"><a class="btn primary" href="/#multitasked">See the case study</a><a class="btn" href="https://github.com/NovaKampfer/Capstone">Source on GitHub</a></div>
+</div>
+</main>
+<footer class="site">© 2026 Matthew Baerg · <a href="/">matthewbaerg.dev</a> · <a href="mailto:baerg.matthew@gmail.com">baerg.matthew@gmail.com</a></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38a03b59cd7d41488e57e5de05135a41", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
