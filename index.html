@@ -1004,6 +1004,11 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .eb-table tr.drift td.naive::after{content:"  drifted";font:500 .66rem/1 var(--mono)}
 @media (max-width:860px){.ebcal,.eb-rules{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.ebcal-days button{padding:6px 0}.ebcal-days button small{font-size:.55rem}}
+
+/* ---------- Experience: independent developer stats ---------- */
+.ind-stats{display:grid;gap:12px;flex:none;min-width:96px}
+.ind-stats b{display:block;font:700 1.7rem/1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.ind-stats span{display:block;margin-top:3px;font:400 .68rem/1.2 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -1770,9 +1775,31 @@ body{font-family:var(--sans);letter-spacing:-.005em}
   <div class="wrap">
     <header class="sec-head reveal">
       <div><p class="sec-label"><b>04</b> Experience</p><h2 id="exp-title">Where I’m<br><em class="outline">working now.</em></h2></div>
-      <p class="sec-intro">Security work in a high-sensitivity technical environment, alongside building my own apps.</p>
+      <p class="sec-intro">Building and shipping my own apps as an independent developer, alongside security work in a high-sensitivity technical environment.</p>
     </header>
     <div class="jobs">
+      <article class="job reveal" aria-labelledby="ind-title">
+        <div>
+          <p class="job-when"><span class="live" aria-hidden="true"></span>2026 — Present</p>
+          <h3 id="ind-title">Independent Software Developer</h3>
+          <p class="org">Self-employed</p>
+          <p class="site">Everett, WA · Android and cross-platform apps, end to end</p>
+          <ul class="points">
+            <li><a href="#stacksquire">StackSquire</a>: a gamified interview-prep app for Windows, Android, and iOS from one Flutter codebase, with an offline Python interpreter written in Dart and 660+ tests in CI. Built to sell, with a complete ownership-transfer guide.</li>
+            <li><a href="#paddock">BSCC Paddock</a>: an Android event platform built on spec around the Bremerton Sports Car Club’s autocross events, with exactly-once offline sync, Stripe payments, and live timing; 450+ tests in CI. Pre-release and not yet adopted by the club.</li>
+            <li>Spec-driven development with AI coding agents: numbered specs, CI on every change, audits before release, and my review of every diff.</li>
+          </ul>
+        </div>
+        <div class="job-aside">
+          <div class="radar-wrap">
+            <div class="ind-stats" aria-hidden="true"><div><b>2</b><span>products</span></div><div><b>1,100+</b><span>tests in CI</span></div><div><b>3</b><span>platforms</span></div></div>
+            <div>
+              <p><strong>Two products, built end to end</strong>Planning, architecture, Android and Flutter clients, Firebase backends with Cloud Functions, payments, CI, and the documentation a buyer or a club would need.</p>
+              <div class="chips"><span class="chip hot">Flutter</span><span class="chip hot">Kotlin</span><span class="chip hot">Firebase</span><span class="chip hot">Cloud Functions</span><span class="chip hot">Stripe</span><span class="chip hot">GitHub Actions</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
       <article class="job reveal" aria-labelledby="au-title">
         <div>
           <p class="job-when"><span class="live" aria-hidden="true"></span>Nov 2025 — Present</p>
@@ -2808,7 +2835,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
       'real CPython as the judge. smart', 'a review log? respect', 'did the AI invent a token?|not with that prompt'],
     toolkit: ['Kotlin and Flutter, nice', 'that is a deep toolkit', 'ranked honestly, love it', 'GLSL shaders too?',
       'Stripe, Firebase, Room… ok', 'try the filter', 'honest skill tiers, rare', 'Kotlin or Dart?|both, apparently'],
-    experience: ['security + software, good combo', 'detail-oriented, clearly', 'protocols all day, code all night',
+    experience: ['independent dev + security, nice', 'two products, end to end?|StackSquire and Paddock, yes', 'security + software, good combo', 'detail-oriented, clearly', 'protocols all day, code all night',
       'trust is earned. noted', 'security mindset, nice'],
     education: ['3× President’s List, noted', 'honors grad, nice', '3.7 GPA, nice', '10 honor roll terms?!',
       'B.S. in CS, done ✓', 'graduated?|with honors, yes'],
